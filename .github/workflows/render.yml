@@ -1,0 +1,70 @@
+name: Render character
+on:
+  push:
+    paths:
+      - "character/*.py"
+      - ".github/workflows/render.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  BLENDER_VER: "5.3.1"
+  BLENDER_DIR: "Blender5.3"
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        view: [front, three_q, side, back, face, face_front, bust, low_hero]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Blender
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-${{ env.BLENDER_VER }}
+      - name: Download Blender
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/blender
+          curl -sSL https://download.blender.org/release/${BLENDER_DIR}/blender-${BLENDER_VER}-linux-x64.tar.xz | tar -xJ -C ~/blender --strip-components=1
+      - name: System libs
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q libegl1 libgl1-mesa-dri libegl-mesa0 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
+      - name: Python deps
+        run: pip install -q numpy scikit-image
+      - name: Generate meshes
+        run: python character/gen.py
+      - name: Render
+        run: ~/blender/blender -b --python character/scene.py -- --views ${{ matrix.view }} --res 1080 --out out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: view-${{ matrix.view }}
+          path: out/*.png
+  collect:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dl
+          merge-multiple: true
+      - name: Compose & commit
+        run: |
+          pip install -q pillow
+          rm -rf character/renders && mkdir -p character/renders
+          cp dl/*.png character/renders/
+          python character/compose.py character/renders character/renders/sheet.jpg
+          rm character/renders/*.png
+          git config user.name "render-bot"
+          git config user.email "render-bot@users.noreply.github.com"
+          git add character/renders
+          git commit -m "Renders for ${GITHUB_SHA::7} [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
