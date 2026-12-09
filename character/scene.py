@@ -8,7 +8,7 @@ import math
 import argparse
 import numpy as np
 import bpy
-from mathutils import Vector
+from mathutils import Vector, Matrix
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
@@ -29,7 +29,7 @@ def hexc(h, a=1.0):
 
 
 PAL = {
-    "skin": ("#dba47c", "#b8775a"),
+    "skin": ("#dba47c", "#c08060"),
     "skin_face": ("#d99f78", "#a8644c"),
     "tank": ("#2c52a0", "#1b2f7a"),
     "shorts": ("#2b4a95", "#1a2c72"),
@@ -38,7 +38,7 @@ PAL = {
     "chalk_light": ("#eec3a6", "#c49078"),
     "belt": ("#5c3429", "#3b1f1d"),
     "buckle": ("#e4e6ea", "#9a9ca6"),
-    "hair": ("#a63b2a", "#6a2321"),
+    "hair": ("#a8381f", "#7a2618"),
     "beard": ("#8a3222", "#5a1a18"),
     "beard_top": ("#a8432c", "#73281f"),
     "brow": ("#a6402b", "#7a2a22"),
@@ -70,7 +70,7 @@ def new_mat(name):
     return m, nt
 
 
-def light_factor(nt, threshold=0.16):
+def light_factor(nt, threshold=0.10):
     diff = nt.nodes.new("ShaderNodeBsdfDiffuse")
     diff.inputs["Color"].default_value = (1, 1, 1, 1)
     s2r = nt.nodes.new("ShaderNodeShaderToRGB")
@@ -131,7 +131,7 @@ def finish(nt, color):
     nt.links.new(em.outputs[0], out.inputs["Surface"])
 
 
-def toon(name, key, threshold=0.16):
+def toon(name, key, threshold=0.10):
     m, nt = new_mat(name)
     lit, sh = PAL[key]
     f = light_factor(nt, threshold)
@@ -139,7 +139,7 @@ def toon(name, key, threshold=0.16):
     return m
 
 
-def layered(name, base, layers, threshold=0.16, lines=()):
+def layered(name, base, layers, threshold=0.10, lines=()):
     """layers: list of (mask_socket_builder(nt) -> socket 0/1, palette key)"""
     m, nt = new_mat(name)
     lit = rgb(nt, PAL[base][0]); sh = rgb(nt, PAL[base][1])
@@ -187,7 +187,7 @@ MAT["body"] = layered("Body", "skin", [
 ], lines=[both(band("tank", 0.0022), gt("tank", -0.03))])
 MAT["head"] = toon("Head", "skin_face")
 MAT["beard"] = layered("Beard", "beard", [(lambda nt: mnode(nt, "LESS_THAN", attr(nt, "btop"), 0.011), "beard_top")], threshold=0.3)
-MAT["hair"] = toon("Hair", "hair", 0.42)
+MAT["hair"] = toon("Hair", "hair", 0.25)
 MAT["shorts"] = layered("Shorts", "shorts", [
     (lambda nt: mnode(nt, "LESS_THAN", attr(nt, "hem"), 0.009), "white"),
     (both(lambda nt: mnode(nt, "LESS_THAN", attr(nt, "side"), 0.005), gt("x", 0.13)), "white"),
@@ -202,9 +202,9 @@ MAT["shoes"] = layered("Shoes", "white", [
     (lambda nt: mnode(nt, "MULTIPLY",
                      mnode(nt, "LESS_THAN", mnode(nt, "ABSOLUTE",
                           mnode(nt, "SUBTRACT", attr(nt, "z"),
-                               mnode(nt, "ADD", mnode(nt, "MULTIPLY", attr(nt, "y"), 0.55), 0.075))), 0.008),
+                               mnode(nt, "ADD", mnode(nt, "MULTIPLY", attr(nt, "y"), 0.55), 0.075))), 0.011),
                      mnode(nt, "GREATER_THAN", attr(nt, "x"), 0.165)), "stripe_blue"),
-    (lambda nt: mnode(nt, "LESS_THAN", attr(nt, "z"), 0.02), "sole"),
+    (lambda nt: mnode(nt, "LESS_THAN", attr(nt, "z"), 0.026), "sole"),
 ])
 MAT["soles"] = toon("Sole", "sole")
 MAT["eyes"] = MAT["eye"] = toon("Eye", "eye", 0.05)
@@ -215,7 +215,7 @@ for k in ("iris", "mouth", "teeth", "tongue", "brow"):
 MAT["line"] = OUTLINE
 m_, nt_ = new_mat("Detail"); finish(nt_, rgb(nt_, DETAIL)); MAT["detail"] = m_
 
-OUT_W = {"body": 0.0088, "head": 0.0015, "beard": 0.0024, "hair": 0.0032, "shorts": 0.008,
+OUT_W = {"body": 0.0068, "head": 0.0013, "beard": 0.002, "hair": 0.0026, "shorts": 0.0062,
          "belt": 0.0065, "buckle": 0.0015, "tape": 0.0035, "shoes": 0.0065, "soles": 0.004, "eyes": 0.0012, "teethm": 0.0009}
 SMOOTH = { "belt": 4, "shoes": 4, "head": 8, "beard": 6, "hair": 2}
 
@@ -310,9 +310,9 @@ for sx in (-1, 1):
                    (sx * 0.043, -0.1022, 1.809), (sx * 0.056, -0.0955, 1.8035)], 0.0028, "line")
     stroke("lowlid", [(sx * 0.024, -0.0995, 1.7988), (sx * 0.038, -0.1002, 1.7975),
                       (sx * 0.05, -0.097, 1.8)], 0.0006, "line")
-    stroke("earc", [(sx * 0.118, -0.002, 1.81), (sx * 0.121, 0.012, 1.80), (sx * 0.12, 0.016, 1.785),
-                    (sx * 0.117, 0.006, 1.772)], 0.0009, "line")
-    stroke("nostril", [(sx * 0.006, -0.1225, 1.764), (sx * 0.011, -0.1215, 1.7625)], 0.0008, "line", False)
+    stroke("earc", [(sx * 0.111, -0.002, 1.812), (sx * 0.114, 0.012, 1.804), (sx * 0.114, 0.016, 1.79),
+                    (sx * 0.111, 0.006, 1.778)], 0.0009, "line")
+    stroke("nostril", [(sx * 0.006, -0.129, 1.764), (sx * 0.011, -0.126, 1.7625)], 0.0008, "line", False)
     # brows: thick, slightly arched, red
     stroke("brow", [(sx * 0.012, -0.1135, 1.819), (sx * 0.03, -0.1145, 1.8275),
                     (sx * 0.05, -0.1115, 1.830), (sx * 0.071, -0.1, 1.824)], 0.0112, "brow")
@@ -328,19 +328,32 @@ for sx in (-1, 1):
 HEAD_DZ = -0.12
 HEAD_DY = -0.038
 # mouth interior, teeth, tongue
-ellipsoid("mouth", (0, -0.094, 1.713), (0.068, 0.008, 0.024), "mouth")
-ellipsoid("tongue", (0, -0.1005, 1.703), (0.026, 0.006, 0.008), "tongue")
+ellipsoid("mouth", (0, -0.09, 1.703), (0.052, 0.008, 0.026), "mouth")
+ellipsoid("tongue", (0, -0.1005, 1.688), (0.026, 0.006, 0.011), "tongue")
 for i in range(-4, 5):
-    xx = i * 0.0125
-    zt = 1.731 + 0.011 * (xx / 0.068) ** 2
+    xx = i * 0.0098
+    zt = 1.731 + 0.009 * (xx / 0.052) ** 2
     if i != 0:
         stroke("toothdiv", [(xx, -0.1068, zt - 0.001), (xx * 0.99, -0.1068, zt - 0.013)], 0.00028, "line", False)
-stroke("noseside", [(0.007, -0.106, 1.83), (0.009, -0.112, 1.81), (0.011, -0.118, 1.79), (0.014, -0.121, 1.772)], 0.0009, "line")
+stroke("noseside", [(0.007, -0.109, 1.83), (0.009, -0.117, 1.81), (0.011, -0.124, 1.79), (0.014, -0.128, 1.772)], 0.0009, "line")
 for ob in list(scene.objects):
     if ob.name.split(".")[0] in {"iris", "pupil", "glint", "lid", "lowlid", "brow", "crow1", "crow2", "bag",
                                  "nosewing", "mouth", "tongue", "teeth", "toothline", "teethline", "crease", "lidskin", "noseside", "nostril", "toothdiv", "earc"}:
         ob.location.z += HEAD_DZ
         ob.location.y += HEAD_DY
+# enlarge the whole head around the chin
+HEAD_SCALE = 1.15
+pivot = bpy.data.objects.new("HeadPivot", None)
+scene.collection.objects.link(pivot)
+pivot.location = (0, -0.04 + HEAD_DY, 1.625 + HEAD_DZ)
+_head_names = {"head", "beard", "hair", "eyes", "teethm", "iris", "pupil", "glint", "lid", "lowlid", "brow", "crow1",
+               "crow2", "bag", "mouth", "tongue", "toothdiv", "crease", "lidskin", "noseside", "nostril", "earc"}
+for ob in list(scene.objects):
+    if ob.name.split(".")[0] in _head_names:
+        ob.parent = pivot
+        ob.matrix_parent_inverse = Matrix.Translation(pivot.location).inverted()
+pivot.scale = (HEAD_SCALE,) * 3
+
 # body lines snapped onto the (smoothed) body surface, from the front
 from mathutils.bvhtree import BVHTree
 _dg = bpy.context.evaluated_depsgraph_get()
@@ -416,8 +429,8 @@ VIEWS = {
     "side": ((3.5, 0, 0.95), (0, 0, 0.89), 50, 4, 5),
     "back": ((-1.1, 3.3, 1.1), (0, 0, 0.89), 50, 4, 5),
     "low_hero": ((0.9, -2.2, 0.25), (0, 0, 0.92), 28, 4, 5),
-    "face": ((0.32, -1.05, 1.62), (0, 0, 1.55), 85, 5, 6),
-    "face_front": ((0.0, -1.1, 1.60), (0, 0, 1.56), 85, 5, 6),
+    "face": ((0.37, -1.2, 1.65), (0, 0, 1.585), 85, 5, 6),
+    "face_front": ((0.0, -1.27, 1.63), (0, 0, 1.59), 85, 5, 6),
     "bust": ((0.9, -2.2, 1.52), (0, 0, 1.38), 60, 1, 1),
 }
 sel = list(VIEWS) if args.views == "all" else args.views.split(",")
