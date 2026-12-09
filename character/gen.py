@@ -311,7 +311,10 @@ def body_attrs(v):
     bf = np.clip((y + 0.01) / 0.06, 0, 1)
     arm_x = arm_front * (1 - bf) + arm_back * bf
     tank = np.minimum.reduce([neck_z - z, arm_x - x, z - 0.93])
-    tank = np.where(is_torso | (label == names.index("neck")), tank, -1.0)
+    # continuous mask: positive where torso dominates arms / legs / hands (avoids jagged label edges)
+    near_t = np.minimum(lab["torso"], lab["neck"])
+    tank = np.minimum.reduce([tank, lab["arm"] - near_t + 0.004, lab["leg"] - near_t + 0.01,
+                              lab["hand"] - near_t])
     tank = np.where(z > 1.54, -1.0, tank)
     # white side stripe on the tank
     stripe = ((np.abs(y + 0.012) < 0.0045) & (x > 0.14) & (z > 0.97) & (z < 1.17)).astype(F32)
