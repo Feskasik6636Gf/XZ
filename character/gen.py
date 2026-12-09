@@ -74,6 +74,7 @@ K = (0.125, -0.015, 0.470)  # knee
 AN = (0.125, 0.030, 0.090)  # ankle
 BELT_Z = 0.955
 HEAD_DZ = -0.15
+HEAD_DY = -0.025
 BUCKLE_Y = -0.19  # recomputed in main
 
 
@@ -86,8 +87,9 @@ def torso_parts(p):
         "pelvis": ell(p, (0, 0.012, 0.90), (0.178, 0.128, 0.115)),
         "glute": ell(m, (0.077, 0.058, 0.85), (0.098, 0.082, 0.10)),
         "lat": ell(m, (0.115, 0.045, 1.225), (0.125, 0.092, 0.15)),
-        "trap": rcone(m, (0.0, 0.035, 1.53), (0.20, 0.03, 1.385), 0.08, 0.078),
-        "neck": rcone(p, (0, 0.012, 1.36), (0, 0.006, 1.60), 0.08, 0.072),
+        "trap": rcone(m, (0.0, 0.035, 1.56), (0.21, 0.03, 1.39), 0.08, 0.08),
+        "upback": ell(p, (0, 0.075, 1.37), (0.15, 0.08, 0.13)),
+        "neck": rcone(p, (0, 0.012, 1.36), (0, -0.02, 1.62), 0.08, 0.072),
     }
 
 
@@ -95,7 +97,7 @@ def arm_parts(p):
     m = mir(p)
     ew = (V(W) - V(E))
     return {
-        "delt": ell(m, (0.262, 0.005, 1.35), (0.100, 0.104, 0.118)),
+        "delt": ell(m, (0.272, 0.005, 1.355), (0.11, 0.108, 0.12)),
         "upper": rcone(m, S, E, 0.088, 0.066),
         "bicep": ell(m, lerp(S, E, 0.52) + V((0, -0.034, 0)), (0.062, 0.06, 0.085)),
         "tricep": ell(m, lerp(S, E, 0.40) + V((0.012, 0.034, 0)), (0.068, 0.062, 0.12)),
@@ -156,8 +158,10 @@ def head_parts(p):
 
 
 def nose_sdf(p):
-    return smin(rcone(p, (0, -0.101, 1.826), (0, -0.121, 1.772), 0.008, 0.0115),
-                sph(p, (0, -0.117, 1.769), 0.0135), 0.008)
+    m = mir(p)
+    n = smin(rcone(p, (0, -0.101, 1.826), (0, -0.121, 1.772), 0.008, 0.0115),
+             sph(p, (0, -0.117, 1.769), 0.0135), 0.008)
+    return smin(n, ell(m, (0.012, -0.11, 1.767), (0.01, 0.009, 0.008)), 0.005)
 
 
 def head_sdf(p):
@@ -175,13 +179,13 @@ def mouth_sdf(p):
     # D-shaped opening: flat top (teeth line), round bottom
     # wide crescent grin: corners curve up
     x = p[:, 0]
-    ztop = 1.729 + 0.010 * (x / 0.056) ** 2
-    return np.maximum(ell(p, (0, -0.11, 1.724), (0.055, 0.06, 0.029)), p[:, 2] - ztop)
+    ztop = 1.729 + 0.010 * (x / 0.062) ** 2
+    return np.maximum(ell(p, (0, -0.11, 1.724), (0.062, 0.06, 0.029)), p[:, 2] - ztop)
 
 
 def teeth_sdf(p):
     x = p[:, 0]; y = p[:, 1]; z = p[:, 2]
-    ztop = 1.729 + 0.010 * (x / 0.056) ** 2
+    ztop = 1.729 + 0.010 * (x / 0.062) ** 2
     d = mouth_sdf(p) + 0.0015
     d = np.maximum(d, (ztop - 0.016) - z)
     d = np.maximum(d, np.abs(y + 0.102) - 0.0045)
@@ -208,8 +212,6 @@ def beard_sdf(p):
     # neck beard: fade down the throat
     d = np.maximum(d, 1.645 - z + 0.4 * np.maximum(0, y + 0.02))
     d = np.maximum(d, -mouth_sdf(p))
-    # stop at the nose
-    d = np.maximum(d, -(rcone(p, (0, -0.101, 1.826), (0, -0.121, 1.772), 0.0105, 0.0135)))
     return d
 
 
@@ -219,9 +221,10 @@ def hair_sdf(p):
     saw2 = np.abs(((y * 37 + 0.3 * np.sin(x * 70)) % 1.0) - 0.5) * 2
     rough = (0.5 * np.sin(x * 330 + 2.0 * np.sin(y * 90)) + 0.35 * np.sin(y * 410 + x * 120)
              + 0.3 * np.sin(x * 170 - y * 260 + 1.7))
-    top = 1.922 + 0.005 * saw + 0.004 * saw2 + 0.004 * np.abs(rough)
+    top = 1.905 + 0.005 * saw + 0.004 * saw2 + 0.007 * np.abs(rough)
     q = p.copy()
     q[:, 1] = q[:, 1] + 0.22 * np.clip(z - 1.84, 0, None)   # top juts forward over the forehead
+    q[:, 0] = q[:, 0] / (1.0 + 1.6 * np.clip(z - 1.835, 0, None))  # flares wider toward the top
     box = rbox(q, (0, 0.010, 1.875), (0.088, 0.104, 0.085), 0.026)
     box = np.maximum(box, z - top)
     box = np.maximum(box, 1.835 - z)
@@ -239,10 +242,14 @@ def hair_sdf(p):
 def shorts_sdf(p):
     z = p[:, 2]; x = np.abs(p[:, 0])
     t = torso_parts(p); l = leg_parts(p)
-    base = U(0.05, t["pelvis"], t["glute"], t["belly"], l["thigh"], l["quad"])
-    flare = 0.014 + 0.032 * np.clip((0.74 - z) / 0.13, 0, 1)
+    legs = U(0.02, l["thigh"], l["quad"])
+    base = smin(U(0.05, t["pelvis"], t["glute"], t["belly"]), legs, 0.03)
+    flare = 0.014 + 0.024 * np.clip((0.74 - z) / 0.15, 0, 1)
     d = base - flare
-    hem = 0.60 + 0.045 * np.clip((0.11 - x) / 0.08, 0, 1)
+    # inseam gap / crotch V
+    gap = 0.004 + 0.35 * np.maximum(0, 0.75 - z)
+    d = np.maximum(d, -(np.maximum(x - gap, z - 0.75)))
+    hem = 0.58 + 0.04 * np.clip((0.11 - x) / 0.08, 0, 1)
     d = np.maximum(d, hem - z)
     d = np.maximum(d, z - 0.94)
     return d
@@ -256,7 +263,7 @@ def belt_sdf(p):
 
 
 def buckle_sdf(p):
-    q = p - V((0, BUCKLE_Y - 0.007, BELT_Z), F32)
+    q = p - V((0, BUCKLE_Y - 0.012, BELT_Z), F32)
     outer = rbox(q, (0, 0, 0), (0.038, 0.007, 0.040), 0.022)
     inner = rbox(q, (0, 0, 0), (0.027, 0.02, 0.029), 0.014)
     ring = np.maximum(outer, -inner)
@@ -275,21 +282,21 @@ def tape_sdf(p):
 def shoe_sdf(p):
     m = mir(p)
     a = rbox(m, (0.132, 0.008, 0.078), (0.052, 0.078, 0.06), 0.045)
-    b = ell(m, (0.134, -0.095, 0.052), (0.058, 0.085, 0.044))
+    b = ell(m, (0.134, -0.085, 0.052), (0.056, 0.075, 0.044))
     d = smin(a, b, 0.03)
-    return np.maximum(d, 0.008 - p[:, 2])
+    return np.maximum(d, 0.0 - p[:, 2])
 
 
 def sole_sdf(p):
     m = mir(p)
-    a = rbox(m, (0.133, -0.035, 0.005), (0.056, 0.13, 0.005), 0.004)
+    a = rbox(m, (0.133, -0.03, 0.0045), (0.05, 0.115, 0.0045), 0.004)
     return a
 
 
 # ---------------------------------------------------------------- face bits (small objects)
 def eye_white_sdf(p):
     m = mir(p)
-    return ell(m, (0.036, -0.092, 1.804), (0.0175, 0.008, 0.0085))
+    return ell(m, (0.036, -0.092, 1.8035), (0.0175, 0.008, 0.006))
 
 
 # ---------------------------------------------------------------- meshing
@@ -361,16 +368,18 @@ def body_attrs(v):
           + np.sin(v[:, 1] * 300 + v[:, 2] * 40) * 0.25)
     sw = V(W, F32) - V(S, F32); Ls = np.linalg.norm(sw)
     ts = ((mir(v) - V(S, F32)) @ (sw / Ls)) / Ls  # 0 shoulder .. 1 wrist
-    chalk = np.where(is_arm, tt + 0.09 * nz - 0.12, -1.0)
+    nz2 = (np.sin(v[:, 2] * 140 + np.sin(v[:, 1] * 90) * 2) * 0.5 + np.sin(v[:, 0] * 180 + v[:, 2] * 70) * 0.5
+           + np.sin(v[:, 1] * 230 - v[:, 2] * 120) * 0.4)
+    chalk = np.where(is_arm, tt + 0.16 * nz2 - 0.28, -1.0)
     # scattered chalk dots on upper arm and shoulder
     rng2 = np.random.default_rng(7)
     up = np.where(is_arm & (z > 1.02))[0]
     if len(up):
-        cen = v[rng2.choice(up, 70, replace=False)]
+        cen = v[rng2.choice(up, 28, replace=False)]
         dmin = np.full(len(v), 1.0, F32)
         for c in cen:
             dmin = np.minimum(dmin, norm(v - c))
-        chalk = np.where(is_arm & (dmin < 0.0055), 1.0, chalk)
+        chalk = np.where(is_arm & (dmin < 0.004), 1.0, chalk)
     chalk = np.where(is_hand, 1.0, chalk)
     # dusty spots on upper arm
     sock = (0.215 - z)
@@ -387,17 +396,19 @@ def main():
     print("body", len(v))
     print("head...")
     v, f = mesh(head_sdf, (-0.14, -0.17, 1.60), (0.14, 0.14, 1.93), 0.0018)
-    v[:, 2] += HEAD_DZ
+    v[:, 2] += HEAD_DZ; v[:, 1] += HEAD_DY
     parts["head"] = (v, f, {})
     print("beard...")
     v, f = mesh(beard_sdf, (-0.14, -0.17, 1.58), (0.14, 0.08, 1.85), 0.0016)
-    battr = {"bz": (v[:, 2] - 1.70).astype(F32), "bx": np.abs(v[:, 0]).astype(F32)}
-    v[:, 2] += HEAD_DZ
+    bxx = np.abs(v[:, 0])
+    btop = 1.748 + 0.75 * np.maximum(0, bxx - 0.04) + 0.25 * np.maximum(0, v[:, 1] + 0.03)
+    battr = {"bz": (v[:, 2] - 1.70).astype(F32), "bx": bxx.astype(F32), "btop": (btop - v[:, 2]).astype(F32)}
+    v[:, 2] += HEAD_DZ; v[:, 1] += HEAD_DY
     parts["beard"] = (v, f, battr)
     print("hair...")
     v, f = mesh(hair_sdf, (-0.14, -0.13, 1.76), (0.14, 0.15, 1.97), 0.0018)
     hattr = {"hz": (v[:, 2] - 1.80).astype(F32)}
-    v[:, 2] += HEAD_DZ
+    v[:, 2] += HEAD_DZ; v[:, 1] += HEAD_DY
     parts["hair"] = (v, f, hattr)
     print("clothes...")
     global BUCKLE_Y
@@ -420,13 +431,11 @@ def main():
     parts["tape"] = (v, f, {})
     v, f = mesh(shoe_sdf, (-0.22, -0.22, 0.0), (0.22, 0.14, 0.17), 0.003)
     parts["shoes"] = (v, f, {"y": v[:, 1].astype(F32), "z": v[:, 2].astype(F32), "x": np.abs(v[:, 0]).astype(F32)})
-    v, f = mesh(sole_sdf, (-0.22, -0.20, -0.01), (0.22, 0.14, 0.04), 0.003)
-    parts["soles"] = (v, f, {})
     v, f = mesh(teeth_sdf, (-0.07, -0.115, 1.69), (0.07, -0.09, 1.75), 0.0006)
-    v[:, 2] += HEAD_DZ
+    v[:, 2] += HEAD_DZ; v[:, 1] += HEAD_DY
     parts["teethm"] = (v, f, {})
     v, f = mesh(eye_white_sdf, (-0.07, -0.11, 1.78), (0.07, -0.07, 1.83), 0.0007)
-    v[:, 2] += HEAD_DZ
+    v[:, 2] += HEAD_DZ; v[:, 1] += HEAD_DY
     parts["eyes"] = (v, f, {})
 
     out = {}
