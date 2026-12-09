@@ -34,15 +34,17 @@ PAL = {
     "tank": ("#2c52a0", "#1b2f7a"),
     "shorts": ("#2b4a95", "#1a2c72"),
     "white": ("#f3ece2", "#c9bdb6"),
-    "chalk": ("#f2dccb", "#cfb2a4"),
+    "chalk": ("#ece6e0", "#c9bdb6"),
     "chalk_light": ("#eec3a6", "#c49078"),
     "belt": ("#5c3429", "#3b1f1d"),
-    "buckle": ("#d9d6d2", "#8f8a8c"),
+    "buckle": ("#e4e6ea", "#9a9ca6"),
     "hair": ("#a63b2a", "#6a2321"),
     "beard": ("#8a3222", "#5a1a18"),
     "beard_top": ("#a8432c", "#73281f"),
     "brow": ("#a6402b", "#7a2a22"),
     "tape": ("#e2b437", "#a77a22"),
+    "tape_line": ("#8a5f17", "#5e3f10"),
+    "belt_stitch": ("#8a5a44", "#5c3a2d"),
     "sole": ("#5b5c66", "#3a3a44"),
     "eye": ("#f4efe9", "#cfc6c4"),
     "iris": ("#4d7385", "#34505e"),
@@ -52,6 +54,7 @@ PAL = {
     "stripe_blue": ("#2c52a0", "#1b2f7a"),
 }
 LINE = "#1d1115"
+DETAIL = "#3a1a14"
 
 # ------------------------------------------------------------------ reset
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -186,13 +189,15 @@ MAT["head"] = toon("Head", "skin_face")
 MAT["beard"] = layered("Beard", "beard", [(lambda nt: mnode(nt, "LESS_THAN", attr(nt, "btop"), 0.011), "beard_top")], threshold=0.3)
 MAT["hair"] = toon("Hair", "hair", 0.42)
 MAT["shorts"] = layered("Shorts", "shorts", [
-    (lambda nt: mnode(nt, "LESS_THAN", attr(nt, "hem"), 0.005), "white"),
+    (lambda nt: mnode(nt, "LESS_THAN", attr(nt, "hem"), 0.009), "white"),
     (both(lambda nt: mnode(nt, "LESS_THAN", attr(nt, "side"), 0.005), gt("x", 0.13)), "white"),
-], lines=[lambda nt: mnode(nt, "MULTIPLY", mnode(nt, "LESS_THAN", attr(nt, "hem"), 0.0075),
-                         mnode(nt, "GREATER_THAN", attr(nt, "hem"), 0.005))])
-MAT["belt"] = toon("Belt", "belt")
+], lines=[lambda nt: mnode(nt, "MULTIPLY", mnode(nt, "LESS_THAN", attr(nt, "hem"), 0.0115),
+                         mnode(nt, "GREATER_THAN", attr(nt, "hem"), 0.009))])
+MAT["belt"] = layered("Belt", "belt", [
+    (lambda nt: mnode(nt, "LESS_THAN", mnode(nt, "ABSOLUTE", mnode(nt, "SUBTRACT", mnode(nt, "ABSOLUTE", attr(nt, "bz")), 0.044)), 0.0012), "belt_stitch")])
 MAT["buckle"] = toon("Buckle", "buckle")
-MAT["tape"] = toon("Tape", "tape")
+MAT["tape"] = layered("Tape", "tape", [
+    (lambda nt: mnode(nt, "LESS_THAN", mnode(nt, "ABSOLUTE", mnode(nt, "SUBTRACT", mnode(nt, "FRACT", mnode(nt, "MULTIPLY", mnode(nt, "ADD", attr(nt, "s"), 0.1), 90.0)), 0.5)), 0.07), "tape_line")])
 MAT["shoes"] = layered("Shoes", "white", [
     (lambda nt: mnode(nt, "MULTIPLY",
                      mnode(nt, "LESS_THAN", mnode(nt, "ABSOLUTE",
@@ -208,9 +213,10 @@ MAT["teethm"] = toon("TeethM", "teeth", 0.05)
 for k in ("iris", "mouth", "teeth", "tongue", "brow"):
     MAT[k] = toon(k.title(), k, 0.1)
 MAT["line"] = OUTLINE
+m_, nt_ = new_mat("Detail"); finish(nt_, rgb(nt_, DETAIL)); MAT["detail"] = m_
 
-OUT_W = {"body": 0.0065, "head": 0.0013, "beard": 0.0022, "hair": 0.0028, "shorts": 0.006,
-         "belt": 0.005, "buckle": 0.0015, "tape": 0.003, "shoes": 0.005, "soles": 0.004, "eyes": 0.0012, "teethm": 0.0009}
+OUT_W = {"body": 0.0088, "head": 0.0015, "beard": 0.0024, "hair": 0.0032, "shorts": 0.008,
+         "belt": 0.0065, "buckle": 0.0015, "tape": 0.0035, "shoes": 0.0065, "soles": 0.004, "eyes": 0.0012, "teethm": 0.0009}
 SMOOTH = { "belt": 4, "shoes": 4, "head": 8, "beard": 6, "hair": 2}
 
 # ------------------------------------------------------------------ geometry
@@ -301,24 +307,26 @@ for sx in (-1, 1):
     ellipsoid("lidskin", (sx * 0.036, -0.0943, 1.8118), (0.0195, 0.0078, 0.0036), "skin_face")
     # bold upper lid line
     stroke("lid", [(sx * 0.016, -0.0975, 1.8035), (sx * 0.026, -0.1025, 1.8085),
-                   (sx * 0.043, -0.1022, 1.809), (sx * 0.056, -0.0955, 1.8035)], 0.0022, "line")
+                   (sx * 0.043, -0.1022, 1.809), (sx * 0.056, -0.0955, 1.8035)], 0.0028, "line")
     stroke("lowlid", [(sx * 0.024, -0.0995, 1.7988), (sx * 0.038, -0.1002, 1.7975),
                       (sx * 0.05, -0.097, 1.8)], 0.0006, "line")
+    stroke("earc", [(sx * 0.118, -0.002, 1.81), (sx * 0.121, 0.012, 1.80), (sx * 0.12, 0.016, 1.785),
+                    (sx * 0.117, 0.006, 1.772)], 0.0009, "line")
     stroke("nostril", [(sx * 0.006, -0.1225, 1.764), (sx * 0.011, -0.1215, 1.7625)], 0.0008, "line", False)
     # brows: thick, slightly arched, red
     stroke("brow", [(sx * 0.012, -0.1135, 1.819), (sx * 0.03, -0.1145, 1.8275),
-                    (sx * 0.05, -0.1115, 1.830), (sx * 0.071, -0.1, 1.824)], 0.0095, "brow")
+                    (sx * 0.05, -0.1115, 1.830), (sx * 0.071, -0.1, 1.824)], 0.0112, "brow")
     stroke("crease", [(sx * 0.004, -0.106, 1.846), (sx * 0.025, -0.107, 1.849), (sx * 0.045, -0.104, 1.848)],
            0.0005, "line")
     # crow's feet / cheek lines
-    stroke("crow1", [(sx * 0.066, -0.087, 1.806), (sx * 0.076, -0.080, 1.809)], 0.0006, "line", False)
+    stroke("crow1", [(sx * 0.066, -0.087, 1.806), (sx * 0.076, -0.080, 1.809)], 0.0006, "detail", False)
     stroke("crow2", [(sx * 0.066, -0.088, 1.800), (sx * 0.077, -0.081, 1.799)], 0.0006, "line", False)
     stroke("bag", [(sx * 0.026, -0.0995, 1.7905), (sx * 0.042, -0.0985, 1.7875), (sx * 0.055, -0.093, 1.792)],
            0.0006, "line")
 
 
 HEAD_DZ = -0.12
-HEAD_DY = -0.025
+HEAD_DY = -0.038
 # mouth interior, teeth, tongue
 ellipsoid("mouth", (0, -0.094, 1.713), (0.068, 0.008, 0.024), "mouth")
 ellipsoid("tongue", (0, -0.1005, 1.703), (0.026, 0.006, 0.008), "tongue")
@@ -330,7 +338,7 @@ for i in range(-4, 5):
 stroke("noseside", [(0.007, -0.106, 1.83), (0.009, -0.112, 1.81), (0.011, -0.118, 1.79), (0.014, -0.121, 1.772)], 0.0009, "line")
 for ob in list(scene.objects):
     if ob.name.split(".")[0] in {"iris", "pupil", "glint", "lid", "lowlid", "brow", "crow1", "crow2", "bag",
-                                 "nosewing", "mouth", "tongue", "teeth", "toothline", "teethline", "crease", "lidskin", "noseside", "nostril", "toothdiv"}:
+                                 "nosewing", "mouth", "tongue", "teeth", "toothline", "teethline", "crease", "lidskin", "noseside", "nostril", "toothdiv", "earc"}:
         ob.location.z += HEAD_DZ
         ob.location.y += HEAD_DY
 # body lines snapped onto the (smoothed) body surface, from the front
@@ -346,7 +354,7 @@ for m in _mods:
     m.show_viewport = True
 
 
-def body_line(name, xz, width, back=False):
+def body_line(name, xz, width, back=False, mat="detail"):
     pts = []
     for x, z in xz:
         o, dv = ((x, 1.0, z), (0, -1, 0)) if back else ((x, -1.0, z), (0, 1, 0))
@@ -355,7 +363,7 @@ def body_line(name, xz, width, back=False):
             continue
         pts.append(tuple(hit[0] + hit[1] * 0.0015))
     if len(pts) >= 2:
-        stroke(name, pts, width, "line")
+        stroke(name, pts, width, mat)
 
 
 # neck / chest lines (as in reference)
