@@ -38,13 +38,13 @@ PAL = {
     "belt": ("#5c3429", "#3b1f1d"),
     "buckle": ("#d9d6d2", "#8f8a8c"),
     "hair": ("#a63b2a", "#6a2321"),
-    "beard": ("#5c1b1d", "#45131a"),
+    "beard": ("#6e2318", "#4e1716"),
     "beard_top": ("#9a3b2a", "#6c2420"),
     "brow": ("#a6402b", "#7a2a22"),
     "tape": ("#e2b437", "#a77a22"),
     "sole": ("#5b5c66", "#3a3a44"),
     "eye": ("#f4efe9", "#cfc6c4"),
-    "iris": ("#56606b", "#3b434c"),
+    "iris": ("#4d7385", "#34505e"),
     "mouth": ("#3a0e18", "#2a0912"),
     "teeth": ("#fbf2e4", "#d8cbc0"),
     "tongue": ("#b4485a", "#8a3245"),
@@ -182,7 +182,7 @@ MAT["body"] = layered("Body", "skin", [
 ], lines=[both(band("tank", 0.0022), gt("tank", -0.03))])
 MAT["head"] = toon("Head", "skin_face")
 MAT["beard"] = layered("Beard", "beard", [(gt("bz", 0.026), "beard_top")], threshold=0.3)
-MAT["hair"] = toon("Hair", "hair", 0.3)
+MAT["hair"] = toon("Hair", "hair", 0.42)
 MAT["shorts"] = layered("Shorts", "shorts", [
     (lambda nt: mnode(nt, "LESS_THAN", attr(nt, "hem"), 0.011), "white"),
     (both(lambda nt: mnode(nt, "LESS_THAN", attr(nt, "side"), 0.005), gt("x", 0.13)), "white"),
@@ -201,13 +201,14 @@ MAT["shoes"] = layered("Shoes", "white", [
 MAT["soles"] = toon("Sole", "sole")
 MAT["eyes"] = MAT["eye"] = toon("Eye", "eye", 0.05)
 MAT["skin_face"] = toon("LidSkin", "skin_face")
+MAT["teethm"] = toon("TeethM", "teeth", 0.05)
 for k in ("iris", "mouth", "teeth", "tongue", "brow"):
     MAT[k] = toon(k.title(), k, 0.1)
 MAT["line"] = OUTLINE
 
 OUT_W = {"body": 0.010, "head": 0.0022, "beard": 0.0026, "hair": 0.0035, "shorts": 0.009,
-         "belt": 0.007, "buckle": 0.0018, "tape": 0.004, "shoes": 0.007, "soles": 0.006, "eyes": 0.0012}
-SMOOTH = {"body": 14, "shorts": 6, "belt": 4, "shoes": 4, "head": 3, "beard": 4, "hair": 2}
+         "belt": 0.007, "buckle": 0.0018, "tape": 0.004, "shoes": 0.007, "soles": 0.004, "eyes": 0.0012, "teethm": 0.0009}
+SMOOTH = { "belt": 4, "shoes": 4, "head": 3, "beard": 4, "hair": 2}
 
 # ------------------------------------------------------------------ geometry
 data = np.load(os.path.join(HERE, "build", "parts.npz"))
@@ -290,16 +291,16 @@ def stroke(name, pts, width, mat, taper=True):
 
 for sx in (-1, 1):
     # iris + pupil
-    ellipsoid("iris", (sx * 0.037, -0.1004, 1.8035), (0.0052, 0.0018, 0.0056), "iris")
-    ellipsoid("pupil", (sx * 0.037, -0.1018, 1.8035), (0.0022, 0.0008, 0.0024), "mouth")
-    ellipsoid("glint", (sx * 0.0355, -0.1024, 1.805), (0.0011, 0.0004, 0.0011), "eye")
-    # heavy upper lid (skin) for the squinty look
-    ellipsoid("lidskin", (sx * 0.037, -0.0962, 1.8095), (0.0185, 0.0075, 0.0048), "skin_face")
-    # upper lid (heavy dark line)
-    stroke("lid", [(sx * 0.018, -0.0985, 1.8045), (sx * 0.03, -0.1035, 1.8065),
-                   (sx * 0.045, -0.1025, 1.8065), (sx * 0.056, -0.096, 1.804)], 0.0016, "line")
-    stroke("lowlid", [(sx * 0.025, -0.0985, 1.797), (sx * 0.04, -0.099, 1.7955),
-                      (sx * 0.052, -0.096, 1.799)], 0.0006, "line")
+    ellipsoid("iris", (sx * 0.035, -0.1003, 1.8035), (0.0068, 0.0018, 0.0075), "iris")
+    ellipsoid("pupil", (sx * 0.035, -0.1019, 1.8035), (0.0028, 0.0008, 0.003), "mouth")
+    ellipsoid("glint", (sx * 0.0335, -0.1025, 1.806), (0.0013, 0.0004, 0.0013), "eye")
+    # light upper lid skin, just trims the top of the eye
+    ellipsoid("lidskin", (sx * 0.036, -0.0945, 1.8135), (0.019, 0.0075, 0.0035), "skin_face")
+    # bold upper lid line
+    stroke("lid", [(sx * 0.016, -0.0975, 1.8035), (sx * 0.026, -0.1025, 1.8105),
+                   (sx * 0.043, -0.1022, 1.811), (sx * 0.055, -0.0955, 1.8045)], 0.0021, "line")
+    stroke("lowlid", [(sx * 0.024, -0.0995, 1.7965), (sx * 0.038, -0.1002, 1.795),
+                      (sx * 0.05, -0.097, 1.798)], 0.0006, "line")
     # brows: thick, slightly arched, red
     stroke("brow", [(sx * 0.012, -0.1125, 1.823), (sx * 0.03, -0.1135, 1.8315),
                     (sx * 0.05, -0.1105, 1.834), (sx * 0.071, -0.099, 1.828)], 0.0085, "brow")
@@ -310,27 +311,16 @@ for sx in (-1, 1):
     stroke("crow2", [(sx * 0.066, -0.088, 1.800), (sx * 0.077, -0.081, 1.799)], 0.0006, "line", False)
     stroke("bag", [(sx * 0.026, -0.0995, 1.7905), (sx * 0.042, -0.0985, 1.7875), (sx * 0.055, -0.093, 1.792)],
            0.0006, "line")
-    # nose wing line
-    stroke("nosewing", [(sx * 0.012, -0.121, 1.775), (sx * 0.021, -0.114, 1.763), (sx * 0.013, -0.117, 1.757)],
-           0.0009, "line")
 
-HEAD_DZ = -0.17
+
+HEAD_DZ = -0.15
 # mouth interior, teeth, tongue
-ellipsoid("mouth", (0, -0.1025, 1.713), (0.044, 0.012, 0.025), "mouth")
-ellipsoid("tongue", (0, -0.1075, 1.698), (0.023, 0.008, 0.008), "tongue")
-bpy.ops.mesh.primitive_cube_add(location=(0, -0.112, 1.7215))
-t = bpy.context.active_object
-t.name = "teeth"
-t.scale = (0.036, 0.006, 0.0055)
-bev = t.modifiers.new("b", "BEVEL"); bev.width = 0.004; bev.segments = 3
-sub = t.modifiers.new("s", "SUBSURF"); sub.levels = 2
-t.data.materials.append(MAT["teeth"])
-for i in range(-3, 4):
-    stroke("toothline", [(i * 0.0085, -0.1182, 1.7235), (i * 0.0085, -0.1182, 1.7195)], 0.0002, "line", False)
-stroke("teethline", [(-0.034, -0.1186, 1.716), (0, -0.1195, 1.7155), (0.034, -0.1186, 1.716)], 0.0006, "line", False)
+ellipsoid("mouth", (0, -0.094, 1.721), (0.055, 0.008, 0.028), "mouth")
+ellipsoid("tongue", (0, -0.1005, 1.703), (0.026, 0.006, 0.008), "tongue")
+stroke("noseside", [(0.008, -0.111, 1.818), (0.011, -0.118, 1.79), (0.014, -0.121, 1.772)], 0.0008, "line")
 for ob in list(scene.objects):
     if ob.name.split(".")[0] in {"iris", "pupil", "glint", "lid", "lowlid", "brow", "crow1", "crow2", "bag",
-                                 "nosewing", "mouth", "tongue", "teeth", "toothline", "teethline", "crease", "lidskin"}:
+                                 "nosewing", "mouth", "tongue", "teeth", "toothline", "teethline", "crease", "lidskin", "noseside"}:
         ob.location.z += HEAD_DZ
 # body lines snapped onto the (smoothed) body surface, from the front
 from mathutils.bvhtree import BVHTree
@@ -345,10 +335,11 @@ for m in _mods:
     m.show_viewport = True
 
 
-def body_line(name, xz, width):
+def body_line(name, xz, width, back=False):
     pts = []
     for x, z in xz:
-        hit = _bvh.ray_cast(Vector((x, -1.0, z)), Vector((0, 1, 0)))
+        o, dv = ((x, 1.0, z), (0, -1, 0)) if back else ((x, -1.0, z), (0, 1, 0))
+        hit = _bvh.ray_cast(Vector(o), Vector(dv))
         if hit[0] is None:
             continue
         pts.append(tuple(hit[0] + hit[1] * 0.0015))
@@ -364,6 +355,12 @@ for sx in (-1, 1):
     body_line("knee", [(sx * 0.10, 0.50), (sx * 0.125, 0.485), (sx * 0.15, 0.50)], 0.0013)
     body_line("knee2", [(sx * 0.105, 0.455), (sx * 0.125, 0.445), (sx * 0.145, 0.455)], 0.0011)
     body_line("delt", [(sx * 0.215, 1.30), (sx * 0.24, 1.25), (sx * 0.26, 1.21)], 0.0012)
+    body_line("bicep", [(sx * 0.285, 1.20), (sx * 0.30, 1.14), (sx * 0.305, 1.09)], 0.0011)
+    body_line("forearm", [(sx * 0.33, 1.00), (sx * 0.335, 0.94), (sx * 0.34, 0.89)], 0.0010)
+    body_line("quad", [(sx * 0.07, 0.58), (sx * 0.085, 0.53), (sx * 0.10, 0.50)], 0.0011)
+    body_line("calf", [(sx * 0.11, 0.40), (sx * 0.12, 0.33), (sx * 0.125, 0.27)], 0.0012, back=True)
+    body_line("calf2", [(sx * 0.16, 0.41), (sx * 0.155, 0.34)], 0.0010, back=True)
+    body_line("shoulderblade", [(sx * 0.12, 1.30), (sx * 0.15, 1.22), (sx * 0.14, 1.15)], 0.0011, back=True)
     body_line("shin", [(sx * 0.112, 0.40), (sx * 0.115, 0.30), (sx * 0.118, 0.24)], 0.0010)
 
 # ------------------------------------------------------------------ light & render
