@@ -111,11 +111,11 @@ def hand_parts(p):
     m = V(W, F32) + (m - V(W, F32)) / 1.2
     hc = V(W) + V((0.006, -0.004, -0.072))
     return {k: d * 1.2 for k, d in {
-        "palm": rbox(m, hc + V((0, 0, 0.008)), (0.024, 0.044, 0.042), 0.022),
+        "palm": rbox(m, hc + V((0, 0, 0.0)), (0.022, 0.041, 0.038), 0.02),
         "thumb": rcone(m, V(W) + V((-0.022, -0.03, -0.03)), V(W) + V((-0.034, -0.05, -0.078)), 0.017, 0.013),
         **{f"f{i}": U(0.006,
-                      rcone(m, hc + V((0.002, yi, -0.028)), hc + V((-0.006, yi * 1.05, -0.075 + li)), 0.0135, 0.012),
-                      rcone(m, hc + V((-0.006, yi * 1.05, -0.075 + li)), hc + V((-0.028, yi * 1.05, -0.088 + li)), 0.012, 0.0105))
+                      rcone(m, hc + V((0.002, yi, -0.028)), hc + V((-0.006, yi * 1.05, -0.084 + li)), 0.0118, 0.0105),
+                      rcone(m, hc + V((-0.006, yi * 1.05, -0.084 + li)), hc + V((-0.026, yi * 1.05, -0.098 + li)), 0.0105, 0.009))
            for i, (yi, li) in enumerate(((-0.033, 0.006), (-0.011, 0.0), (0.011, 0.002), (0.032, 0.012)))},
     }.items()}
 
@@ -123,9 +123,9 @@ def hand_parts(p):
 def leg_parts(p):
     m = mir(p)
     return {
-        "thigh": rcone(m, HP, K, 0.115, 0.07),
-        "quad": ell(m, lerp(HP, K, 0.5) + V((0.012, -0.03, 0)), (0.078, 0.064, 0.15)),
-        "calf": ell(m, (0.136, 0.05, 0.34), (0.066, 0.074, 0.11)),
+        "thigh": rcone(m, HP, K, 0.13, 0.075),
+        "quad": ell(m, lerp(HP, K, 0.5) + V((0.012, -0.03, 0)), (0.088, 0.072, 0.15)),
+        "calf": ell(m, (0.136, 0.05, 0.34), (0.072, 0.081, 0.115)),
         "shin": rcone(m, K, AN, 0.058, 0.040),
         "foot": rcone(m, AN, (0.13, -0.10, 0.04), 0.042, 0.035),
     }
@@ -205,8 +205,7 @@ def beard_sdf(p):
     thick = 0.009 * np.clip((top - z) / 0.02, 0.12, 1.0)
     d = head_core(p) - thick
     # rounded U-shaped chin
-    d = smin(d, ell(p, (0, -0.045, 1.662), (0.056, 0.055, 0.034)), 0.02)
-    d = np.maximum(d, 1.628 - p[:, 2])
+    d = smin(d, ell(p, (0, -0.045, 1.657), (0.056, 0.055, 0.036)), 0.02)
     d = np.maximum(d, z - top)
     d = np.maximum(d, y - 0.035)          # nothing behind the ears
     # neck beard: fade down the throat
@@ -221,7 +220,9 @@ def hair_sdf(p):
     saw2 = np.abs(((y * 37 + 0.3 * np.sin(x * 70)) % 1.0) - 0.5) * 2
     rough = (0.5 * np.sin(x * 330 + 2.0 * np.sin(y * 90)) + 0.35 * np.sin(y * 410 + x * 120)
              + 0.3 * np.sin(x * 170 - y * 260 + 1.7))
-    top = 1.912 + 0.002 * saw + 0.008 * np.clip(rough + 0.35, 0, None)
+    rough2 = (0.6 * np.sin(x * 190 + 1.5 * np.sin(y * 70) + 0.7) * np.sin(y * 150 + x * 40)
+              + 0.4 * np.sin(x * 95 - y * 120 + 2.1))
+    top = 1.912 + 0.009 * np.clip(rough2 + 0.2, 0, None)
     q = p.copy()
     q[:, 1] = q[:, 1] + 0.22 * np.clip(z - 1.84, 0, None)   # top juts forward over the forehead
     q[:, 0] = q[:, 0] / (1.0 + 1.6 * np.clip(z - 1.835, 0, None))  # flares wider toward the top
