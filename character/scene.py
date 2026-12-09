@@ -29,8 +29,8 @@ def hexc(h, a=1.0):
 
 
 PAL = {
-    "skin": ("#e6b089", "#b67455"),
-    "skin_face": ("#e2a882", "#a8644c"),
+    "skin": ("#dba47c", "#b8775a"),
+    "skin_face": ("#d99f78", "#a8644c"),
     "tank": ("#2c52a0", "#1b2f7a"),
     "shorts": ("#2b4a95", "#1a2c72"),
     "white": ("#f3ece2", "#c9bdb6"),
@@ -186,10 +186,10 @@ MAT["head"] = toon("Head", "skin_face")
 MAT["beard"] = layered("Beard", "beard", [(lambda nt: mnode(nt, "LESS_THAN", attr(nt, "btop"), 0.011), "beard_top")], threshold=0.3)
 MAT["hair"] = toon("Hair", "hair", 0.42)
 MAT["shorts"] = layered("Shorts", "shorts", [
-    (lambda nt: mnode(nt, "LESS_THAN", attr(nt, "hem"), 0.008), "white"),
+    (lambda nt: mnode(nt, "LESS_THAN", attr(nt, "hem"), 0.005), "white"),
     (both(lambda nt: mnode(nt, "LESS_THAN", attr(nt, "side"), 0.005), gt("x", 0.13)), "white"),
-], lines=[lambda nt: mnode(nt, "MULTIPLY", mnode(nt, "LESS_THAN", attr(nt, "hem"), 0.0115),
-                         mnode(nt, "GREATER_THAN", attr(nt, "hem"), 0.008))])
+], lines=[lambda nt: mnode(nt, "MULTIPLY", mnode(nt, "LESS_THAN", attr(nt, "hem"), 0.0075),
+                         mnode(nt, "GREATER_THAN", attr(nt, "hem"), 0.005))])
 MAT["belt"] = toon("Belt", "belt")
 MAT["buckle"] = toon("Buckle", "buckle")
 MAT["tape"] = toon("Tape", "tape")
@@ -199,7 +199,7 @@ MAT["shoes"] = layered("Shoes", "white", [
                           mnode(nt, "SUBTRACT", attr(nt, "z"),
                                mnode(nt, "ADD", mnode(nt, "MULTIPLY", attr(nt, "y"), 0.55), 0.075))), 0.008),
                      mnode(nt, "GREATER_THAN", attr(nt, "x"), 0.165)), "stripe_blue"),
-    (lambda nt: mnode(nt, "LESS_THAN", attr(nt, "z"), 0.013), "sole"),
+    (lambda nt: mnode(nt, "LESS_THAN", attr(nt, "z"), 0.02), "sole"),
 ])
 MAT["soles"] = toon("Sole", "sole")
 MAT["eyes"] = MAT["eye"] = toon("Eye", "eye", 0.05)
@@ -209,8 +209,8 @@ for k in ("iris", "mouth", "teeth", "tongue", "brow"):
     MAT[k] = toon(k.title(), k, 0.1)
 MAT["line"] = OUTLINE
 
-OUT_W = {"body": 0.010, "head": 0.0013, "beard": 0.0026, "hair": 0.0035, "shorts": 0.009,
-         "belt": 0.007, "buckle": 0.0018, "tape": 0.004, "shoes": 0.007, "soles": 0.004, "eyes": 0.0012, "teethm": 0.0009}
+OUT_W = {"body": 0.0065, "head": 0.0013, "beard": 0.0022, "hair": 0.0028, "shorts": 0.006,
+         "belt": 0.005, "buckle": 0.0015, "tape": 0.003, "shoes": 0.005, "soles": 0.004, "eyes": 0.0012, "teethm": 0.0009}
 SMOOTH = { "belt": 4, "shoes": 4, "head": 8, "beard": 6, "hair": 2}
 
 # ------------------------------------------------------------------ geometry
@@ -317,17 +317,17 @@ for sx in (-1, 1):
            0.0006, "line")
 
 
-HEAD_DZ = -0.15
+HEAD_DZ = -0.12
 HEAD_DY = -0.025
 # mouth interior, teeth, tongue
-ellipsoid("mouth", (0, -0.094, 1.713), (0.062, 0.008, 0.021), "mouth")
+ellipsoid("mouth", (0, -0.094, 1.713), (0.068, 0.008, 0.024), "mouth")
 ellipsoid("tongue", (0, -0.1005, 1.703), (0.026, 0.006, 0.008), "tongue")
 for i in range(-4, 5):
-    xx = i * 0.0115
-    zt = 1.729 + 0.010 * (xx / 0.062) ** 2
+    xx = i * 0.0125
+    zt = 1.731 + 0.011 * (xx / 0.068) ** 2
     if i != 0:
-        stroke("toothdiv", [(xx, -0.1068, zt - 0.001), (xx * 0.99, -0.1068, zt - 0.011)], 0.00028, "line", False)
-stroke("noseside", [(0.008, -0.111, 1.818), (0.011, -0.118, 1.79), (0.014, -0.121, 1.772)], 0.0008, "line")
+        stroke("toothdiv", [(xx, -0.1068, zt - 0.001), (xx * 0.99, -0.1068, zt - 0.013)], 0.00028, "line", False)
+stroke("noseside", [(0.007, -0.106, 1.83), (0.009, -0.112, 1.81), (0.011, -0.118, 1.79), (0.014, -0.121, 1.772)], 0.0009, "line")
 for ob in list(scene.objects):
     if ob.name.split(".")[0] in {"iris", "pupil", "glint", "lid", "lowlid", "brow", "crow1", "crow2", "bag",
                                  "nosewing", "mouth", "tongue", "teeth", "toothline", "teethline", "crease", "lidskin", "noseside", "nostril", "toothdiv"}:
@@ -366,12 +366,13 @@ for sx in (-1, 1):
     body_line("knee", [(sx * 0.10, 0.50), (sx * 0.125, 0.485), (sx * 0.15, 0.50)], 0.0013)
     body_line("knee2", [(sx * 0.105, 0.455), (sx * 0.125, 0.445), (sx * 0.145, 0.455)], 0.0011)
     body_line("delt", [(sx * 0.215, 1.30), (sx * 0.24, 1.25), (sx * 0.26, 1.21)], 0.0012)
-    body_line("bicep", [(sx * 0.285, 1.20), (sx * 0.30, 1.14), (sx * 0.305, 1.09)], 0.0011)
-    body_line("forearm", [(sx * 0.33, 1.00), (sx * 0.335, 0.94), (sx * 0.34, 0.89)], 0.0010)
+    body_line("bicep", [(sx * 0.278, 1.20), (sx * 0.29, 1.14), (sx * 0.293, 1.09)], 0.0011)
+    body_line("forearm", [(sx * 0.312, 1.00), (sx * 0.316, 0.94), (sx * 0.32, 0.89)], 0.0010)
     body_line("quad", [(sx * 0.07, 0.58), (sx * 0.085, 0.53), (sx * 0.10, 0.50)], 0.0011)
     body_line("calf", [(sx * 0.11, 0.40), (sx * 0.12, 0.33), (sx * 0.125, 0.27)], 0.0012, back=True)
     body_line("calf2", [(sx * 0.16, 0.41), (sx * 0.155, 0.34)], 0.0010, back=True)
     body_line("shoulderblade", [(sx * 0.12, 1.30), (sx * 0.15, 1.22), (sx * 0.14, 1.15)], 0.0011, back=True)
+    body_line("fold", [(sx * 0.05, 1.12), (sx * 0.10, 1.10), (sx * 0.14, 1.115)], 0.0009)
     body_line("shin", [(sx * 0.112, 0.40), (sx * 0.115, 0.30), (sx * 0.118, 0.24)], 0.0010)
 
 # ------------------------------------------------------------------ light & render
