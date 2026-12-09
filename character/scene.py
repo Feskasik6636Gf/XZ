@@ -29,8 +29,8 @@ def hexc(h, a=1.0):
 
 
 PAL = {
-    "skin": ("#e8b48f", "#b8775c"),
-    "skin_face": ("#e3a985", "#a9654f"),
+    "skin": ("#e6b089", "#b67455"),
+    "skin_face": ("#e2a882", "#a8644c"),
     "tank": ("#2c52a0", "#1b2f7a"),
     "shorts": ("#2b4a95", "#1a2c72"),
     "white": ("#f3ece2", "#c9bdb6"),
@@ -38,8 +38,9 @@ PAL = {
     "belt": ("#5c3429", "#3b1f1d"),
     "buckle": ("#d9d6d2", "#8f8a8c"),
     "hair": ("#a63b2a", "#6a2321"),
-    "beard": ("#7a2a24", "#561a1f"),
-    "brow": ("#8e3326", "#5e1f1f"),
+    "beard": ("#5c1b1d", "#45131a"),
+    "beard_top": ("#9a3b2a", "#6c2420"),
+    "brow": ("#a6402b", "#7a2a22"),
     "tape": ("#e2b437", "#a77a22"),
     "sole": ("#5b5c66", "#3a3a44"),
     "eye": ("#f4efe9", "#cfc6c4"),
@@ -65,7 +66,7 @@ def new_mat(name):
     return m, nt
 
 
-def light_factor(nt, threshold=0.22):
+def light_factor(nt, threshold=0.16):
     diff = nt.nodes.new("ShaderNodeBsdfDiffuse")
     diff.inputs["Color"].default_value = (1, 1, 1, 1)
     s2r = nt.nodes.new("ShaderNodeShaderToRGB")
@@ -126,7 +127,7 @@ def finish(nt, color):
     nt.links.new(em.outputs[0], out.inputs["Surface"])
 
 
-def toon(name, key, threshold=0.22):
+def toon(name, key, threshold=0.16):
     m, nt = new_mat(name)
     lit, sh = PAL[key]
     f = light_factor(nt, threshold)
@@ -134,7 +135,7 @@ def toon(name, key, threshold=0.22):
     return m
 
 
-def layered(name, base, layers, threshold=0.22, lines=()):
+def layered(name, base, layers, threshold=0.16, lines=()):
     """layers: list of (mask_socket_builder(nt) -> socket 0/1, palette key)"""
     m, nt = new_mat(name)
     lit = rgb(nt, PAL[base][0]); sh = rgb(nt, PAL[base][1])
@@ -180,10 +181,11 @@ MAT["body"] = layered("Body", "skin", [
     (both(gt("tank", 0.0), gt("stripe", 0.5)), "white"),
 ], lines=[both(band("tank", 0.0022), gt("tank", -0.03))])
 MAT["head"] = toon("Head", "skin_face")
-MAT["beard"] = toon("Beard", "beard", 0.3)
+MAT["beard"] = layered("Beard", "beard", [(gt("bz", 0.026), "beard_top")], threshold=0.3)
 MAT["hair"] = toon("Hair", "hair", 0.3)
 MAT["shorts"] = layered("Shorts", "shorts", [
     (lambda nt: mnode(nt, "LESS_THAN", attr(nt, "hem"), 0.011), "white"),
+    (both(lambda nt: mnode(nt, "LESS_THAN", attr(nt, "side"), 0.005), gt("x", 0.13)), "white"),
 ], lines=[lambda nt: mnode(nt, "MULTIPLY", mnode(nt, "LESS_THAN", attr(nt, "hem"), 0.017),
                          mnode(nt, "GREATER_THAN", attr(nt, "hem"), 0.011))])
 MAT["belt"] = toon("Belt", "belt")
@@ -198,12 +200,14 @@ MAT["shoes"] = layered("Shoes", "white", [
 ])
 MAT["soles"] = toon("Sole", "sole")
 MAT["eyes"] = MAT["eye"] = toon("Eye", "eye", 0.05)
+MAT["skin_face"] = toon("LidSkin", "skin_face")
 for k in ("iris", "mouth", "teeth", "tongue", "brow"):
     MAT[k] = toon(k.title(), k, 0.1)
 MAT["line"] = OUTLINE
 
-OUT_W = {"body": 0.0065, "head": 0.0025, "beard": 0.0022, "hair": 0.003, "shorts": 0.006,
-         "belt": 0.005, "buckle": 0.0015, "tape": 0.003, "shoes": 0.005, "soles": 0.005, "eyes": 0.0012}
+OUT_W = {"body": 0.010, "head": 0.0022, "beard": 0.0026, "hair": 0.0035, "shorts": 0.009,
+         "belt": 0.007, "buckle": 0.0018, "tape": 0.004, "shoes": 0.007, "soles": 0.006, "eyes": 0.0012}
+SMOOTH = {"body": 14, "shorts": 6, "belt": 4, "shoes": 4, "head": 3, "beard": 4, "hair": 2}
 
 # ------------------------------------------------------------------ geometry
 data = np.load(os.path.join(HERE, "build", "parts.npz"))
@@ -242,6 +246,10 @@ for name in names:
     ob = bpy.data.objects.new(name, me)
     scene.collection.objects.link(ob)
     ob.data.materials.append(MAT[name])
+    if name in SMOOTH:
+        sm = ob.modifiers.new("Smooth", "SMOOTH")
+        sm.factor = 0.5
+        sm.iterations = SMOOTH[name]
     add_outline(ob, OUT_W.get(name, 0.004))
     OBJ[name] = ob
 
@@ -285,14 +293,18 @@ for sx in (-1, 1):
     ellipsoid("iris", (sx * 0.037, -0.1004, 1.8035), (0.0052, 0.0018, 0.0056), "iris")
     ellipsoid("pupil", (sx * 0.037, -0.1018, 1.8035), (0.0022, 0.0008, 0.0024), "mouth")
     ellipsoid("glint", (sx * 0.0355, -0.1024, 1.805), (0.0011, 0.0004, 0.0011), "eye")
+    # heavy upper lid (skin) for the squinty look
+    ellipsoid("lidskin", (sx * 0.037, -0.0962, 1.8095), (0.0185, 0.0075, 0.0048), "skin_face")
     # upper lid (heavy dark line)
-    stroke("lid", [(sx * 0.018, -0.0985, 1.8045), (sx * 0.03, -0.1015, 1.809),
-                   (sx * 0.045, -0.1005, 1.809), (sx * 0.056, -0.096, 1.804)], 0.0016, "line")
+    stroke("lid", [(sx * 0.018, -0.0985, 1.8045), (sx * 0.03, -0.1035, 1.8065),
+                   (sx * 0.045, -0.1025, 1.8065), (sx * 0.056, -0.096, 1.804)], 0.0016, "line")
     stroke("lowlid", [(sx * 0.025, -0.0985, 1.797), (sx * 0.04, -0.099, 1.7955),
                       (sx * 0.052, -0.096, 1.799)], 0.0006, "line")
     # brows: thick, slightly arched, red
-    stroke("brow", [(sx * 0.013, -0.1135, 1.826), (sx * 0.03, -0.114, 1.8335),
-                    (sx * 0.05, -0.1105, 1.8355), (sx * 0.07, -0.100, 1.829)], 0.0055, "brow")
+    stroke("brow", [(sx * 0.012, -0.1125, 1.823), (sx * 0.03, -0.1135, 1.8315),
+                    (sx * 0.05, -0.1105, 1.834), (sx * 0.071, -0.099, 1.828)], 0.0085, "brow")
+    stroke("crease", [(sx * 0.004, -0.106, 1.846), (sx * 0.025, -0.107, 1.849), (sx * 0.045, -0.104, 1.848)],
+           0.0005, "line")
     # crow's feet / cheek lines
     stroke("crow1", [(sx * 0.066, -0.087, 1.806), (sx * 0.076, -0.080, 1.809)], 0.0006, "line", False)
     stroke("crow2", [(sx * 0.066, -0.088, 1.800), (sx * 0.077, -0.081, 1.799)], 0.0006, "line", False)
@@ -302,28 +314,57 @@ for sx in (-1, 1):
     stroke("nosewing", [(sx * 0.012, -0.121, 1.775), (sx * 0.021, -0.114, 1.763), (sx * 0.013, -0.117, 1.757)],
            0.0009, "line")
 
-HEAD_DZ = -0.20
+HEAD_DZ = -0.17
 # mouth interior, teeth, tongue
-ellipsoid("mouth", (0, -0.1025, 1.719), (0.046, 0.012, 0.026), "mouth")
-ellipsoid("tongue", (0, -0.1075, 1.704), (0.024, 0.008, 0.009), "tongue")
-bpy.ops.mesh.primitive_cube_add(location=(0, -0.112, 1.7275))
+ellipsoid("mouth", (0, -0.1025, 1.713), (0.044, 0.012, 0.025), "mouth")
+ellipsoid("tongue", (0, -0.1075, 1.698), (0.023, 0.008, 0.008), "tongue")
+bpy.ops.mesh.primitive_cube_add(location=(0, -0.112, 1.7215))
 t = bpy.context.active_object
 t.name = "teeth"
-t.scale = (0.038, 0.006, 0.0055)
+t.scale = (0.036, 0.006, 0.0055)
 bev = t.modifiers.new("b", "BEVEL"); bev.width = 0.004; bev.segments = 3
 sub = t.modifiers.new("s", "SUBSURF"); sub.levels = 2
 t.data.materials.append(MAT["teeth"])
-for i in range(-4, 5):
-    stroke("toothline", [(i * 0.0078, -0.1185, 1.7325), (i * 0.0078, -0.1185, 1.7225)], 0.00035, "line", False)
-stroke("teethline", [(-0.036, -0.1186, 1.722), (0, -0.1195, 1.7215), (0.036, -0.1186, 1.722)], 0.0007, "line", False)
+for i in range(-3, 4):
+    stroke("toothline", [(i * 0.0085, -0.1182, 1.7235), (i * 0.0085, -0.1182, 1.7195)], 0.0002, "line", False)
+stroke("teethline", [(-0.034, -0.1186, 1.716), (0, -0.1195, 1.7155), (0.034, -0.1186, 1.716)], 0.0006, "line", False)
 for ob in list(scene.objects):
     if ob.name.split(".")[0] in {"iris", "pupil", "glint", "lid", "lowlid", "brow", "crow1", "crow2", "bag",
-                                 "nosewing", "mouth", "tongue", "teeth", "toothline", "teethline"}:
+                                 "nosewing", "mouth", "tongue", "teeth", "toothline", "teethline", "crease", "lidskin"}:
         ob.location.z += HEAD_DZ
+# body lines snapped onto the (smoothed) body surface, from the front
+from mathutils.bvhtree import BVHTree
+_dg = bpy.context.evaluated_depsgraph_get()
+_body = OBJ["body"]
+_mods = [m for m in _body.modifiers if m.type == "SOLIDIFY"]
+for m in _mods:
+    m.show_viewport = False
+_dg.update()
+_bvh = BVHTree.FromObject(_body, _dg)
+for m in _mods:
+    m.show_viewport = True
+
+
+def body_line(name, xz, width):
+    pts = []
+    for x, z in xz:
+        hit = _bvh.ray_cast(Vector((x, -1.0, z)), Vector((0, 1, 0)))
+        if hit[0] is None:
+            continue
+        pts.append(tuple(hit[0] + hit[1] * 0.0015))
+    if len(pts) >= 2:
+        stroke(name, pts, width, "line")
+
+
 # neck / chest lines (as in reference)
 for sx in (-1, 1):
-    stroke("clav", [(sx * 0.05, -0.125, 1.335), (sx * 0.10, -0.118, 1.345), (sx * 0.15, -0.105, 1.355)],
-           0.0010, "line")
+    body_line("clav", [(sx * 0.045, 1.335), (sx * 0.10, 1.345), (sx * 0.15, 1.36)], 0.0014)
+    body_line("necktend", [(sx * 0.035, 1.47), (sx * 0.05, 1.41), (sx * 0.06, 1.355)], 0.0012)
+    body_line("pecline", [(sx * 0.02, 1.30), (sx * 0.012, 1.275)], 0.0012)
+    body_line("knee", [(sx * 0.10, 0.50), (sx * 0.125, 0.485), (sx * 0.15, 0.50)], 0.0013)
+    body_line("knee2", [(sx * 0.105, 0.455), (sx * 0.125, 0.445), (sx * 0.145, 0.455)], 0.0011)
+    body_line("delt", [(sx * 0.215, 1.30), (sx * 0.24, 1.25), (sx * 0.26, 1.21)], 0.0012)
+    body_line("shin", [(sx * 0.112, 0.40), (sx * 0.115, 0.30), (sx * 0.118, 0.24)], 0.0010)
 
 # ------------------------------------------------------------------ light & render
 sun = bpy.data.lights.new("Sun", "SUN")
@@ -332,7 +373,7 @@ sun.angle = 0.0
 sun.use_shadow = False
 sun_ob = bpy.data.objects.new("Sun", sun)
 scene.collection.objects.link(sun_ob)
-sun_ob.rotation_euler = (math.radians(50), 0, math.radians(-35))
+sun_ob.rotation_euler = (math.radians(55), 0, math.radians(-25))
 
 world = bpy.data.worlds.new("W")
 world.use_nodes = True
