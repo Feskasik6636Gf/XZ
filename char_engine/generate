@@ -1,0 +1,6 @@
+#!/bin/sh
+# Character generator. Usage: sh generate --age old --gender female ...
+HERE=$(cd "$(dirname "$0")" && pwd)
+PY=${CHAR_PY:-/opt/bvenv/bin/python}
+[ -x "$PY" ] || PY=python3
+exec "$PY" -I "$HERE/engine/generate.py" "$@"
