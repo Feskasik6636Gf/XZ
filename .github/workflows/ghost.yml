@@ -14,6 +14,9 @@ on:
     branches: [ghost-short]
     paths: [".github/run.txt"]
 
+permissions:
+  contents: write
+
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -44,8 +47,8 @@ jobs:
       - run: |
           mkdir -p out
           python audio/voice_prep.py shorts/ghost/vo.mp3 --out out/voice_ru.wav --lang ru --speed 1.0 --model medium --words-out out/words_ru.json 2>&1 | tail -20
-      - uses: actions/upload-artifact@v4
-        with: { name: words, path: "out/words_ru.json" }
+      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: bash .github/publish.sh words out/words_ru.json
 
   stills:
     needs: plan
@@ -70,9 +73,9 @@ jobs:
             npx remotion still shorts/ghost/index.ts Ghost out/stills/f$(printf %04d $f).png --frame=$f --gl=swangle --timeout=240000 > out/still_$f.log 2>&1 || (tail -30 out/still_$f.log; exit 1)
             tail -2 out/still_$f.log
           done
-      - uses: actions/upload-artifact@v4
+      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         if: always()
-        with: { name: stills, path: "out/stills/\nout/*.log" }
+        run: bash .github/publish.sh stills/${{ github.run_id }} out/stills/*.png out/*.log
 
   render:
     needs: plan
@@ -107,6 +110,9 @@ jobs:
           ffmpeg -y -loglevel error -i out/raw.mp4 -vf "select=gte(n\,$DROP),setpts=PTS-STARTPTS" -c:v libx264 -crf 16 -pix_fmt yuv420p -r 30 out/parts/p$P.mp4
       - uses: actions/upload-artifact@v4
         with: { name: "part-${{ matrix.part }}", path: out/parts/ }
+      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        if: failure()
+        run: cp out/render.log out/render_${{ matrix.part }}.log; bash .github/publish.sh logs/${{ github.run_id }} out/render_${{ matrix.part }}.log
 
   join:
     needs: render
@@ -121,5 +127,5 @@ jobs:
           ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy video.mp4
           ffmpeg -y -loglevel error -i video.mp4 -i shorts/ghost/voice_ru.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest ghost_720x1280.mp4
           ffprobe -v error -show_entries stream=width,height,duration -of csv=p=0 ghost_720x1280.mp4
-      - uses: actions/upload-artifact@v4
-        with: { name: final, path: ghost_720x1280.mp4 }
+      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: bash .github/publish.sh final/${{ github.run_id }} ghost_720x1280.mp4
