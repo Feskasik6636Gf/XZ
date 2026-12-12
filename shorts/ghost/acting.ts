@@ -20,6 +20,8 @@ export function stance(o: Stance): Pose3 {
   return { hips: c, turn: g, lean: o.lean, bend: o.bend, head: o.head, footR: w > 0 ? support : free, footL: w > 0 ? free : support, kneePoleR: w > 0 ? kneeA : kneeB, kneePoleL: w > 0 ? kneeB : kneeA,
     handR: local(c, g, ...o.handR), handL: local(c, g, ...o.handL), elbowPoleR: o.elbowR ?? dl(g, 1, -0.2, -0.3), elbowPoleL: o.elbowL ?? dl(g, -1, -0.2, -0.3), face: o.face };
 }
+/** angle mix along the shortest way round */
+const mixA = (a: number, b: number, t: number) => { let d = b - a; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return a + d * t; };
 const breathe = (f: number, ph = 0) => 0.012 * Math.sin((f + ph) * 0.13);
 const speaking = (base: Face, f: number, words: { t: string; f0: number; f1: number }[]): Face => { const s = talk(f, words); return s.talking ? { ...base, mouth: "talk", talk: s.mouth } : base; };
 
@@ -41,7 +43,7 @@ const soldierFace = (c: CastMember, f: number, i: number, extra: Partial<Face> =
 
 /** the four trench mates stand in a row; who laughs, who talks */
 function mates(F: number, xs: number[], z: number, faceOf: (c: CastMember, i: number) => Face, look: [number, number], extra?: (i: number, p: Pose3) => Pose3): Actor[] {
-  return xs.map((x, i) => { const c = SOLDIERS[i % 4], at = D2(x, z), turn = mix(towards(at, look), towards(at, camOf(F)), 0.55);
+  return xs.map((x, i) => { const c = SOLDIERS[i % 4], at = D2(x, z), turn = mixA(towards(at, look), towards(at, camOf(F)), 0.55);
     let p = stance({ at, turn, weight: i % 2 ? -1 : 1, open: 0.08, lean: [0, breathe(F, i * 11)], handR: [0.5, 0.32, 0.12], handL: [-0.5, 0.32, 0.12], face: faceOf(c, i),
       head: { turn: mix(-0.2, 0.2, (i % 3) / 2), dy: breathe(F, i * 7) } });
     if (extra) p = extra(i, p);
@@ -72,7 +74,7 @@ export function actorsAt(F: number): Actor[] {
           if (i === 1) { p.handR = local(p.hips, p.turn, 0.35, 0.55, 0.28); p.handL = local(p.hips, p.turn, -0.35, 0.55, 0.28); }   // holds his belly
           if (i === 2) p.handR = local(p.hips, p.turn, 0.4, 1.55 + 0.05 * Math.sin(F * 0.8), 0.3);   // wipes a tear
           return p; });
-      const g = stance({ at: gAt, turn: mix(towards(gAt, D2(1.5, 0.55)), towards(gAt, cam), 0.5), handR: [0.48, 0.3, 0.15], handL: [-0.48, 0.3, 0.15], face: ghostFace(F),
+      const g = stance({ at: gAt, turn: mixA(towards(gAt, D2(1.5, 0.55)), towards(gAt, cam), 0.5), handR: [0.48, 0.3, 0.15], handL: [-0.48, 0.3, 0.15], face: ghostFace(F),
         head: { turn: -0.3 + 0.25 * ramp(f, 60, 80), tilt: 0.04 }, lean: [0, breathe(F)] });
       return [{ id: "ghost", style: GHOST.style, pose: g }, ...out];
     }
@@ -112,9 +114,9 @@ export function actorsAt(F: number): Actor[] {
     }
     case "crawl": return [];
     default: {   // dawn: back in the trench with the map; a week later the whole company wants sheets
-      const gAt = D2(-0.6, 0.5), sheets = F >= 1480, salute = ramp(F, 1528, 1540);
+      const gAt = D2(-0.45, 0.5), sheets = F >= 1480, salute = ramp(F, 1528, 1540);
       const g = stance({ at: gAt, turn: towards(gAt, cam), handR: [0.45, 0.62, 0.42], handL: [-0.3, 0.62, 0.42], face: ghostFace(F, F > 1528 ? PROUD : {}), head: { turn: 0.1 }, lean: [0, breathe(F)] });
-      const mm = mates(F, [-2.1, 0.9, 1.8], 0.65, (c, i) => soldierFace(c, F, i, F > 1528 ? { eyes: "moon", lid: 0.5, mouth: "smile" } : { mouth: "o" }), gAt,
+      const mm = mates(F, [-1.55, 0.55, 1.45], 0.75, (c, i) => soldierFace(c, F, i, F > 1528 ? { eyes: "moon", lid: 0.5, mouth: "smile" } : { mouth: "o" }), gAt,
         (i, p) => { if (i !== 1) p.handR = mix3(p.handR, local(p.hips, p.turn, 0.3, 1.78, 0.34), salute); return p; });
       if (sheets) mm.forEach((a) => { a.style = { ...a.style, clothes: [...(GHOST.style.clothes ?? [])], coatTail: GHOST.style.coatTail, furCollar: GHOST.style.furCollar }; });
       return [{ id: "ghost", style: GHOST.style, pose: g }, ...mm];

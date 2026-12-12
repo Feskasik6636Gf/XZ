@@ -101,11 +101,11 @@ export const mountWorld = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
   const mgLight = new THREE.PointLight("#ffc070", 0, 18, 1.5); mgLight.position.copy(flash.position); root.add(mgLight);
 
   // ---------- woods: firs and birches on both sides, a dark wall of firs behind the enemy line ----------
-  const T = new Builder(), fir = flatPaint("#2d4a3c", 0.85), firD = flatPaint("#223a30", 0.85), birch = birchMat(), bark = flatPaint("#4a3626", 0.9);
+  const T = new Builder(), fir = flatPaint("#2d4a3c", 0.85), firD = flatPaint("#223a30", 0.85), birch = birchMat(), twig = flatPaint("#3e3029", 0.9), bark = flatPaint("#4a3626", 0.9);
   const firAt = (x: number, z: number, h: number) => { const y0 = snowY(x, z); T.cyl(0.12 * h / 6, h * 0.3, bark, x, y0 + h * 0.15, z, [0, 0, 0], 6);
     for (let k = 0; k < 4; k++) { const r = (1 - k * 0.22) * h * 0.24, y = y0 + h * (0.25 + k * 0.17); T.cyl(0.01, h * 0.3, k % 2 ? fir : firD, x, y, z, [0, R(), 0], 9, r).cyl(0.01, h * 0.12, snow, x, y + h * 0.05, z, [0, 0, 0], 9, r * 0.75); } };
   const birchAt = (x: number, z: number, h: number) => { const y0 = snowY(x, z); T.cyl(0.09 + 0.06 * R(), h, birch, x, y0 + h / 2, z, [0.04 * (R() - 0.5), 0, 0.04 * (R() - 0.5)], 10, 0.05);
-    T.ball(h * 0.22, flatPaint("#6b5a4a", 0.95), x, y0 + h * 0.88, z, [0.8, 1.2, 0.8]); };
+    for (let k = 0; k < 5; k++) { const a = R() * 6.28, y = y0 + h * (0.6 + 0.08 * k); T.cyl(0.025, h * 0.28, twig, x + 0.35 * Math.cos(a) * h * 0.06, y + h * 0.1, z + 0.35 * Math.sin(a) * h * 0.06, [0.6 * Math.sin(a), 0, 0.6 * Math.cos(a)], 5, 0.008); } };
   for (let i = 0; i < 170; i++) { const x = -160 + 320 * R(), z = ENEMY_Z - 30 - 60 * R(); firAt(x, z, 9 + 8 * R()); }
   for (let i = 0; i < 70; i++) { const side = R() < 0.5 ? -1 : 1, x = side * (22 + 40 * R()), z = 10 - 90 * R(); R() < 0.5 ? firAt(x, z, 7 + 6 * R()) : birchAt(x, z, 8 + 6 * R()); }
   for (let i = 0; i < 40; i++) { const x = -60 + 120 * R(), z = 14 + 50 * R(); R() < 0.6 ? firAt(x, z, 8 + 7 * R()) : birchAt(x, z, 9 + 5 * R()); }

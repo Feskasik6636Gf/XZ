@@ -46,10 +46,10 @@ const Captions: React.FC = () => {
   if (!line) return null;
   return (
     <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 330, pointerEvents: "none" }}>
-      <div style={{ maxWidth: 660, display: "flex", flexWrap: "wrap", justifyContent: "center", columnGap: 16, rowGap: 4, textAlign: "center", fontFamily: "Arial Black, Arial, sans-serif", fontSize: 50, lineHeight: 1.18, fontWeight: 900, textTransform: "uppercase" }}>
+      <div style={{ maxWidth: 660, display: "flex", flexWrap: "wrap", justifyContent: "center", columnGap: 22, rowGap: 4, textAlign: "center", fontFamily: "Arial Black, Arial, sans-serif", fontSize: 50, lineHeight: 1.18, fontWeight: 900, textTransform: "uppercase" }}>
         {line.map((w, i) => { const on = F >= w.f0 && F < w.f1 + 2, shown = F >= w.f0;
           return <span key={i} style={{ color: on ? "#ffd23a" : "#ffffff", opacity: shown ? 1 : 0, WebkitTextStroke: "7px #10121a", paintOrder: "stroke",
-            display: "inline-block", transform: `scale(${on ? 1.08 : 1})` }}>{w.t.replace(/[.,]$/, "")}</span>; })}
+            display: "inline-block" }}>{w.t.replace(/[.,]$/, "")}</span>; })}
       </div>
     </AbsoluteFill>
   );

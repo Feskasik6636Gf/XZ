@@ -65,6 +65,6 @@ export const shot = (F: number): Shot => {
     case "flare": return { pos: L3([5, 1.0, -22], [4.4, 1.05, -23], t), target: L3([0, 1.2, -30], [0, 1.6, -32], t), fov: 54, roll: 2 * Math.sin(t * Math.PI) };
     case "drift": return { pos: L3([DRIFT_AT[0] + 2.6, 1.3, DRIFT_AT[1] + 3.4], [DRIFT_AT[0] + 1.6, 1.0, DRIFT_AT[1] + 2.4], t), target: [DRIFT_AT[0], 0.35, DRIFT_AT[1]], fov: 44, roll: 0 };
     case "crawl": return { pos: L3([MG_AT[0] - 9, 0.5, MG_AT[1] + 14], [MG_AT[0] - 8, 0.55, MG_AT[1] + 11], t), target: L3([MG_AT[0] - 4, 0.5, MG_AT[1]], [MG_AT[0] - 3, 0.6, MG_AT[1]], t), fov: 48, roll: 0 };
-    default: return { pos: L3([0.6, 1.4, 4.6], [0.2, 1.3, 3.6], t), target: L3([-0.6, 1.0, 0.4], [-0.6, 1.05, 0.5], t), fov: 46, roll: 0 };
+    default: return { pos: L3([0.2, 1.55, 6.4], [-0.1, 1.45, 5.5], t), target: L3([-0.2, 1.0, 0.5], [-0.3, 1.05, 0.5], t), fov: 44, roll: 0 };
   }
 };
