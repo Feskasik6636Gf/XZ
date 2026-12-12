@@ -319,6 +319,15 @@ class Gen:
         return np.minimum(ell(p, (0, -0.012, Sz + 0.075), (self.rn + 0.024, self.rn + 0.030, 0.050)),
                           Sz + 0.10 - p[:, 2])
 
+    def drape(self, p, z0, z1, ab0, ab1, yc=0.012):
+        """elliptic cone between heights z0 (top) and z1 (bottom), semi-axes lerped"""
+        z = p[:, 2]
+        t = np.clip((z0 - z) / max(z0 - z1, 1e-6), 0, 1)
+        a = ab0[0] + (ab1[0] - ab0[0]) * t; b = ab0[1] + (ab1[1] - ab0[1]) * t
+        r = np.sqrt((p[:, 0] / a) ** 2 + ((p[:, 1] - yc) / b) ** 2)
+        side = (r - 1.0) * np.minimum(a, b)
+        return np.maximum(side, np.maximum(z - z0, z1 - z))
+
     def top_sdf(self, p):
         kind = self.P["top"]
         off = {"tank": 0.007, "tshirt": 0.010, "longsleeve": 0.010, "jacket": 0.016, "uniform": 0.013, "dress": 0.008}[kind]
@@ -333,6 +342,11 @@ class Gen:
         t = self.torso_parts(p, clothes=True)
         lower = U(0.04, t["pelvis"], t["glute"], t["waist"], t["hipthigh"], *([t["belly"]] if "belly" in t else [])) - 0.028
         d = smin(d, np.maximum(lower, p[:, 2] - (self.Hz + 0.16)), 0.02)
+        # cloth hangs straight from the chest to the hem (no hip "wings")
+        Wh = self.HP[0] + min(0.078 * self.kl, self.HP[0] - 0.008) + 0.004 + 0.036
+        Dh = 0.080 * self.kd + 0.015 * self.P["fat"] + 0.050
+        z0, z1 = self.L(0.66), self.Hz - 0.10
+        d = smin(d, self.drape(p, z0, z1, (0.62 * Wh, 0.80 * Dh), (Wh, Dh)), 0.03)
         if kind == "tshirt":
             d = smin(d, self.sleeve(p, off, 0.45), 0.02)
         if kind == "dress":
@@ -350,6 +364,7 @@ class Gen:
             r1 = max(0.165 * self.kt, (self.HP[0] + min(0.078 * self.kl, self.HP[0] - 0.008) + 0.03) / 1.30)
             skirt = rcone(px, (0, 0.012, self.L(0.36)), (0, 0.022, self.K[2] + 0.035), 0.090 * self.kt, r1)
             d = smin(d, skirt, 0.03)
+            d = np.minimum(d, self.drape(p, self.Hz - 0.09, self.K[2] + 0.035, (Wh, Dh), (max(Wh, 1.30 * r1), Dh + 0.03)))
             hem = self.K[2] + 0.035
         return np.maximum(d, hem - p[:, 2])
 
@@ -554,7 +569,7 @@ def build(cfg, out_dir, step=0.004):
 
     xr = G.W[0] + 0.10; zt = G.zpiv + 0.06
     v, f = mesh(G.body_sdf, (-xr, -0.27, 0.0), (xr, 0.25, zt), step)
-    v = taubin(v, f, 14)
+    v = taubin(v, f, 20)
     body_space("body", v, f, {"w_" + k: w for k, w in G.body_weights(v, True).items()})
 
     # head + face paint (buzz cut, beard, stubble, scar, wrinkles)
@@ -628,7 +643,7 @@ def build(cfg, out_dir, step=0.004):
     if P["top"] != "none":
         v, f = mesh(G.top_sdf, (-xr, -0.27, G.K[2] - 0.05 if P["top"] == "dress" else G.Hz - 0.12),
                     (xr, 0.25, G.Sz + 0.14), min(step, 0.0035))
-        v = taubin(v, f, 6)
+        v = taubin(v, f, 16)
         x = v[:, 0]; y = v[:, 1]; z = v[:, 2]
         kind = P["top"]
         at = {}
@@ -659,7 +674,7 @@ def build(cfg, out_dir, step=0.004):
         body_space("top", v, f, {**{"w_" + k: a for k, a in w.items()}, **at})
     if P["top"] != "dress":
         v, f = mesh(G.bottom_sdf, (-0.26, -0.26, 0.05), (0.26, 0.24, G.Hz + 0.12), step)
-        v = taubin(v, f, 6)
+        v = taubin(v, f, 14)
         at = {}
         if P["bottom"] != "skirt" and P["c_accent"] and P["cfg"]["outfit"]["colors"].get("accent") != "none":
             st = np.abs(np.arctan2(v[:, 1] - 0.004, np.abs(v[:, 0]) - 0.09))

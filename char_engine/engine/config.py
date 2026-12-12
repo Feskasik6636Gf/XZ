@@ -159,13 +159,13 @@ def params(cfg):
         H *= 0.90
     if c["height"]:
         H = float(c["height"])
-    hs = {"child": 0.93, "teen": 0.96, "adult": 1.0, "old": 0.99}[age] * (1 - 0.06 * fem)
+    hs = {"child": 1.03, "teen": 0.98, "adult": 1.0, "old": 0.99}[age] * (1 - 0.06 * fem)
     # width/depth of the body relative to the canonical adult
     wf = {"child": 0.74, "teen": 0.88, "adult": 1.0, "old": 0.98}[age] * float(c["width"])
     df = {"child": 0.80, "teen": 0.90, "adult": 1.0, "old": 1.0}[age]
     sh = float(c["shoulders"]) * (1.14 if "broad" in body else 1.0) * (1 - 0.13 * fem) * (1 + 0.06 * mus)
-    arm = float(c["arm_length"]) * (1.14 if "longarms" in body else 1.0)
-    leg = float(c["leg_length"]) * {"child": 0.88, "teen": 0.98, "adult": 1.0, "old": 0.97}[age]
+    arm = float(c["arm_length"]) * (1.14 if "longarms" in body else 1.0) * {"child": 0.90, "teen": 0.97}.get(age, 1.0)
+    leg = float(c["leg_length"]) * {"child": 0.84, "teen": 0.98, "adult": 1.0, "old": 0.97}[age]
     f = c["face"]
     beard = f["beard"] if not (age == "child" or (fem and f["beard"] == "none")) else "none"
     hair_col = named(HAIR_COLORS, c["hair"]["color"], "brown")

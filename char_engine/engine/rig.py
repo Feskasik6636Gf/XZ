@@ -18,10 +18,10 @@ from .rigbase import Character, mesh_from, stroke, add_outline, bone_parent, fre
 
 PIV0 = (0.0, -0.04, 1.625)
 HEAD_PARTS = {"head", "hair", "beard", "moustache", "hat", "glasses"}
-OUT_W = {"body": 0.0052, "head": 0.0030, "hair": 0.0042, "beard": 0.0036, "moustache": 0.0024,
-         "top": 0.0054, "bottom": 0.0056, "shoes": 0.0042, "belt": 0.0034, "bracelets": 0.0024,
+OUT_W = {"body": 0.0060, "head": 0.0032, "hair": 0.0055, "beard": 0.0042, "moustache": 0.0026,
+         "top": 0.0062, "bottom": 0.0060, "shoes": 0.0050, "belt": 0.0040, "bracelets": 0.0028,
          "hat": 0.0042, "glasses": 0.0011}
-SMOOTH = {"shoes": 3, "bottom": 2}
+SMOOTH = {"shoes": 3, "bottom": 2, "top": 1}
 
 # emotion presets (face decal values; same scales as the six characters)
 EMOTIONS = {
@@ -183,7 +183,7 @@ def build(npz, cfg, tag="CH", with_details=True):
             t.hide_render = True
             ch.tears.append(t)
 
-    k = (P["H"] / 1.75) ** 0.5
+    k = max(0.92, (P["H"] / 1.75) ** 0.5)  # same line weight for kids as for adults
     for name, ob in ch.parts.items():
         if name in SMOOTH:
             sm = ob.modifiers.new("Smooth", "SMOOTH"); sm.factor = 0.5; sm.iterations = SMOOTH[name]
