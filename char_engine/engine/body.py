@@ -328,6 +328,11 @@ class Gen:
             px = p.copy(); px[:, 0] /= 1.25
             loose = rcone(px, (0, 0.010, self.L(0.55)), (0, 0.012, hem), 0.095 * self.kt, 0.120 * self.kt + 0.02 * self.P["fem"])
             d = smin(d, loose, 0.05)
+        # the top always covers the waistband of the bottom: its lower part is
+        # strictly outside the bottom's hip shell (0.018), so nothing pokes through
+        t = self.torso_parts(p, clothes=True)
+        lower = U(0.04, t["pelvis"], t["glute"], t["waist"], t["hipthigh"], *([t["belly"]] if "belly" in t else [])) - 0.028
+        d = smin(d, np.maximum(lower, p[:, 2] - (self.Hz + 0.16)), 0.02)
         if kind == "tshirt":
             d = smin(d, self.sleeve(p, off, 0.45), 0.02)
         if kind == "dress":
@@ -391,7 +396,7 @@ class Gen:
 
     def belt_sdf(self, p):
         t = self.torso_parts(p, clothes=True)
-        over = 0.026 + (0.020 if self.P["top"] in ("uniform", "jacket", "longsleeve", "tshirt") else 0.0)
+        over = 0.040 + (0.010 if self.P["top"] in ("uniform", "jacket", "longsleeve", "tshirt") else 0.0)
         hips = U(0.04, t["pelvis"], t["glute"], t["waist"], t["hipthigh"], *([t["belly"]] if "belly" in t else [])) - over
         return np.maximum(hips, np.abs(p[:, 2] - (self.Hz + 0.055)) - 0.018)
 
