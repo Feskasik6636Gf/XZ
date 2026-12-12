@@ -68,7 +68,7 @@ export const mountWorld = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
   A.cyl(0.08, 28, logs, 0, 0.12, PARAPET_Z + 0.33, [0, 0, Math.PI / 2], 10); A.cyl(0.08, 28, logs, 0, 0.32, PARAPET_Z + 0.33, [0, 0, Math.PI / 2], 10);
   // a rear bank of snow behind the trench, a stack of ammo boxes and a shovel
   for (let x = -14; x <= 14; x += 1.1) A.ball(0.9, snow, x + 0.3 * R(), 0.05, 2.6 + 0.3 * R(), [1, 0.38, 0.7]);
-  A.box(0.6, 0.3, 0.35, paintedWood({ base: "#5f6b3f", width: 0.15, metres: 1 }), -2.9, 0.15, 1.6, 0.02); A.box(0.6, 0.3, 0.35, paintedWood({ base: "#5f6b3f", width: 0.15, metres: 1 }), -2.85, 0.45, 1.6, 0.02, [0, 0.3, 0]);
+  A.box(0.6, 0.3, 0.35, paintedWood({ base: "#5f6b3f", width: 0.15, metres: 1 }), -8.6, 0.15, 1.7, 0.02); A.box(0.6, 0.3, 0.35, paintedWood({ base: "#5f6b3f", width: 0.15, metres: 1 }), -8.55, 0.45, 1.7, 0.02, [0, 0.3, 0]);
   A.cyl(0.02, 1.2, logs, 4.6, 0.6, -0.55, [0.3, 0, 0.2], 6); A.box(0.22, 0.28, 0.03, paintedMetal("#4c5560"), 4.78, 0.05, -0.52, 0.01, [0.3, 0, 0.2]);
   const trench = A.done(); root.add(trench);
 

@@ -58,7 +58,7 @@ export const shot = (F: number): Shot => {
   switch (s) {
     case "walk": { const x = ghostWalkX(F); return { pos: [x + 2.6 - 0.8 * t, 1.25, 4.4 - 0.6 * t], target: [x - 0.3, 0.95, 0.4], fov: 46, roll: 0 }; }
     case "wide": return { pos: L3([3, 7.5, 12], [1.5, 5.8, 9], t), target: L3([-1, 0.5, -12], [-2, 0.6, -14], t), fov: 52, roll: 0 };
-    case "laugh": return { pos: L3([3.6, 1.3, -3.2], [3.0, 1.25, -2.6], t), target: L3([1.4, 0.95, 0.4], [1.3, 1.0, 0.5], t), fov: 44, roll: -1.5 * t };
+    case "laugh": return { pos: L3([3.4, 1.95, -3.6], [2.9, 1.85, -3.0], t), target: L3([1.0, 1.1, 0.5], [1.0, 1.15, 0.5], t), fov: 44, roll: -1.5 * t };
     case "knot": { const x = KNOT_X; return { pos: L3([x + 0.2, 1.45, 2.6], [x + 0.05, 1.4, 2.1], t), target: [x, 1.25, 0.2], fov: 40, roll: 0 }; }
     case "coats": return { pos: L3([-6.5, 1.5, 3.2], [-5.4, 1.4, 2.6], t), target: L3([-3, 0.95, 0.5], [-3.2, 0.95, 0.4], t), fov: 46, roll: 0 };
     case "night": return { pos: L3([-6, 2.2, -14], [-4.5, 1.9, -19], t), target: L3([0, 0.6, -24], [0.5, 0.5, -28], t), fov: 50, roll: 0 };

@@ -13,7 +13,7 @@ const soldier = (id: string, coat: string, fur: string, extra: Partial<Style3> =
   style: { ...BASE, width: 1.08, hat: null,
     clothes: [{ t: "plain", color: coat }, { t: "band", s0: 0.36, s1: 0.48, color: BELT }, { t: "buttons", ang: 0, s0: 0.55, s1: 1.05, n: 3, r: 0.035, color: "#2e3238" },
       { t: "buttons", ang: 0, s0: 0.41, s1: 0.43, n: 1, r: 0.05, color: BUCKLE }],
-    hair: { color: fur, theta: 0.95, vol: 1.35, spikes: 0, tufts: 0 },
+    hair: { color: fur, theta: 0.78, vol: 0.09, spikes: 0, tufts: 0 },
     coatTail: { color: coat, length: 0.75 },
     ...extra },
   face: { eyes: "O", mouth: "smile", eyesY: 0.03, ...face },
@@ -24,9 +24,8 @@ export const GHOST: CastMember = {
   id: "ghost",
   style: { ...BASE, width: 1.12, hat: null,
     clothes: [{ t: "plain", color: SHEET }, { t: "open", s0: 0.3, s1: 0.95, a0: 0.18, a1: 0.05, inner: COAT }, { t: "band", s0: 1.12, s1: 1.2, color: "#dfe3ea" }],
-    hair: { color: FUR, theta: 0.95, vol: 1.35, spikes: 0, tufts: 0 },
-    coatTail: { color: SHEET, lining: "#dde3ec", length: 1.0 },
-    furCollar: { color: "#e9edf3", s: 0.9, thick: 0.9 } },
+    hair: { color: FUR, theta: 0.78, vol: 0.09, spikes: 0, tufts: 0 },
+    coatTail: { color: SHEET, lining: "#dde3ec", length: 1.0 } },
   face: { eyes: "moon", lid: 0.45, mouth: "smirk", mouthTilt: 0.08, eyesY: 0.03, brows: { ang: -0.06, height: 0 } },
 };
 export const SOLDIERS: CastMember[] = [
