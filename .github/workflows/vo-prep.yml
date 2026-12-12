@@ -34,6 +34,7 @@ jobs:
           python audio/transcribe_ci.py audio/vo16k.wav audio/transcript.json
       - name: Commit transcript
         run: |
+          git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
           git add audio/transcript.json audio/transcript.txt
           git commit -m "VO transcript [skip ci]" || exit 0
           git pull --rebase && git push
