@@ -64,8 +64,8 @@ export function actorsAt(F: number): Actor[] {
       return out;
     }
     case "laugh": {
-      const f = F - SEC.laugh[0], gAt = D2(-1.2, 0.55), point = ramp(F, 440, 452) * (1 - ramp(F, 500, 512));
-      const out = mates(F, [0.6, 1.55, 2.45], 0.55, (c, i) => {
+      const f = F - SEC.laugh[0], gAt = D2(-0.15, 0.35), point = ramp(F, 440, 452) * (1 - ramp(F, 500, 512));
+      const out = mates(F, [1.0, 1.85, 2.65], 0.7, (c, i) => {
         const laughing = faceChange(soldierFace(c, F, i), { ...soldierFace(c, F, i), ...LAUGH } as Face, ramp(F, 362 + 6 * i, 374 + 6 * i));
         return i === 0 ? speaking(laughing, F, SOLDIER_LINE) : laughing; }, gAt,
         (i, p) => { const shake = 0.05 * Math.sin(F * 0.9 + i) * ramp(F, 370, 380);
