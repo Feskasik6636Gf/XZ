@@ -79,7 +79,7 @@ export const mountWorld = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
     for (const h of [0.35, 0.7, 1.05]) B.cyl(0.008, 3.05, iron, x + 1.5, y0 + h + 0.05 * Math.sin(x), WIRE_Z, [0, 0, Math.PI / 2], 4);
     B.cyl(0.008, 3.6, iron, x + 1.5, y0 + 0.65, WIRE_Z, [0, 0, Math.PI / 2 - 0.38], 4); B.cyl(0.008, 3.6, iron, x + 1.5, y0 + 0.65, WIRE_Z, [0, 0, Math.PI / 2 + 0.38], 4);
   }
-  for (const [x, z] of [[-9, -34], [7, -40], [-3, -52], [12, -30], [-14, -58], [16, -70]]) {
+  for (const [x, z] of [[-9, -34], [7, -40], [-13, -50], [12, -30], [-14, -58], [16, -70]]) {
     const y0 = snowY(x, z); B.at([x, y0 + 0.55, z], [0, R() * 3, 0], 1, () => { B.box(1.7, 0.14, 0.14, iron, 0, 0, 0, 0, [0, 0, 0.7]); B.box(1.7, 0.14, 0.14, iron, 0, 0, 0, 0, [0, 0, -0.7]); B.box(0.14, 0.14, 1.7, iron, 0, 0, 0, 0, [0.7, 0, 0]); });
   }
   const drifts: [number, number, number][] = [];

@@ -45,7 +45,7 @@ export const hourOf = (F: number): { a: "afternoon" | "night" | "dawn"; b?: "aft
 /** the soldier's line inside the narration (frames of "Ты чё, Призрак, сдаваться собрался?") */
 export const SOLDIER_LINE = WORDS_F.filter((w) => w.f0 >= 448 && w.f1 <= 502).map((w, i) => ({ ...w, t: ["ty", "cho", "prizrak", "sdavatsa", "sobralsa"][i] ?? "a" }));
 /** the flare: rises at f0, hangs, falls */
-export const FLARE = { f0: 1016, top: 1040, f1: 1128, from: [-8, 1, -70] as [number, number, number], peak: [-2, 38, -48] as [number, number, number] };
+export const FLARE = { f0: 1016, top: 1040, f1: 1128, from: [-8, 1, -70] as [number, number, number], peak: [-6, 15, -44] as [number, number, number] };
 export const MG_FIRE: [number, number] = [1052, 1124];
 
 // ---------- the camera, one function per section ----------
@@ -58,11 +58,11 @@ export const shot = (F: number): Shot => {
   switch (s) {
     case "walk": { const x = ghostWalkX(F); return { pos: [x + 2.6 - 0.8 * t, 1.25, 4.4 - 0.6 * t], target: [x - 0.3, 0.95, 0.4], fov: 46, roll: 0 }; }
     case "wide": return { pos: L3([3, 7.5, 12], [1.5, 5.8, 9], t), target: L3([-1, 0.5, -12], [-2, 0.6, -14], t), fov: 52, roll: 0 };
-    case "laugh": return { pos: L3([3.4, 1.95, -3.6], [2.9, 1.85, -3.0], t), target: L3([1.0, 1.1, 0.5], [1.0, 1.15, 0.5], t), fov: 44, roll: -1.5 * t };
+    case "laugh": return { pos: L3([3.0, 1.62, -3.9], [2.6, 1.6, -3.3], t), target: L3([1.0, 1.25, 0.5], [1.0, 1.28, 0.5], t), fov: 44, roll: -1.5 * t };
     case "knot": { const x = KNOT_X; return { pos: L3([x + 0.2, 1.45, 2.6], [x + 0.05, 1.4, 2.1], t), target: [x, 1.25, 0.2], fov: 40, roll: 0 }; }
     case "coats": return { pos: L3([-6.5, 1.5, 3.2], [-5.4, 1.4, 2.6], t), target: L3([-3, 0.95, 0.5], [-3.2, 0.95, 0.4], t), fov: 46, roll: 0 };
     case "night": return { pos: L3([-6, 2.2, -14], [-4.5, 1.9, -19], t), target: L3([0, 0.6, -24], [0.5, 0.5, -28], t), fov: 50, roll: 0 };
-    case "flare": return { pos: L3([5, 1.0, -22], [4.4, 1.05, -23], t), target: L3([0, 1.2, -30], [0, 1.6, -32], t), fov: 54, roll: 2 * Math.sin(t * Math.PI) };
+    case "flare": return { pos: L3([7, 1.6, -19], [6.4, 1.5, -19.6], t), target: L3([-1, 2.6, -27], [-1, 2.2, -27.5], t), fov: 56, roll: 2 * Math.sin(t * Math.PI) };
     case "drift": return { pos: L3([DRIFT_AT[0] + 2.6, 1.3, DRIFT_AT[1] + 3.4], [DRIFT_AT[0] + 1.6, 1.0, DRIFT_AT[1] + 2.4], t), target: [DRIFT_AT[0], 0.35, DRIFT_AT[1]], fov: 44, roll: 0 };
     case "crawl": return { pos: L3([MG_AT[0] - 9, 0.5, MG_AT[1] + 14], [MG_AT[0] - 8, 0.55, MG_AT[1] + 11], t), target: L3([MG_AT[0] - 4, 0.5, MG_AT[1]], [MG_AT[0] - 3, 0.6, MG_AT[1]], t), fov: 48, roll: 0 };
     default: return { pos: L3([0.2, 1.55, 6.4], [-0.1, 1.45, 5.5], t), target: L3([-0.2, 1.0, 0.5], [-0.3, 1.05, 0.5], t), fov: 44, roll: 0 };
