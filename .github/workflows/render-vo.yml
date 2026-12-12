@@ -1,0 +1,91 @@
+name: Render VO cartoon
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "stills | anim"
+        default: stills
+      jobs:
+        description: 'JSON list. stills: ["02:100,200"]  anim: ["02:1,144"] (60-fps frame ranges)'
+        default: '["02:-"]'
+      qual:
+        description: "final720 | preview"
+        default: final720
+      tag:
+        description: "output name"
+        default: test
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        job: ${{ fromJSON(inputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            lib
+            shots2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: shots2/requirements.txt
+      - name: Libs
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q libegl1 libgl1-mesa-dri libegl-mesa0 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 fonts-liberation ffmpeg >/dev/null
+          pip install -q -r shots2/requirements.txt
+      - name: Render
+        run: |
+          J="${{ matrix.job }}"; N="${J%%:*}"; FR="${J#*:}"
+          MODE=${{ inputs.mode }}; [ "$MODE" = stills ] && MODE=still
+          python -I shots2/s$N.py -- $MODE "$FR" ${{ inputs.qual }} 2>&1 | grep -vE "EGL Error|^\s*$" | tail -40
+          mkdir -p outj
+          if [ "$MODE" = still ]; then
+            cp previews/v7/*.png outj/
+          else
+            A="${FR%,*}"
+            ffmpeg -hide_banner -loglevel error -framerate 60 -start_number $A -i renders/v7/s$N/%04d.png -c:v libx264 -crf 12 -preset slow -pix_fmt yuv420p outj/s${N}_$(printf %04d $A).mp4
+          fi
+          ls -l outj
+          echo "SAFE=$(echo "$J" | tr ':,' '__')" >> $GITHUB_ENV
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ env.SAFE }}
+          path: outj/*
+          retention-days: 7
+  collect:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dl
+          merge-multiple: true
+      - name: Assemble & commit
+        run: |
+          sudo apt-get install -y -q ffmpeg >/dev/null
+          T=${{ inputs.tag }}
+          mkdir -p out/$T
+          if [ "${{ inputs.mode }}" = stills ]; then
+            for f in dl/*.png; do ffmpeg -hide_banner -loglevel error -y -i "$f" -q:v 3 "out/$T/$(basename "${f%.png}").jpg"; done
+          else
+            ls dl/*.mp4 | sort > list.txt
+            sed 's/^/file /' list.txt > concat.txt
+            ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i concat.txt -c copy video.mp4
+            DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 video.mp4)
+            ffmpeg -hide_banner -loglevel error -y -i video.mp4 -i audio/vo.mp3 -t "$DUR" -map 0:v -map 1:a -c:v libx264 -crf 20 -preset slow -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart out/$T/$T.mp4
+            ls -l out/$T
+          fi
+          git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
+          git add out/$T
+          git commit -m "Render $T [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
