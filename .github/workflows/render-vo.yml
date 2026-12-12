@@ -1,30 +1,36 @@
 name: Render VO cartoon
 on:
-  workflow_dispatch:
-    inputs:
-      mode:
-        description: "stills | anim"
-        default: stills
-      jobs:
-        description: 'JSON list. stills: ["02:100,200"]  anim: ["02:1,144"] (60-fps frame ranges)'
-        default: '["02:-"]'
-      qual:
-        description: "final720 | preview"
-        default: final720
-      tag:
-        description: "output name"
-        default: test
+  push:
+    branches: [cartoon-vo]
+    paths: [".render/request.json"]
 permissions:
   contents: write
 jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.r.outputs.mode }}
+      jobs: ${{ steps.r.outputs.jobs }}
+      qual: ${{ steps.r.outputs.qual }}
+      tag: ${{ steps.r.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .render
+      - id: r
+        run: |
+          for k in mode qual tag; do echo "$k=$(jq -r .$k .render/request.json)" >> $GITHUB_OUTPUT; done
+          echo "jobs=$(jq -c .jobs .render/request.json)" >> $GITHUB_OUTPUT
+          cat .render/request.json
   render:
+    needs: setup
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
       fail-fast: false
       max-parallel: 20
       matrix:
-        job: ${{ fromJSON(inputs.jobs) }}
+        job: ${{ fromJSON(needs.setup.outputs.jobs) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,8 +50,8 @@ jobs:
       - name: Render
         run: |
           J="${{ matrix.job }}"; N="${J%%:*}"; FR="${J#*:}"
-          MODE=${{ inputs.mode }}; [ "$MODE" = stills ] && MODE=still
-          python -I shots2/s$N.py -- $MODE "$FR" ${{ inputs.qual }} 2>&1 | grep -vE "EGL Error|^\s*$" | tail -40
+          MODE=${{ needs.setup.outputs.mode }}; [ "$MODE" = stills ] && MODE=still
+          python -I shots2/s$N.py -- $MODE "$FR" ${{ needs.setup.outputs.qual }} 2>&1 | grep -vE "EGL Error|^\s*$" | tail -40
           mkdir -p outj
           if [ "$MODE" = still ]; then
             cp previews/v7/*.png outj/
@@ -61,7 +67,7 @@ jobs:
           path: outj/*
           retention-days: 7
   collect:
-    needs: render
+    needs: [setup, render]
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -73,9 +79,9 @@ jobs:
       - name: Assemble & commit
         run: |
           sudo apt-get install -y -q ffmpeg >/dev/null
-          T=${{ inputs.tag }}
+          T=${{ needs.setup.outputs.tag }}
           mkdir -p out/$T
-          if [ "${{ inputs.mode }}" = stills ]; then
+          if [ "${{ needs.setup.outputs.mode }}" = stills ]; then
             for f in dl/*.png; do ffmpeg -hide_banner -loglevel error -y -i "$f" -q:v 3 "out/$T/$(basename "${f%.png}").jpg"; done
           else
             ls dl/*.mp4 | sort > list.txt
