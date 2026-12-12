@@ -1,0 +1,125 @@
+name: ghost-short
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "transcribe | stills | full"
+        required: true
+        default: stills
+      frames:
+        description: "frames for stills, comma separated"
+        required: false
+        default: "60,500,1000,1500"
+  push:
+    branches: [ghost-short]
+    paths: [".github/run.txt"]
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.p.outputs.mode }}
+      frames: ${{ steps.p.outputs.frames }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=${{ inputs.mode }}" >> $GITHUB_OUTPUT; echo "frames=${{ inputs.frames }}" >> $GITHUB_OUTPUT
+          else
+            echo "mode=$(sed -n 1p .github/run.txt | tr -d '[:space:]')" >> $GITHUB_OUTPUT
+            echo "frames=$(sed -n 2p .github/run.txt | tr -d '[:space:]')" >> $GITHUB_OUTPUT
+          fi
+
+  transcribe:
+    needs: plan
+    if: needs.plan.outputs.mode == 'transcribe'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: pip install -q faster-whisper numpy scipy pillow soundfile
+      - run: |
+          mkdir -p out
+          python audio/voice_prep.py shorts/ghost/vo.mp3 --out out/voice_ru.wav --lang ru --speed 1.0 --model medium --words-out out/words_ru.json 2>&1 | tail -20
+      - uses: actions/upload-artifact@v4
+        with: { name: words, path: "out/words_ru.json" }
+
+  stills:
+    needs: plan
+    if: needs.plan.outputs.mode == 'stills'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: deps
+        run: |
+          sudo apt-get update -q
+          for p in libnss3 libdbus-1-3 libatk1.0-0 libgbm1 libasound2t64 libxrandr2 libxkbcommon0 libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2t64 ffmpeg; do sudo apt-get install -y -q $p >/dev/null 2>&1 || echo "skip $p"; done
+          npm ci --no-audit --no-fund
+          npm run fetch-assets
+          npx remotion browser ensure
+      - name: stills
+        run: |
+          mkdir -p out/stills
+          for f in $(echo "${{ needs.plan.outputs.frames }}" | tr ',' ' '); do
+            npx remotion still shorts/ghost/index.ts Ghost out/stills/f$(printf %04d $f).png --frame=$f --gl=swangle --timeout=240000 > out/still_$f.log 2>&1 || (tail -30 out/still_$f.log; exit 1)
+            tail -2 out/still_$f.log
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: stills, path: "out/stills/\nout/*.log" }
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.mode == 'full'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: deps
+        run: |
+          sudo apt-get update -q
+          for p in libnss3 libdbus-1-3 libatk1.0-0 libgbm1 libasound2t64 libxrandr2 libxkbcommon0 libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2t64 ffmpeg; do sudo apt-get install -y -q $p >/dev/null 2>&1 || echo "skip $p"; done
+          npm ci --no-audit --no-fund
+          npm run fetch-assets
+          npx remotion browser ensure
+      - name: render part
+        run: |
+          N=$(node -e "import('./shorts/ghost/frames.mjs').then(m=>console.log(m.FRAMES))")
+          P=${{ matrix.part }}; S=$(( (N + 7) / 8 ))
+          A=$(( P * S )); B=$(( A + S - 1 )); [ $B -ge $N ] && B=$(( N - 1 ))
+          A0=$(( A - 5 )); [ $A0 -lt 0 ] && A0=0
+          DROP=$(( A - A0 ))
+          mkdir -p out/parts
+          npx remotion render shorts/ghost/index.ts Ghost out/raw.mp4 --frames=$A0-$B --muted --crf=16 --gl=swangle --concurrency=4 --timeout=240000 > out/render.log 2>&1 || (tail -40 out/render.log; exit 1)
+          tail -3 out/render.log
+          ffmpeg -y -loglevel error -i out/raw.mp4 -vf "select=gte(n\,$DROP),setpts=PTS-STARTPTS" -c:v libx264 -crf 16 -pix_fmt yuv420p -r 30 out/parts/p$P.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: "part-${{ matrix.part }}", path: out/parts/ }
+
+  join:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: parts, pattern: "part-*", merge-multiple: true }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: |
+          for i in 0 1 2 3 4 5 6 7; do echo "file 'parts/p$i.mp4'" >> list.txt; done
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy video.mp4
+          ffmpeg -y -loglevel error -i video.mp4 -i shorts/ghost/voice_ru.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest ghost_720x1280.mp4
+          ffprobe -v error -show_entries stream=width,height,duration -of csv=p=0 ghost_720x1280.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: final, path: ghost_720x1280.mp4 }
