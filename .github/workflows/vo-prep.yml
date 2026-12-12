@@ -13,10 +13,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download voiceover
         run: |
-          curl -sSL -o audio/vo.mp3 "https://drive.usercontent.google.com/download?id=1zU06Rtw8huvl1zWuA0akjkGFyAOJWXiJ&export=download&confirm=t"
+          test -f audio/vo.mp3 || curl -sSL -o audio/vo.mp3 "https://drive.usercontent.google.com/download?id=1zU06Rtw8huvl1zWuA0akjkGFyAOJWXiJ&export=download&confirm=t"
           file audio/vo.mp3; ls -l audio/vo.mp3
           ffprobe -hide_banner audio/vo.mp3 2>&1 | tail -4
       - name: Commit audio
+        if: false
         run: |
           git config user.name "render-bot"
           git config user.email "render-bot@users.noreply.github.com"
@@ -27,6 +28,7 @@ jobs:
           python-version: "3.12"
       - name: Transcribe
         run: |
+          sudo apt-get install -y -q ffmpeg >/dev/null
           pip install -q faster-whisper soundfile
           ffmpeg -hide_banner -loglevel error -y -i audio/vo.mp3 -ac 1 -ar 16000 audio/vo16k.wav
           python audio/transcribe_ci.py audio/vo16k.wav audio/transcript.json
