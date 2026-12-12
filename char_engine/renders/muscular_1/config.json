@@ -1,0 +1,50 @@
+{
+  "name": "muscular_1",
+  "age": "adult",
+  "gender": "male",
+  "body": [
+    "muscular",
+    "broad"
+  ],
+  "height": null,
+  "muscle": null,
+  "fat": null,
+  "shoulders": 1.0,
+  "arm_length": 1.0,
+  "leg_length": 1.0,
+  "width": 1.0,
+  "skin": 0.55,
+  "face": {
+    "shape": "oval",
+    "width": 1.0,
+    "nose": "straight",
+    "eyes": "normal",
+    "eye_color": "brown",
+    "brows": "normal",
+    "beard": "full",
+    "moustache": false,
+    "freckles": false,
+    "scar": "none",
+    "wrinkles": null
+  },
+  "hair": {
+    "style": "buzz",
+    "color": "dark"
+  },
+  "outfit": {
+    "top": "tank",
+    "bottom": "pants",
+    "shoes": "sneakers",
+    "colors": {
+      "top": "red",
+      "bottom": "navy",
+      "shoes": "white",
+      "accent": "white"
+    }
+  },
+  "accessories": [
+    "bracelets"
+  ],
+  "emotion": "angry",
+  "seed": 0
+}

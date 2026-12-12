@@ -1,0 +1,47 @@
+{
+  "name": "muscular_2",
+  "age": "adult",
+  "gender": "female",
+  "body": [
+    "muscular"
+  ],
+  "height": null,
+  "muscle": null,
+  "fat": null,
+  "shoulders": 1.0,
+  "arm_length": 1.0,
+  "leg_length": 1.0,
+  "width": 1.0,
+  "skin": 0.35,
+  "face": {
+    "shape": "square",
+    "width": 1.0,
+    "nose": "straight",
+    "eyes": "normal",
+    "eye_color": "brown",
+    "brows": "normal",
+    "beard": "none",
+    "moustache": false,
+    "freckles": false,
+    "scar": "none",
+    "wrinkles": null
+  },
+  "hair": {
+    "style": "ponytail",
+    "color": "blond"
+  },
+  "outfit": {
+    "top": "tank",
+    "bottom": "shorts",
+    "shoes": "sneakers",
+    "colors": {
+      "top": "black",
+      "bottom": "blue",
+      "shoes": "white",
+      "accent": "yellow"
+    }
+  },
+  "accessories": [],
+  "emotion": "happy",
+  "seed": 0
+}

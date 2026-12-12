@@ -1,0 +1,49 @@
+{
+  "name": "man_3",
+  "age": "teen",
+  "gender": "male",
+  "body": [
+    "normal"
+  ],
+  "height": null,
+  "muscle": null,
+  "fat": null,
+  "shoulders": 1.0,
+  "arm_length": 1.0,
+  "leg_length": 1.0,
+  "width": 1.0,
+  "skin": 0.5,
+  "face": {
+    "shape": "oval",
+    "width": 1.0,
+    "nose": "straight",
+    "eyes": "big",
+    "eye_color": "brown",
+    "brows": "normal",
+    "beard": "none",
+    "moustache": false,
+    "freckles": false,
+    "scar": "none",
+    "wrinkles": null
+  },
+  "hair": {
+    "style": "curly",
+    "color": "brown"
+  },
+  "outfit": {
+    "top": "tank",
+    "bottom": "shorts",
+    "shoes": "sneakers",
+    "colors": {
+      "top": "blue",
+      "bottom": "black",
+      "shoes": "yellow",
+      "accent": "white"
+    }
+  },
+  "accessories": [
+    "cap"
+  ],
+  "emotion": "scared",
+  "seed": 0
+}

@@ -1,0 +1,49 @@
+{
+  "name": "child_3",
+  "age": "child",
+  "gender": "male",
+  "body": [
+    "fat"
+  ],
+  "height": null,
+  "muscle": null,
+  "fat": null,
+  "shoulders": 1.0,
+  "arm_length": 1.0,
+  "leg_length": 1.0,
+  "width": 1.0,
+  "skin": 0.4,
+  "face": {
+    "shape": "round",
+    "width": 1.0,
+    "nose": "straight",
+    "eyes": "normal",
+    "eye_color": "brown",
+    "brows": "normal",
+    "beard": "none",
+    "moustache": false,
+    "freckles": false,
+    "scar": "none",
+    "wrinkles": null
+  },
+  "hair": {
+    "style": "short",
+    "color": "brown"
+  },
+  "outfit": {
+    "top": "jacket",
+    "bottom": "pants",
+    "shoes": "sneakers",
+    "colors": {
+      "top": "red",
+      "bottom": "black",
+      "shoes": "white",
+      "accent": "white"
+    }
+  },
+  "accessories": [
+    "cap"
+  ],
+  "emotion": "laughing",
+  "seed": 0
+}

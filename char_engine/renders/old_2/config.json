@@ -1,0 +1,49 @@
+{
+  "name": "old_2",
+  "age": "old",
+  "gender": "female",
+  "body": [
+    "fat"
+  ],
+  "height": null,
+  "muscle": null,
+  "fat": null,
+  "shoulders": 1.0,
+  "arm_length": 1.0,
+  "leg_length": 1.0,
+  "width": 1.0,
+  "skin": 0.2,
+  "face": {
+    "shape": "oval",
+    "width": 1.0,
+    "nose": "straight",
+    "eyes": "normal",
+    "eye_color": "brown",
+    "brows": "normal",
+    "beard": "none",
+    "moustache": false,
+    "freckles": false,
+    "scar": "none",
+    "wrinkles": null
+  },
+  "hair": {
+    "style": "bun",
+    "color": "gray"
+  },
+  "outfit": {
+    "top": "dress",
+    "bottom": "pants",
+    "shoes": "slides",
+    "colors": {
+      "top": "purple",
+      "bottom": "black",
+      "shoes": "navy",
+      "accent": "white"
+    }
+  },
+  "accessories": [
+    "glasses"
+  ],
+  "emotion": "happy",
+  "seed": 0
+}

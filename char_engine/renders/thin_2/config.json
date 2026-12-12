@@ -1,0 +1,49 @@
+{
+  "name": "thin_2",
+  "age": "teen",
+  "gender": "female",
+  "body": [
+    "thin"
+  ],
+  "height": null,
+  "muscle": null,
+  "fat": null,
+  "shoulders": 1.0,
+  "arm_length": 1.0,
+  "leg_length": 1.0,
+  "width": 1.0,
+  "skin": 0.3,
+  "face": {
+    "shape": "oval",
+    "width": 1.0,
+    "nose": "straight",
+    "eyes": "normal",
+    "eye_color": "brown",
+    "brows": "normal",
+    "beard": "none",
+    "moustache": false,
+    "freckles": true,
+    "scar": "none",
+    "wrinkles": null
+  },
+  "hair": {
+    "style": "long",
+    "color": "red"
+  },
+  "outfit": {
+    "top": "jacket",
+    "bottom": "skirt",
+    "shoes": "sneakers",
+    "colors": {
+      "top": "white",
+      "bottom": "navy",
+      "shoes": "white",
+      "accent": "red"
+    }
+  },
+  "accessories": [
+    "cap"
+  ],
+  "emotion": "calm",
+  "seed": 0
+}

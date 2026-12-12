@@ -1,0 +1,47 @@
+{
+  "name": "child_2",
+  "age": "child",
+  "gender": "female",
+  "body": [
+    "normal"
+  ],
+  "height": null,
+  "muscle": null,
+  "fat": null,
+  "shoulders": 1.0,
+  "arm_length": 1.0,
+  "leg_length": 1.0,
+  "width": 1.0,
+  "skin": 0.15,
+  "face": {
+    "shape": "oval",
+    "width": 1.0,
+    "nose": "small",
+    "eyes": "normal",
+    "eye_color": "blue",
+    "brows": "normal",
+    "beard": "none",
+    "moustache": false,
+    "freckles": true,
+    "scar": "none",
+    "wrinkles": null
+  },
+  "hair": {
+    "style": "ponytail",
+    "color": "ginger"
+  },
+  "outfit": {
+    "top": "dress",
+    "bottom": "pants",
+    "shoes": "sneakers",
+    "colors": {
+      "top": "pink",
+      "bottom": "black",
+      "shoes": "white",
+      "accent": "white"
+    }
+  },
+  "accessories": [],
+  "emotion": "happy",
+  "seed": 0
+}

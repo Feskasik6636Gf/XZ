@@ -1,0 +1,50 @@
+{
+  "name": "thin_3",
+  "age": "adult",
+  "gender": "female",
+  "body": [
+    "thin",
+    "longarms"
+  ],
+  "height": null,
+  "muscle": null,
+  "fat": null,
+  "shoulders": 1.0,
+  "arm_length": 1.0,
+  "leg_length": 1.0,
+  "width": 1.0,
+  "skin": 0.62,
+  "face": {
+    "shape": "long",
+    "width": 1.0,
+    "nose": "straight",
+    "eyes": "normal",
+    "eye_color": "brown",
+    "brows": "normal",
+    "beard": "none",
+    "moustache": false,
+    "freckles": false,
+    "scar": "none",
+    "wrinkles": null
+  },
+  "hair": {
+    "style": "bob",
+    "color": "black"
+  },
+  "outfit": {
+    "top": "tank",
+    "bottom": "capri",
+    "shoes": "slides",
+    "colors": {
+      "top": "orange",
+      "bottom": "black",
+      "shoes": "navy",
+      "accent": "white"
+    }
+  },
+  "accessories": [
+    "bracelets"
+  ],
+  "emotion": "neutral",
+  "seed": 0
+}

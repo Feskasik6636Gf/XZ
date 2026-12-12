@@ -1,0 +1,49 @@
+{
+  "name": "old_1",
+  "age": "old",
+  "gender": "male",
+  "body": [
+    "normal"
+  ],
+  "height": null,
+  "muscle": null,
+  "fat": null,
+  "shoulders": 1.0,
+  "arm_length": 1.0,
+  "leg_length": 1.0,
+  "width": 1.0,
+  "skin": 0.35,
+  "face": {
+    "shape": "oval",
+    "width": 1.0,
+    "nose": "bulb",
+    "eyes": "normal",
+    "eye_color": "brown",
+    "brows": "thick",
+    "beard": "full",
+    "moustache": false,
+    "freckles": false,
+    "scar": "none",
+    "wrinkles": null
+  },
+  "hair": {
+    "style": "bald",
+    "color": "white"
+  },
+  "outfit": {
+    "top": "longsleeve",
+    "bottom": "pants",
+    "shoes": "boots",
+    "colors": {
+      "top": "olive",
+      "bottom": "brown",
+      "shoes": "brown",
+      "accent": "none"
+    }
+  },
+  "accessories": [
+    "glasses"
+  ],
+  "emotion": "calm",
+  "seed": 0
+}

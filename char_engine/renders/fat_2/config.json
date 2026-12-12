@@ -1,0 +1,50 @@
+{
+  "name": "fat_2",
+  "age": "adult",
+  "gender": "female",
+  "body": [
+    "fat",
+    "short"
+  ],
+  "height": null,
+  "muscle": null,
+  "fat": null,
+  "shoulders": 1.0,
+  "arm_length": 1.0,
+  "leg_length": 1.0,
+  "width": 1.0,
+  "skin": 0.9,
+  "face": {
+    "shape": "round",
+    "width": 1.0,
+    "nose": "straight",
+    "eyes": "normal",
+    "eye_color": "brown",
+    "brows": "normal",
+    "beard": "none",
+    "moustache": false,
+    "freckles": false,
+    "scar": "none",
+    "wrinkles": null
+  },
+  "hair": {
+    "style": "curly",
+    "color": "black"
+  },
+  "outfit": {
+    "top": "tshirt",
+    "bottom": "skirt",
+    "shoes": "slides",
+    "colors": {
+      "top": "teal",
+      "bottom": "wine",
+      "shoes": "brown",
+      "accent": "white"
+    }
+  },
+  "accessories": [
+    "bracelets"
+  ],
+  "emotion": "laughing",
+  "seed": 0
+}

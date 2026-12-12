@@ -1,0 +1,51 @@
+{
+  "name": "man_2",
+  "age": "adult",
+  "gender": "male",
+  "body": [
+    "short",
+    "broad"
+  ],
+  "height": null,
+  "muscle": null,
+  "fat": null,
+  "shoulders": 1.0,
+  "arm_length": 1.0,
+  "leg_length": 1.0,
+  "width": 1.0,
+  "skin": 0.85,
+  "face": {
+    "shape": "oval",
+    "width": 1.0,
+    "nose": "wide",
+    "eyes": "normal",
+    "eye_color": "brown",
+    "brows": "normal",
+    "beard": "short",
+    "moustache": false,
+    "freckles": false,
+    "scar": "none",
+    "wrinkles": null
+  },
+  "hair": {
+    "style": "bald",
+    "color": "black"
+  },
+  "outfit": {
+    "top": "tshirt",
+    "bottom": "capri",
+    "shoes": "slides",
+    "colors": {
+      "top": "white",
+      "bottom": "olive",
+      "shoes": "navy",
+      "accent": "none"
+    }
+  },
+  "accessories": [
+    "belt",
+    "glasses"
+  ],
+  "emotion": "surprised",
+  "seed": 0
+}

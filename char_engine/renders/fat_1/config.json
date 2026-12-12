@@ -1,0 +1,47 @@
+{
+  "name": "fat_1",
+  "age": "adult",
+  "gender": "male",
+  "body": [
+    "fat"
+  ],
+  "height": null,
+  "muscle": null,
+  "fat": null,
+  "shoulders": 1.0,
+  "arm_length": 1.0,
+  "leg_length": 1.0,
+  "width": 1.0,
+  "skin": 0.45,
+  "face": {
+    "shape": "round",
+    "width": 1.0,
+    "nose": "wide",
+    "eyes": "normal",
+    "eye_color": "brown",
+    "brows": "normal",
+    "beard": "stubble",
+    "moustache": false,
+    "freckles": false,
+    "scar": "none",
+    "wrinkles": null
+  },
+  "hair": {
+    "style": "buzz",
+    "color": "dark"
+  },
+  "outfit": {
+    "top": "tshirt",
+    "bottom": "shorts",
+    "shoes": "sneakers",
+    "colors": {
+      "top": "green",
+      "bottom": "khaki",
+      "shoes": "white",
+      "accent": "none"
+    }
+  },
+  "accessories": [],
+  "emotion": "happy",
+  "seed": 0
+}

@@ -1,0 +1,49 @@
+{
+  "name": "woman_3",
+  "age": "teen",
+  "gender": "female",
+  "body": [
+    "normal"
+  ],
+  "height": null,
+  "muscle": null,
+  "fat": null,
+  "shoulders": 1.0,
+  "arm_length": 1.0,
+  "leg_length": 1.0,
+  "width": 1.0,
+  "skin": 0.45,
+  "face": {
+    "shape": "oval",
+    "width": 1.0,
+    "nose": "straight",
+    "eyes": "normal",
+    "eye_color": "brown",
+    "brows": "normal",
+    "beard": "none",
+    "moustache": false,
+    "freckles": false,
+    "scar": "cheek",
+    "wrinkles": null
+  },
+  "hair": {
+    "style": "bob",
+    "color": "#6b3a8a"
+  },
+  "outfit": {
+    "top": "longsleeve",
+    "bottom": "pants",
+    "shoes": "sneakers",
+    "colors": {
+      "top": "yellow",
+      "bottom": "denim",
+      "shoes": "white",
+      "accent": "none"
+    }
+  },
+  "accessories": [
+    "beanie"
+  ],
+  "emotion": "crying",
+  "seed": 0
+}
