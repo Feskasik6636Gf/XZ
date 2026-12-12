@@ -16,14 +16,22 @@ jobs:
           curl -sSL -o audio/vo.mp3 "https://drive.usercontent.google.com/download?id=1zU06Rtw8huvl1zWuA0akjkGFyAOJWXiJ&export=download&confirm=t"
           file audio/vo.mp3; ls -l audio/vo.mp3
           ffprobe -hide_banner audio/vo.mp3 2>&1 | tail -4
-      - name: Transcribe
-        run: |
-          pip install -q faster-whisper
-          python audio/transcribe_ci.py audio/vo.mp3 audio/transcript.json
-      - name: Commit
+      - name: Commit audio
         run: |
           git config user.name "render-bot"
           git config user.email "render-bot@users.noreply.github.com"
-          git add audio/vo.mp3 audio/transcript.json audio/transcript.txt
-          git commit -m "VO + transcript [skip ci]" || exit 0
-          git push
+          git add audio/vo.mp3
+          git commit -m "VO audio [skip ci]" && git push || true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Transcribe
+        run: |
+          pip install -q faster-whisper soundfile
+          ffmpeg -hide_banner -loglevel error -y -i audio/vo.mp3 -ac 1 -ar 16000 audio/vo16k.wav
+          python audio/transcribe_ci.py audio/vo16k.wav audio/transcript.json
+      - name: Commit transcript
+        run: |
+          git add audio/transcript.json audio/transcript.txt
+          git commit -m "VO transcript [skip ci]" || exit 0
+          git pull --rebase && git push

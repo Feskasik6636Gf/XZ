@@ -2,7 +2,9 @@ import sys, json
 from faster_whisper import WhisperModel
 src, out = sys.argv[1], sys.argv[2]
 m = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
-segs, info = m.transcribe(src, word_timestamps=True, vad_filter=True, beam_size=5)
+import soundfile as sf
+audio, sr = sf.read(src, dtype="float32")
+segs, info = m.transcribe(audio, word_timestamps=True, vad_filter=True, beam_size=5)
 res = {"language": info.language, "duration": info.duration, "segments": []}
 lines = []
 for s in segs:
