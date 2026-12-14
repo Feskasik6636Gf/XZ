@@ -1,0 +1,104 @@
+Bundling 6%
+Bundling 21%
+Bundling 32%
+Bundling 43%
+Bundling 54%
+Bundling 65%
+Bundling 70%
+Bundling 75%
+Bundling 80%
+Bundling 85%
+Bundling 91%
+Bundling 98%
+Bundling 100%
+Getting composition
+⚡️ Cached bundle. Subsequent renders will be faster.
+[90mComposition          Sampler[39m
+[90mCodec                h264[39m
+[90mOutput               out/seq[39m
+[90mConcurrency          2x[39m
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+Rendered 1/12
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+Rendered 2/12
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/kit/guard.ts:14 [49m [33mQA_TEXT "x1000" x=1470 y=330 size=276[39m
+Rendered 3/12
+Rendered 4/12
+[40m Tab 0, src/kit/guard.ts:14 [49m [33mQA_TEXT "1000 лет" x=1288 y=330 size=265[39m
+Rendered 5/12
+Rendered 6/12
+Rendered 7/12
+Rendered 8/12
+Rendered 9/12
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[33mTried to get delayRender() handles for timeout, but could not do so because of[39m [33mError: Timed out evaluating page function "() => {[39m
+[33m                        return Object.keys(window.remotion_delayRenderTimeouts)[39m
+[33m                            .map((id, i) => {[39m
+[33m                            const { label } = window.remotion_delayRenderTimeouts[id];[39m
+[33m                            if (label === null) {[39m
+[33m                                return `${i + 1}. (no label)`;[39m
+[33m                            }[39m
+[33m                            return `"${i + 1}. ${label}"`;[39m
+[33m                        })[39m
+[33m                            .join(', ');[39m
+[33m                    }"[39m
+
+[31mTimeoutError: waiting for the page to render the React component at frame 9 failed: timeout 243000ms exceeded[39m
+[31m    at new WaitTask (/home/runner/work/XZ/XZ/node_modules/@remotion/renderer/dist/browser/DOMWorld.js:146:34)[39m
+[31m    at DOMWorld.waitForFunction (/home/runner/work/XZ/XZ/node_modules/@remotion/renderer/dist/browser/DOMWorld.js:95:16)[39m
+[31m    at /home/runner/work/XZ/XZ/node_modules/@remotion/renderer/dist/seek-to-frame.js:42:54[39m
+[31m    at new Promise (<anonymous>)[39m
+[31m    at waitForReady (/home/runner/work/XZ/XZ/node_modules/@remotion/renderer/dist/seek-to-frame.js:41:30)[39m
+[31m    at seekToFrame (/home/runner/work/XZ/XZ/node_modules/@remotion/renderer/dist/seek-to-frame.js:145:36)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)[39m
+[31m    at async renderFrameWithOptionToReject (/home/runner/work/XZ/XZ/node_modules/@remotion/renderer/dist/render-frame-with-option-to-reject.js:47:9)[39m
