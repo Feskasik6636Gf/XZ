@@ -58,7 +58,7 @@ jobs:
           mkdir -p out/seq out/stills
           COMP=Sampler; [ "${{ needs.plan.outputs.mode }}" = cast ] && COMP=CastSheet
           sed -n 2p .github/run.txt > out/props.json
-          npx remotion render src/index.ts $COMP out/seq --sequence --image-format=png --props=out/props.json --gl=swangle --concurrency=2 --timeout=90000 > out/stills.log 2>&1 || (tail -30 out/stills.log; echo RENDER_FAILED)
+          npx remotion render src/index.ts $COMP out/seq --sequence --image-format=png --props=out/props.json --gl=swangle --concurrency=2 --timeout=600000 > out/stills.log 2>&1 || (tail -30 out/stills.log; echo RENDER_FAILED)
           python3 .github/name_stills.py out/props.json out/seq out/stills
           grep -E "QA_|\[kit\]|\[cast\]|\[words\]|overlay replay|Error" out/stills.log | sort | uniq -c | head -50 || true
       - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
@@ -92,7 +92,7 @@ jobs:
           A0=$(( A - 4 )); [ $A0 -lt 0 ] && A0=0
           DROP=$(( A - A0 ))
           mkdir -p out/parts
-          npx remotion render src/index.ts Film out/raw.mp4 --frames=$A0-$B --muted --crf=14 --gl=swangle --concurrency=2 --timeout=240000 > out/render_$P.log 2>&1 || (tail -60 out/render_$P.log; exit 1)
+          npx remotion render src/index.ts Film out/raw.mp4 --frames=$A0-$B --muted --crf=14 --gl=swangle --concurrency=2 --timeout=600000 > out/render_$P.log 2>&1 || (tail -60 out/render_$P.log; exit 1)
           ffmpeg -y -loglevel error -i out/raw.mp4 -vf "select=gte(n\,$DROP),setpts=PTS-STARTPTS" -c:v libx264 -crf 15 -pix_fmt yuv420p -r 30 out/parts/p$P.mp4
           cp out/render_$P.log out/parts/
           grep -E "QA_|\[kit\]|\[cast\]|\[words\]|overlay replay" out/render_$P.log | sort | uniq -c | head -40 || true

@@ -9,7 +9,7 @@ export const Sampler: React.FC<{frames: (number | string)[]}> = ({frames}) => {
 	const frame = useCurrentFrame();
 	const gl = useRef<HTMLCanvasElement>(null);
 	const ov = useRef<HTMLCanvasElement>(null);
-	const [handle] = useState(() => delayRender('assets', {timeoutInMilliseconds: 240000}));
+	const [handle] = useState(() => delayRender('assets', {timeoutInMilliseconds: 600000}));
 	const [stage, setStage] = useState<Stage | null>(null);
 	useEffect(() => { loadAll().then((a) => { setStage(new Stage(gl.current!, ov.current!, a)); continueRender(handle); }); }, []);
 	useLayoutEffect(() => { if (stage) { const f = frames[frame] ?? 0; if (typeof f === 'string') renderFrame(stage, 0, f); else renderFrame(stage, f / 30, ''); } }, [stage, frame]);

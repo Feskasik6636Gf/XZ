@@ -81,7 +81,7 @@ function frame(w: World, p: P, f: number) {
 export const CastSheet: React.FC<P> = (p) => {
 	const f = useCurrentFrame();
 	const gl = useRef<HTMLCanvasElement>(null);
-	const [handle] = useState(() => delayRender('cast', {timeoutInMilliseconds: 240000}));
+	const [handle] = useState(() => delayRender('cast', {timeoutInMilliseconds: 600000}));
 	const [w, setW] = useState<World | null>(null);
 	useEffect(() => { load().then((a) => { setW(build(gl.current!, a, p)); continueRender(handle); }).catch((e) => { console.error('CAST FAIL', e); throw e; }); }, []);
 	useLayoutEffect(() => { if (w) frame(w, p, f); }, [w, f, JSON.stringify(p)]);

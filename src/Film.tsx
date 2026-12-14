@@ -8,7 +8,7 @@ export const Film: React.FC<{debug: string}> = ({debug}) => {
 	const frame = useCurrentFrame();
 	const gl = useRef<HTMLCanvasElement>(null);
 	const ov = useRef<HTMLCanvasElement>(null);
-	const [handle] = useState(() => delayRender('assets', {timeoutInMilliseconds: 240000}));
+	const [handle] = useState(() => delayRender('assets', {timeoutInMilliseconds: 600000}));
 	const [stage, setStage] = useState<Stage | null>(null);
 	useEffect(() => {
 		loadAll().then((a) => {
