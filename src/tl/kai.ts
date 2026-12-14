@@ -23,18 +23,18 @@ const blink = (T: number, ph = 0) => ((T + ph) % 3.1 < 0.11 ? 1 : 0);
 const lit = (c: Char) => { c.root.userData.impactLight = true; c.head.userData.impactLight = true; };
 /** крупный план лица: голова ≈ share высоты кадра (по рамке головы), глаза ≈ на 40 % от верха.
  *  dir — откуда смотрит камера (мир, относительно головы), side — сдвиг лица по горизонтали (доля полукадра, + вправо) */
-const _hb = new THREE.Box3(), _hc = new THREE.Vector3();
 function camFace(st: Stage, c: Char, dir: number[], fov: number, T: number, share = 0.38, sh = 0, side = 0) {
-	c.head.updateMatrixWorld(true); _hb.setFromObject(c.head); _hb.getCenter(_hc);
-	const H = (_hb.max.y - _hb.min.y) * 0.9, tn = Math.tan((fov * PI) / 360);
-	const d = H / (2 * share * tn);
+	c.root.updateMatrixWorld(true);
+	const hp = c.headPos(), sc = c.root.scale.y, ball = !!(c.look as any)?.ball;
+	const hk = sc * ((c.look as any)?.shape?.head ?? 1);
+	const Hh = ball ? 0.62 * sc : 0.32 * hk, crown = ball ? hp.y + 0.36 * sc : hp.y + 0.21 * hk;
+	const ey = crown - (ball ? 0.68 : 0.5) * Hh;
+	const tn = Math.tan((fov * PI) / 360), d = Hh / (2 * share * tn);
 	const n = Math.hypot(dir[0], dir[1], dir[2]) || 1; const ux = dir[0] / n, uy = dir[1] / n, uz = dir[2] / n;
-	const ey = _hb.min.y + 0.42 * (_hb.max.y - _hb.min.y);
-	const p = [_hc.x + ux * d, ey + uy * d, _hc.z + uz * d];
-	// правый вектор камеры (горизонтальный): вперёд = -dir
+	const p = [hp.x + ux * d, ey + uy * d, hp.z + uz * d];
 	const rx = -uz, rz = ux; const rl = Math.hypot(rx, rz) || 1;
 	const sx = -side * tn * (16 / 9) * d / rl;
-	cam(st, p, [_hc.x + rx * sx, ey - 0.2 * tn * d, _hc.z + rz * sx], fov, 0, sh, T);
+	cam(st, p, [hp.x + rx * sx, ey - 0.2 * tn * d, hp.z + rz * sx], fov, 0, sh, T);
 }
 /** мел, который не вылезает за край кадра (x — центр надписи) */
 function ctext(st: Stage, str: string, x: number, y: number, size: number, prog: number, o: any = {}) {

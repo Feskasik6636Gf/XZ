@@ -52,20 +52,20 @@ export const useLab = defineLocation('lab', [1000, 0, 0], (k) => {
 	k.mesh(new THREE.CylinderGeometry(1.6, 1.75, 0.28, 40), toon('#7c8796'), [px, 0.14, pz]);
 	k.mesh(new THREE.CylinderGeometry(1.35, 1.35, 0.05, 40), toon('#d8dee6'), [px, 0.305, pz]);
 	k.mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.4, 32), toon('#e8ecf0'), [px, 0.5, pz]);                     // основание
-	k.mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.35, 32), toon('#e8ecf0'), [px, 2.85, pz]);                    // крышка
-	k.mesh(new THREE.SphereGeometry(0.95, 32, 12, 0, PI * 2, 0, PI / 2), toon('#d6dce4'), [px, 3.02, pz]);
-	k.mesh(new THREE.TorusGeometry(0.97, 0.05, 8, 40), toon('#c23b3b'), [px, 2.7, pz], [PI / 2, 0, 0]);         // красное кольцо
+	k.mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.35, 32), toon('#e8ecf0'), [px, 3.35, pz]);                    // крышка
+	k.mesh(new THREE.SphereGeometry(0.95, 32, 12, 0, PI * 2, 0, PI / 2), toon('#d6dce4'), [px, 3.52, pz]);
+	k.mesh(new THREE.TorusGeometry(0.97, 0.05, 8, 40), toon('#c23b3b'), [px, 3.2, pz], [PI / 2, 0, 0]);         // красное кольцо
 	k.mesh(new THREE.TorusGeometry(0.97, 0.05, 8, 40), toon('#c23b3b'), [px, 0.72, pz], [PI / 2, 0, 0]);
 	// задняя половина корпуса (непрозрачная) и внутреннее свечение
-	k.mesh(new THREE.CylinderGeometry(0.93, 0.93, 2.0, 32, 1, true, PI / 2, PI), toon('#b9c4cf', {side: THREE.DoubleSide}), [px, 1.7, pz]);
+	k.mesh(new THREE.CylinderGeometry(0.93, 0.93, 2.5, 32, 1, true, PI / 2, PI), toon('#b9c4cf', {side: THREE.DoubleSide}), [px, 1.95, pz]);
 	const glowM = new THREE.MeshBasicMaterial({color: '#9fe8ff', transparent: true, opacity: 0.35, depthWrite: false, toneMapped: false});
-	const glow = k.mesh(new THREE.CylinderGeometry(0.88, 0.88, 1.98, 32, 1, true, PI / 2, PI), glowM, [px, 1.7, pz], [0, 0, 0], false); glow.renderOrder = 2;
+	const glow = k.mesh(new THREE.CylinderGeometry(0.88, 0.88, 2.48, 32, 1, true, PI / 2, PI), glowM, [px, 1.95, pz], [0, 0, 0], false); glow.renderOrder = 2;
 	// дверь: передняя полусфера-стекло на шарнире (x = +0.93)
-	const hinge = new THREE.Group(); hinge.position.set(px + 0.93, 1.7, pz); k.add(hinge);
+	const hinge = new THREE.Group(); hinge.position.set(px + 0.93, 1.95, pz); k.add(hinge);
 	const glassM = new THREE.MeshToonMaterial({color: '#bfe6f4', transparent: true, opacity: 0.32, depthWrite: false, side: THREE.DoubleSide});
-	const door = new THREE.Mesh(new THREE.CylinderGeometry(0.93, 0.93, 2.0, 32, 1, true, -PI / 2, PI), glassM); door.position.set(-0.93, 0, 0); door.renderOrder = 3; hinge.add(door);
-	const frame = new THREE.Mesh(new THREE.TorusGeometry(0.93, 0.03, 6, 32, PI), toon('#5f6a78')); frame.rotation.set(PI / 2, 0, PI); frame.position.set(-0.93, 0.98, 0); hinge.add(frame);
-	const frame2 = frame.clone(); frame2.position.y = -0.98; hinge.add(frame2);
+	const door = new THREE.Mesh(new THREE.CylinderGeometry(0.93, 0.93, 2.5, 32, 1, true, -PI / 2, PI), glassM); door.position.set(-0.93, 0, 0); door.renderOrder = 3; hinge.add(door);
+	const frame = new THREE.Mesh(new THREE.TorusGeometry(0.93, 0.03, 6, 32, PI), toon('#5f6a78')); frame.rotation.set(PI / 2, 0, PI); frame.position.set(-0.93, 1.23, 0); hinge.add(frame);
+	const frame2 = frame.clone(); frame2.position.y = -1.23; hinge.add(frame2);
 	k.loc.parts.hinge = hinge; k.loc.parts.glow = glow;
 	// кабели от капсулы к пультам (трубки по полу)
 	const cab = (pts: number[][], r: number, col: string) => k.mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(p[0], p[1], p[2]))), 40, r, 6), toon(col), [0, 0, 0]);
