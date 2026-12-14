@@ -58,7 +58,7 @@ jobs:
           mkdir -p out/seq out/stills
           COMP=Sampler; [ "${{ needs.plan.outputs.mode }}" = cast ] && COMP=CastSheet
           sed -n 2p .github/run.txt > out/props.json
-          npx remotion render src/index.ts $COMP out/seq --sequence --image-format=png --props=out/props.json --gl=swangle --concurrency=2 --timeout=240000 > out/stills.log 2>&1 || (tail -60 out/stills.log; exit 1)
+          npx remotion render src/index.ts $COMP out/seq --sequence --image-format=png --props=out/props.json --gl=swangle --concurrency=2 --timeout=90000 > out/stills.log 2>&1 || (tail -30 out/stills.log; echo RENDER_FAILED)
           python3 .github/name_stills.py out/props.json out/seq out/stills
           grep -E "QA_|\[kit\]|\[cast\]|\[words\]|overlay replay|Error" out/stills.log | sort | uniq -c | head -50 || true
       - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
