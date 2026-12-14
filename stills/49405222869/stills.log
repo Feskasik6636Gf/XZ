@@ -1,0 +1,62 @@
+Bundling 6%
+Bundling 21%
+Bundling 32%
+Bundling 43%
+Bundling 54%
+Bundling 65%
+Bundling 70%
+Bundling 75%
+Bundling 80%
+Bundling 85%
+Bundling 91%
+Bundling 98%
+Bundling 100%
+Getting composition
+⚡️ Cached bundle. Subsequent renders will be faster.
+[90mComposition          Sampler[39m
+[90mCodec                h264[39m
+[90mOutput               out/seq[39m
+[90mConcurrency          2x[39m
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[33mTried to get delayRender() handles for timeout, but could not do so because of[39m [33mError: Timed out evaluating page function "() => {[39m
+[33m                        return Object.keys(window.remotion_delayRenderTimeouts)[39m
+[33m                            .map((id, i) => {[39m
+[33m                            const { label } = window.remotion_delayRenderTimeouts[id];[39m
+[33m                            if (label === null) {[39m
+[33m                                return `${i + 1}. (no label)`;[39m
+[33m                            }[39m
+[33m                            return `"${i + 1}. ${label}"`;[39m
+[33m                        })[39m
+[33m                            .join(', ');[39m
+[33m                    }"[39m
+
+[31mTimeoutError: waiting for the page to render the React component failed: timeout 93000ms exceeded[39m
+[31m    at new WaitTask (/home/runner/work/XZ/XZ/node_modules/@remotion/renderer/dist/browser/DOMWorld.js:146:34)[39m
+[31m    at DOMWorld.waitForFunction (/home/runner/work/XZ/XZ/node_modules/@remotion/renderer/dist/browser/DOMWorld.js:95:16)[39m
+[31m    at /home/runner/work/XZ/XZ/node_modules/@remotion/renderer/dist/seek-to-frame.js:42:54[39m
+[31m    at new Promise (<anonymous>)[39m
+[31m    at waitForReady (/home/runner/work/XZ/XZ/node_modules/@remotion/renderer/dist/seek-to-frame.js:41:30)[39m
+[31m    at seekToFrame (/home/runner/work/XZ/XZ/node_modules/@remotion/renderer/dist/seek-to-frame.js:129:36)[39m
+[31m    at renderFrameWithOptionToReject (/home/runner/work/XZ/XZ/node_modules/@remotion/renderer/dist/render-frame-with-option-to-reject.js:47:47)[39m
+[31m    at /home/runner/work/XZ/XZ/node_modules/@remotion/renderer/dist/render-frame.js:7:80[39m
+[31m    at new Promise (<anonymous>)[39m
+[31m    at renderFrame (/home/runner/work/XZ/XZ/node_modules/@remotion/renderer/dist/render-frame.js:6:12)[39m
