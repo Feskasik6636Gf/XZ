@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import {defineLocation, paintedWall, signTex, decalPlane, tiledPlane, tiles, Batch, toon, canvas, tex} from '../../kit/location';
 import {poster} from '../../engine/sets/dress';
+import {metalTex, rackTex, crateTex, boardTex, ventTex, tbox, tcyl, extinguisher, clutter} from './detail';
 
 /** состояние лаборатории на кадр: шоты задают до useLab(st, T) */
 export const LAB = {panic: 0, glow: 0.4, door: 0};
@@ -44,7 +45,7 @@ export const useLab = defineLocation('lab', [1000, 0, 0], (k) => {
 	k.mesh(new THREE.PlaneGeometry(14, 4.4), wallM(42, 14), [-8, 2.2, 0.5], [0, PI / 2, 0], false);
 	k.mesh(new THREE.PlaneGeometry(14, 4.4), wallM(43, 14), [8, 2.2, 0.5], [0, -PI / 2, 0], false);
 	k.mesh(new THREE.PlaneGeometry(16, 4.4), wallM(44, 16), [0, 2.2, 7.5], [0, PI, 0], false);
-	const ceil = k.mesh(new THREE.PlaneGeometry(16, 14), toon('#8a93a0'), [0, 4.4, 0.5], [PI / 2, 0, 0], false); ceil.castShadow = false;
+	const ceil = k.mesh(tiledPlane(16, 14, 2.4), toon('#ffffff', {map: tiles(77, '#9aa3ae', 4)}), [0, 4.4, 0.5], [PI / 2, 0, 0], false); ceil.castShadow = false;
 	// полосы-светильники на потолке
 	for (let i = 0; i < 4; i++) for (const x of [-4, 0, 4]) k.mesh(new THREE.BoxGeometry(2.2, 0.06, 0.3), new THREE.MeshBasicMaterial({color: '#f4fbff'}), [x, 4.36, -4.5 + i * 3.5], [0, 0, 0], false).castShadow = false;
 	// подиум и капсула
@@ -91,15 +92,33 @@ export const useLab = defineLocation('lab', [1000, 0, 0], (k) => {
 	const sg2 = decalPlane(signTex('КРОНОС', 1.6, 0.42, {bg: '#c23b3b', fg: '#fff6e0', seed: 4}), 1.6, 0.42); sg2.position.set(-6.0, 3.3, -5.95); k.add(sg2);
 	const ps = decalPlane(poster(12, 'ТЕХНИКА БЕЗОПАСНОСТИ', 'не входить без допуска', '#efe6c8', '#2a2230'), 0.7, 1.0); ps.position.set(5.9, 1.6, -5.95); k.add(ps);
 	const ps2 = decalPlane(poster(15, 'ВРЕМЯ ×1000', 'режим ускорения', '#d8e8f0', '#203040'), 0.7, 1.0); ps2.position.set(-7.95, 1.6, -2.5); ps2.rotation.y = PI / 2; k.add(ps2);
-	// шкафы-стойки с лампочками вдоль боковых стен
-	const b = new Batch();
-	for (let i = 0; i < 5; i++) { b.box('#4a5260', -7.5, 1.15, -5 + i * 1.3, 0.8, 2.3, 1.1); b.box('#4a5260', 7.5, 1.15, -5 + i * 1.3, 0.8, 2.3, 1.1); }
-	for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) { b.box(j % 2 ? '#7ff0d8' : '#e8c25a', -7.08, 0.5 + j * 0.45, -5.3 + i * 1.3, 0.02, 0.06, 0.08); b.box(j % 3 ? '#7ff0d8' : '#d96a4a', 7.08, 0.5 + j * 0.45, -4.7 + i * 1.3, 0.02, 0.06, 0.08); }
-	// ящики, баллоны, тележка
-	for (let i = 0; i < 3; i++) b.cyl('#6a8aa8', 6.4 + i * 0.35, 0.65, 3.6, 0.14, 0.14, 1.3, 14);
-	b.box('#8a9098', -6.2, 0.4, 4.2, 1.0, 0.8, 0.7); b.box('#9aa2aa', -6.2, 1.05, 4.2, 0.8, 0.5, 0.6);
-	b.box('#5f6a78', 3.4, 0.5, -4.8, 1.6, 1.0, 0.8); b.box('#7c8796', 3.4, 1.03, -4.8, 1.4, 0.06, 0.7);
-	k.add(b.build({}, {cast: true}));
+	// серверные стойки вдоль боковых стен (рисованные фасады)
+	for (let i = 0; i < 5; i++) { tbox(k, 0.8, 2.3, 1.1, rackTex(60 + i), [-7.5, 0, -5 + i * 1.3], PI / 2); tbox(k, 0.8, 2.3, 1.1, rackTex(70 + i), [7.5, 0, -5 + i * 1.3], -PI / 2); }
+	// баллоны, ящики, тележка, стол с инструментами — всё с фактурой
+	for (let i = 0; i < 3; i++) tcyl(k, 0.14, 1.3, metalTex(80 + i, '#6a8aa8', 1, 256), [6.4 + i * 0.35, 0, 3.6]);
+	tbox(k, 1.0, 0.8, 0.7, crateTex(5, '#a8784a', 'КРОНОС'), [-6.2, 0, 4.2], 0.1); tbox(k, 0.8, 0.5, 0.6, crateTex(6, '#9a6a40', 'ХРУПКО'), [-6.2, 0.8, 4.2], -0.2);
+	tbox(k, 0.6, 0.6, 0.6, crateTex(7, '#b08050'), [-5.3, 0, 4.6], 0.5);
+	tbox(k, 1.6, 1.0, 0.8, metalTex(83, '#5f6a78', 2), [3.4, 0, -4.8]); tbox(k, 1.4, 0.06, 0.7, metalTex(84, '#7c8796', 1), [3.4, 1.0, -4.8]);
+	clutter(k, 3.2, 1.06, -4.8, 3, 0.5);
+	for (const sx of [-1, 1]) { clutter(k, sx * 4.6 + sx * 0.05, 0.78, 1.05, 10 + sx, 0.3); k.prop('furn_books', 0.2, sx * 4.6, 1.3, 0.4, {y: 0.78}); k.prop('furn_radio', 0.22, sx * 4.55, -0.1, sx > 0 ? -1.2 : 1.2, {y: 0.78}); }
+	// трубы вдоль задней стены и в углах, кронштейны
+	const pipeM = toon('#ffffff', {map: metalTex(85, '#8a939e', 1, 256)}); const pipeR = toon('#ffffff', {map: metalTex(86, '#b5543f', 1, 256)});
+	for (const [y, r, m] of [[3.75, 0.08, pipeM], [3.98, 0.05, pipeR], [4.12, 0.06, pipeM]] as [number, number, THREE.Material][]) { const pp = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 16, 12), m); pp.rotation.z = PI / 2; pp.position.set(0, y, -5.85); pp.castShadow = true; k.add(pp); }
+	for (let i = -7; i <= 7; i += 2) k.box(0.06, 0.5, 0.2, '#4a5260', [i, 3.65, -5.9]);
+	for (const [x, z] of [[-7.85, -5.85], [7.85, -5.85], [-7.85, 7.3], [7.85, 7.3]]) { const v = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 4.4, 12), pipeM); v.position.set(x, 2.2, z); k.add(v); }
+	// воздуховод под потолком
+	const duct = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.5, 13), toon('#ffffff', {map: metalTex(87, '#a9b1ba', 4, 512)})); duct.position.set(-2.2, 4.1, 0.5); duct.castShadow = false; k.add(duct);
+	// вентрешётки, доска с формулами, часы, ещё плакаты
+	for (const [x, y, z, ry] of [[-5.5, 3.2, -5.94, 0], [5.2, 0.6, -5.94, 0], [-7.94, 3.3, 3.5, PI / 2], [7.94, 3.3, 3.5, -PI / 2]]) { const v = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.5), toon('#ffffff', {map: ventTex(Math.round(x * 10))})); v.position.set(x, y, z); v.rotation.y = ry; v.layers.set(1); k.add(v); }
+	const wb = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.5), toon('#ffffff', {map: boardTex(3, ['t × 1000 = 1 день', '1 день = 1000 лет', 'риск: психика?', 'v = 365 000 ч'])})); wb.position.set(-7.94, 1.8, 1.0); wb.rotation.y = PI / 2; wb.layers.set(1); k.add(wb);
+	k.box(0.05, 1.6, 2.7, '#7c8796', [-7.97, 1.8, 1.0]);
+	const ps3 = decalPlane(poster(21, 'НЕ ОТКЛЮЧАТЬ', 'питание капсулы', '#e8c25a', '#2a2230'), 0.6, 0.85); ps3.position.set(7.95, 1.7, 1.6); ps3.rotation.y = -PI / 2; k.add(ps3);
+	const ps4 = decalPlane(poster(24, 'ГРАФИК ДЕЖУРСТВ', 'смена 3', '#f2ecd8', '#203040'), 0.6, 0.85); ps4.position.set(4.6, 1.7, -5.95); k.add(ps4);
+	extinguisher(k, 7.6, 2.6); extinguisher(k, -7.6, 5.6); extinguisher(k, 1.9, -5.7);
+	// жёлто-чёрная разметка кольцом вокруг подиума
+	const ring = new THREE.Mesh(new THREE.RingGeometry(1.85, 2.0, 48), new THREE.MeshBasicMaterial({color: '#e8c25a'})); ring.rotation.x = -PI / 2; ring.position.set(px, 0.01, pz); ring.layers.set(1); k.add(ring);
+	// кабельные короба по полу
+	for (const z of [-3.6, 3.2]) tbox(k, 12, 0.06, 0.3, metalTex(88, '#5f6a78', 4, 256), [0, 0, z]);
 	k.prop('furn_boxClosed', 0.45, -5.6, 5.2, 0.3); k.prop('furn_boxOpen', 0.4, -5.0, 5.4, 1.1);
 	k.prop('furn_trashcan', 0.5, 5.6, 2.6); k.prop('furn_pottedPlant', 1.1, -7.2, 6.4); k.prop('furn_plant1', 0.5, 3.4, -4.4, 0, {y: 1.06});
 	k.prop('furn_coatRack', 1.8, 7.2, 6.4, -0.6); k.prop('furn_lampFloor', 1.6, -7.2, 3.0);
