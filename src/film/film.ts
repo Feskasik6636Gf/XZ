@@ -1,8 +1,8 @@
-// Сборка фильма: каст, шоты по порядку, длительность. Новый фильм: src/tl/act1.ts ... actN.ts -> SHOTS = [...act1, ...act2, ...].
+// Сборка фильма: каст, шоты по порядку, длительность.
 import './cast';
 import type {Shot} from '../tl/common';
-import {demoShots} from './demo';
+import {kaiShots} from '../tl/kai';
 
-export const SHOTS: Shot[] = [...demoShots];
+export const SHOTS: Shot[] = [...kaiShots];
 /** длительность фильма, с (= конец речи + хвост; см. kit/words.ts voEnd()) */
-export const DUR = 4.0;
+export const DUR = 59.6;
