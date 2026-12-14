@@ -2,7 +2,7 @@
 // Новые: prof (учёный, седой, очки, белый халат), doc (врач, пучок, очки), foe (боец симуляции, громила с бородой),
 // rival (сильный соперник из прошлого, бирюзовая майка, колючая стрижка).
 import {HEAD_DESIGNS} from '../engine/heads';
-import {ADULTFACE, TEEN, WOMAN} from '../engine/char';
+import {ADULTFACE, TEEN, WOMAN, LOOKS} from '../engine/char';
 import {defineHead, defineLook} from '../kit/cast';
 
 // учёный: вытянутое лицо, высокий лоб, зачёс на бок, крупный нос
@@ -54,3 +54,23 @@ defineLook('rival', {
 	face: {...ADULTFACE, iris: '#2a3a2a', brow: '#2a1e18', browThick: 1.8, cheekLines: 0.5},
 	outfit: {top: 'tank', topA: '#2f8a86', topB: '#246a68', bottom: 'shorts', botA: '#2a2d3a', botB: '#f0ece0', shoes: 'sneaker', shoeA: '#f0ece0', shoeB: '#2f8a86', bands: '#f0ece0'},
 }, 'ual1');
+
+// ---- новые для полного фильма ----
+// Элена: соперница в симуляции, тёмные волосы, фиолетовая спортивная майка
+const elenaHead = defineHead({...HEAD_DESIGNS.adultF, key: 'kaiElena', nose: {root: 0.096, tip: 0.058, h: 0.010, w: 0.0082, wing: 0.0022}, hair: {style: 'bunback'}});
+defineLook('elena', {
+	base: 'female', skin: '#e8b996', skinShade: '#b98463', joint: '', top: '#6a3d9a', bottom: '#23202e', shoes: '#f0ece0', hair: '#2a1a22', design: elenaHead,
+	shape: WOMAN, soft: 0.7,
+	face: {...ADULTFACE, iris: '#4a3020', lashes: 3, cheekLines: 0.1},
+	outfit: {top: 'tank', topA: '#6a3d9a', topB: '#4e2c74', bottom: 'shorts', botA: '#23202e', botB: '#e0c060', shoes: 'sneaker', shoeA: '#f0ece0', shoeB: '#6a3d9a', bands: '#e0c060'},
+}, 'ual1');
+// машина-манекен: серо-стальная кожа, без волос, светлые глаза
+const botHead = defineHead({...HEAD_DESIGNS.adultM, key: 'kaiBot', nose: {root: 0.100, tip: 0.062, h: 0.008, w: 0.008, wing: 0.001}, brow: 0.006, cheekbone: 0.004, chin: 0.004, hair: {style: 'crop'}});
+defineLook('bot', {
+	skin: '#9aa6b4', skinShade: '#5e6a7a', joint: '#7a8698', top: '#3a4250', bottom: '#2a303c', shoes: '#1e232c', hair: '#8a96a4', design: botHead,
+	shape: {thick: {chest: [1.15, 1.1], spine: [1.1, 1.05], hips: [1.0, 1.0], uarm: 1.15, farm: 1.1, thigh: 1.1, calf: 1.05, neck: 1.1}, head: 0.98, hand: 1.08}, soft: 0.2,
+	face: {...ADULTFACE, iris: '#3fd8e8', brow: '#6a7686', browThick: 1.0, cheekLines: 0},
+	outfit: {top: 'tank', topA: '#3a4250', topB: '#2a303c', bottom: 'shorts', botA: '#2a303c', botB: '#3fd8e8', shoes: 'sneaker', shoeA: '#1e232c', shoeB: '#3fd8e8', bands: '#3fd8e8'},
+}, 'ual1');
+// двойник героя в финальной фазе (тот же облик, библиотека с ударами)
+defineLook('clone', {...LOOKS.you}, 'ual1');

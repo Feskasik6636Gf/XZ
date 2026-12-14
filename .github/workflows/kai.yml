@@ -13,10 +13,16 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       mode: ${{ steps.p.outputs.mode }}
+      parts: ${{ steps.p.outputs.parts }}
+      np: ${{ steps.p.outputs.np }}
     steps:
       - uses: actions/checkout@v4
       - id: p
-        run: echo "mode=$(sed -n 1p .github/run.txt | tr -d '[:space:]')" >> $GITHUB_OUTPUT
+        run: |
+          echo "mode=$(sed -n 1p .github/run.txt | tr -d '[:space:]')" >> $GITHUB_OUTPUT
+          NP=$(sed -n 3p .github/run.txt | tr -d '[:space:]'); [ -z "$NP" ] && NP=8
+          echo "np=$NP" >> $GITHUB_OUTPUT
+          echo "parts=$(python3 -c "import json;print(json.dumps(list(range($NP))))")" >> $GITHUB_OUTPUT
 
   transcribe:
     needs: plan
@@ -69,10 +75,11 @@ jobs:
     needs: plan
     if: needs.plan.outputs.mode == 'full'
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 350
     strategy:
       fail-fast: false
-      matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7] }
+      max-parallel: 20
+      matrix: { part: "${{ fromJSON(needs.plan.outputs.parts) }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -87,7 +94,7 @@ jobs:
         run: |
           DUR=$(grep -oP 'export const DUR\s*=\s*\K[\d.]+' src/film/film.ts)
           N=$(python3 -c "print(round($DUR*30))")
-          P=${{ matrix.part }}; S=$(( (N + 7) / 8 ))
+          NP=${{ needs.plan.outputs.np }}; P=${{ matrix.part }}; S=$(( (N + NP - 1) / NP ))
           A=$(( P * S )); B=$(( A + S - 1 )); [ $B -ge $N ] && B=$(( N - 1 ))
           A0=$(( A - 4 )); [ $A0 -lt 0 ] && A0=0
           DROP=$(( A - A0 ))
@@ -101,8 +108,10 @@ jobs:
         with: { name: "part-${{ matrix.part }}", path: out/parts/ }
 
   join:
-    needs: render
+    needs: [plan, render]
+    if: always() && needs.plan.outputs.mode == 'full'
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -118,7 +127,9 @@ jobs:
           python tools/mk.py music $(cat audio/music.txt 2>/dev/null || echo Voltaic)
       - name: join + mix + mux
         run: |
-          cd out/parts; for i in 0 1 2 3 4 5 6 7; do echo "file 'p$i.mp4'" >> list.txt; done
+          [ -f voice/narr.wav ] || ffmpeg -y -loglevel error -i voice/src.mp3 -ac 1 -ar 44100 voice/narr.wav
+          NP=${{ needs.plan.outputs.np }}
+          cd out/parts; for i in $(seq 0 $((NP-1))); do [ -f p$i.mp4 ] || { echo "MISSING p$i"; exit 1; }; echo "file 'p$i.mp4'" >> list.txt; done
           ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy ../film_video.mp4; cd ../..
           cat out/parts/render_*.log > out/render_all.log
           python tools/check.py qa out/render_all.log || true
@@ -126,10 +137,12 @@ jobs:
           python tools/render.py mux
           python tools/check.py measure out/film.mp4 $(cat audio/holds.txt 2>/dev/null) | tee out/measure.txt || true
           python tools/check.py sheet out/film.mp4 || true
+          ffmpeg -y -loglevel error -i out/film.mp4 -c:v libx264 -preset medium -crf 21 -pix_fmt yuv420p -c:a copy -movflags +faststart out/film_1080.mp4
           ls -la out out/*/ | head -60
       - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         if: always()
         run: |
-          mkdir -p out/pub; cp out/film.mp4 out/film_phone.mp4 out/mix.txt out/measure.txt audio/mix_report.json out/pub/ 2>/dev/null || true
+          if [ -f out/film_1080.mp4 ]; then gh release create film-${{ github.run_id }} out/film_1080.mp4 out/film_phone*.mp4 --repo ${{ github.repository }} --target kai-film --title "film ${{ github.run_id }}" --notes "Music: Kevin MacLeod (incompetech.com), CC BY 4.0" || true; fi
+          mkdir -p out/pub; cp out/film_phone*.mp4 out/mix.txt out/measure.txt audio/mix_report.json out/pub/ 2>/dev/null || true
           cp out/sheet*.jpg out/sheets/*.jpg out/pub/ 2>/dev/null || true
           bash .github/publish.sh final/${{ github.run_id }} out/pub/*

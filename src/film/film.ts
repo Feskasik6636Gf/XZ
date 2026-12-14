@@ -2,7 +2,8 @@
 import './cast';
 import type {Shot} from '../tl/common';
 import {kaiShots} from '../tl/kai';
+import {actShots} from '../tl/acts';
 
-export const SHOTS: Shot[] = [...kaiShots];
+export const SHOTS: Shot[] = [...kaiShots, ...actShots];
 /** длительность фильма, с (= конец речи + хвост; см. kit/words.ts voEnd()) */
-export const DUR = 59.6;
+export const DUR = 1054.6;

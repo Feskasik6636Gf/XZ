@@ -1,0 +1,47 @@
+name: kai-stills
+on:
+  push:
+    branches: [kai-film]
+    paths: [".github/st.txt"]
+permissions:
+  contents: write
+concurrency: { group: kai-st, cancel-in-progress: true }
+env:
+  DEPS: libnss3 libdbus-1-3 libatk1.0-0 libgbm1 libasound2t64 libxrandr2 libxkbcommon0 libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2t64 ffmpeg
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      groups: ${{ steps.p.outputs.groups }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "groups=$(python3 -c "import json;print(json.dumps(list(range(len(json.load(open('.github/st.txt'))['g'])))))")" >> $GITHUB_OUTPUT
+  stills:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy: { fail-fast: false, matrix: { g: "${{ fromJSON(needs.plan.outputs.groups) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: deps
+        run: |
+          sudo apt-get update -q
+          for p in $DEPS; do sudo apt-get install -y -q $p >/dev/null 2>&1 || echo "skip $p"; done
+          npm ci --no-audit --no-fund
+          npx remotion browser ensure
+      - name: stills
+        run: |
+          mkdir -p out/seq out/stills
+          python3 -c "import json;print(json.dumps({'frames':json.load(open('.github/st.txt'))['g'][${{ matrix.g }}]}))" > out/props.json
+          npx remotion render src/index.ts Sampler out/seq --sequence --image-format=jpeg --jpeg-quality=88 --props=out/props.json --gl=swangle --concurrency=1 --timeout=600000 > out/stills.log 2>&1 || (tail -40 out/stills.log; echo RENDER_FAILED)
+          for f in out/seq/*.jpeg; do [ -f "$f" ] && mv "$f" "${f%.jpeg}.png"; done
+          python3 .github/name_stills.py out/props.json out/seq out/stills
+          grep -E "QA_|\[kit\]|\[cast\]|\[words\]|overlay replay|Error|rror" out/stills.log | sort | uniq -c | head -60 || true
+      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        if: always()
+        run: |
+          cp out/stills.log out/stills/stills_${{ matrix.g }}.log 2>/dev/null || true
+          bash .github/publish.sh st/${{ github.run_id }} out/stills/*
