@@ -23,7 +23,7 @@ jobs:
     if: needs.plan.outputs.mode == 'transcribe'
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { matrix: { part: [head, full] } }
+    strategy: { fail-fast: false, matrix: { part: [head, full] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
