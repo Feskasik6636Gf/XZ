@@ -1,0 +1,26 @@
+name: kai-tr
+on:
+  push:
+    branches: [kai-film]
+    paths: ['.github/tr.txt']
+concurrency: { group: kai-tr, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  tr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { v: ["large-v3 ru", "large-v3 auto", "small ru"] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: pip install -q faster-whisper
+      - run: |
+          mkdir -p out; set -- ${{ matrix.v }}; T=$(head -1 .github/tr.txt)
+          ffmpeg -y -loglevel error -i voice/src.mp3 -t $T -ac 1 -ar 16000 out/a.wav
+          N="$1_$2"
+          python .github/tr2.py out/a.wav out/w2_$N.json $1 $2 | tee out/t2_$N.txt
+          echo "N=$N" >> $GITHUB_ENV
+      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: bash .github/publish.sh words out/w2_${{ env.N }}.json out/t2_${{ env.N }}.txt
