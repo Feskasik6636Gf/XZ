@@ -38,9 +38,9 @@ function camFace(st: Stage, c: Char, dir: number[], fov: number, T: number, shar
 }
 /** мел, который не вылезает за край кадра (x — центр надписи) */
 function ctext(st: Stage, str: string, x: number, y: number, size: number, prog: number, o: any = {}) {
-	const w = str.length * size * 0.52 * 1.12;
-	const lo = 1920 * 0.05 + w / 2, hi = 1920 * 0.95 - w / 2;
-	st.ov.chalkText(str, lo > hi ? 960 : clamp(x, lo, hi), clamp(y, 1080 * 0.06 + size * 0.6, 1080 * 0.94 - size * 0.6), size, prog, o);
+	const s = size * 1.22, w = str.length * s * 0.56;
+	const lo = 1920 * 0.045 + w / 2, hi = 1920 * 0.955 - w / 2;
+	st.ov.chalkText(str, lo > hi ? 960 : clamp(x, lo, hi), clamp(y, 1080 * 0.055 + s * 0.6, 1080 * 0.945 - s * 0.45), size, prog, o);
 }
 
 // ---------------------------------------------------------------- лаборатория
@@ -113,7 +113,7 @@ const shots: Shot[] = [
 		const hp = c.headPos();
 		cam(st, [hp.x + 0.9, hp.y - 0.35, hp.z + lerp(2.6, 2.2, u)], [hp.x, hp.y - 0.4, hp.z], 40, 0.02, 0.01, T);
 		const hit = (t % 0.55) / 0.55; if (hit > 0.35 && hit < 0.6) st.ov.streaks(0, 0.35);
-		ctext(st, '1000 лет', 1450, 300, 210, back(pr(T, at('every') - 0.1, 0.25)), {rot: -0.05});
+		ctext(st, '1000 лет', 1450, 300, 190, back(pr(T, at('every') - 0.1, 0.25)), {rot: -0.05});
 		ctext(st, 'больше всех людей', 1430, 520, 120, eOut(pr(T, at('human'), 0.5)), {rot: -0.03});
 	}},
 	// 5 — бой: громила замахивается, герой уходит и отвечает
@@ -235,7 +235,7 @@ const shots: Shot[] = [
 		const c = podHero(st, L, T, {...FACES.determined, blink: T > at('1') + 0.3 ? 1 : blink(T)});
 		lit(c);
 		cam(st, l3(L.w(-1.8, 1.7, 3.6), L.w(-1.5, 1.75, 3.0), eIO(u)), L.w(0, 1.65, -1.2), 38, 0, 0, T);
-		ctext(st, '1000 лет', 1430, 330, 230, back(pr(T, at('1') - 0.05, 0.25)), {rot: -0.05});
+		ctext(st, '1000 лет', 1430, 330, 190, back(pr(T, at('1') - 0.05, 0.25)), {rot: -0.05});
 	}},
 	// 16 — капсула светится; скобка «= 1 день»
 	{a: cut('experience'), f: ({st, t, u, T}) => {
