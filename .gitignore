@@ -2,3 +2,4 @@ node_modules/
 out/
 review/r*/
 *.log
+voice/narr.wav

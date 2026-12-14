@@ -127,7 +127,7 @@ jobs:
           python tools/mk.py music $(cat audio/music.txt 2>/dev/null || echo Voltaic)
       - name: join + mix + mux
         run: |
-          [ -f voice/narr.wav ] || ffmpeg -y -loglevel error -i voice/src.mp3 -ac 1 -ar 44100 voice/narr.wav
+          ffmpeg -y -loglevel error -i voice/src.mp3 -ac 1 -ar 44100 voice/narr.wav
           NP=${{ needs.plan.outputs.np }}
           cd out/parts; for i in $(seq 0 $((NP-1))); do [ -f p$i.mp4 ] || { echo "MISSING p$i"; exit 1; }; echo "file 'p$i.mp4'" >> list.txt; done
           ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy ../film_video.mp4; cd ../..

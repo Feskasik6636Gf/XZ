@@ -1,0 +1,15 @@
+name: kai-sfx
+on:
+  push:
+    branches: [kai-film]
+    paths: [".github/sfx.txt"]
+permissions:
+  contents: write
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/mk.py list $(cat .github/sfx.txt) > sfx_list.txt 2>&1; cat sfx_list.txt | head -300
+      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: bash .github/publish.sh sfx sfx_list.txt
