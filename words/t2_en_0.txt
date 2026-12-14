@@ -1,0 +1,63 @@
+[   0.00-   1.42]  You are 17 years old.
+[   1.52-   3.88]  At least, that's what the doctors wrote on your file.
+[   4.10-   8.12]  But you have spent more time training than every human who has ever lived.
+[   8.32-   9.88]  You have fought for centuries.
+[  10.16-  13.32]  You have broken every bone in your body thousands of times.
+[  13.50-  17.48]  You have learned to dodge attacks before your opponent even decides to throw them.
+[  17.70-  21.02]  You have watched entire civilizations rise and disappear.
+[  21.34-  24.62]  And you did all of it without growing a single year older.
+[  24.62-  31.36]  Because yesterday morning, you entered a machine designed to simulate 1,000 years of experience in a single day.
+[  31.60-  33.72]  The scientists promised you would come out stronger.
+[  34.60-  37.94]  They never considered what 1,000 years of fighting might do to your mind.
+[  38.22-  40.04]  And now, the door is opening.
+[  40.52-  44.98]  But before you can understand what you've become, you need to understand why you went inside.
+[  45.40-  46.86]  It started with a problem.
+[  47.20-  49.54]  You were talented, but not talented enough.
+[  49.86-  53.50]  At 17, you were one of the most promising fighters in the world.
+[  53.60-  54.60]  You had excellence.
+[  54.62-  55.44]  Excellent reflexes.
+[  55.44-  56.48]  Incredible discipline.
+[  56.72-  58.92]  And a natural ability to read your opponents.
+[  59.18-  62.98]  But every time you faced someone truly exceptional, you lost.
+[  63.30-  64.64]  Not because you were weak.
+[  64.78-  68.84]  Because they had something you couldn't buy, steal, or learn in a few months.
+[  69.60-  70.16]  Experience.
+[  70.66-  75.20]  Your biggest rival, Marcus Vale, had been training since he was four years old.
+[  75.36-  77.44]  He had thousands of fights behind him.
+[  77.52-  82.40]  He knew exactly how people moved when they were tired, frightened, angry, or desperate.
+[  82.64-  84.20]  You could study his techniques.
+[  84.62-  85.86]  You could copy his movements.
+[  86.06-  89.54]  But you couldn't copy the 20 years it took him to master them.
+[  89.78-  95.24]  And in your world, experience was the difference between being good and being unbeatable.
+[  95.42- 102.20]  Then you heard about Project Eternity, a secret research program funded by the world's most powerful scientific organization.
+[ 102.68- 105.08]  Their invention was called the Kronos Chamber.
+[ 105.34- 107.56]  It didn't actually travel through time.
+[ 107.76- 112.70]  Instead, it created a fully immersive artificial environment inside your brain.
+[ 113.44- 114.60]  Your body remained in the rejuvenation.
+[ 114.60- 119.10]  It was a real world, connected to medical systems, while your mind experienced an independent reality.
+[ 119.58- 122.92]  Inside that reality, time could move at a different speed.
+[ 123.32- 126.46]  One hour outside could feel like decades inside.
+[ 126.74- 130.86]  The chamber could generate opponents, environments, injuries, and challenges.
+[ 131.12- 135.38]  It could even simulate pain and physical exhaustion with extraordinary accuracy.
+[ 135.98- 138.62]  But there was one feature that made it revolutionary.
+[ 139.14- 141.52]  Your simulated body wouldn't age.
+[ 141.80- 144.50]  You could train for a thousand years without becoming...
+[ 144.60- 145.16]  ...an old man.
+[ 145.42- 148.16]  The scientists called it Accelerated Experience.
+[ 148.66- 150.68]  You called it your only chance.
+[ 151.02- 152.92]  The researchers explained the risks.
+[ 153.16- 154.12]  Memory overload.
+[ 154.50- 155.56]  Psychological instability.
+[ 156.16- 157.12]  Identity distortion.
+[ 157.46- 162.34]  The possibility that your brain might struggle to distinguish simulated experiences from real ones.
+[ 162.60- 164.64]  They recommended starting with 10 years.
+[ 164.88- 166.86]  You asked for 1,000.
+[ 166.94- 168.64]  The director stared at you.
+[ 168.78- 171.34]  Do you understand what 1,000 years means?
+[ 171.62- 172.58]  You nodded.
+[ 172.70- 173.70]  No, she said.
+[ 173.80- 174.50]  You don't.
+[ 174.60- 176.56]  But you signed the agreement anyway.
+[ 177.24- 178.60]  The chamber closed around you.
+[ 178.68- 179.78]  A countdown appeared.
+[ 180.14- 182.70]  10, 9, 8, and...
