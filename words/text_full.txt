@@ -1,0 +1,419 @@
+[  0.00-  1.44]  Ты 17 лет.
+[  1.96-  4.38]  На самом деле, как писали докторы на твоем файле.
+[  4.48-  8.70]  Но ты провел больше времени в тренировке, чем каждый человек, который никогда живет.
+[  8.70- 10.14]  Ты дрелал за centuries.
+[ 10.52- 13.48]  Ты разорвался в каждом теле, тысячи раз.
+[ 13.82- 17.58]  Ты научился уничтожить атакы, пока противник даже решает бросить их.
+[ 17.94- 21.64]  Ты наблюдал, как вся цивилизация поднимается и исчезнет.
+[ 21.68- 25.24]  И ты все это делал, без того, чтобы ты был один раз старше.
+[ 25.24- 26.56]  Потому что вчерашний день,
+[ 26.56- 31.72]  ты входил в машину, which was designed to simulate one thousand years of experience in a single day.
+[ 31.92- 34.12]  The scientists promised you would come out stronger.
+[ 34.78- 38.22]  They never considered what a thousand years of fighting might do to your mind.
+[ 38.58- 40.32]  And now the door is opening.
+[ 40.78- 42.78]  But before you can understand what you've become,
+[ 43.16- 45.30]  you need to understand why you went inside.
+[ 45.80- 47.08]  It started with a problem.
+[ 47.46- 49.86]  You were talented, but not talented enough.
+[ 50.32- 53.68]  At 17, you were one of the most promising fighters in the world.
+[ 53.68- 56.76]  You had excellent reflexes, incredible discipline,
+[ 57.08- 59.16]  and a natural ability to read your opponents.
+[ 59.66- 63.28]  But every time you faced someone truly exceptional, you lost.
+[ 63.72- 64.82]  Not because you were weak,
+[ 65.04- 69.08]  because they had something you couldn't buy, steal, or learn in a few months.
+[ 70.10- 70.66]  Experience.
+[ 71.24- 72.98]  Your biggest rival, Marcus Vail,
+[ 73.18- 75.44]  had been training since he was four years old.
+[ 75.70- 77.64]  He had thousands of fights behind him.
+[ 77.84- 80.44]  He knew exactly how people moved when they were tired,
+[ 80.76- 82.62]  frightened, angry, or desperate.
+[ 82.62- 84.48]  You could study his techniques.
+[ 84.76- 86.08]  You could copy his movements.
+[ 86.46- 89.74]  But you couldn't copy the 20 years it took him to master them.
+[ 90.20- 95.46]  And in your world, experience was the difference between being good and being unbeatable.
+[ 95.64- 97.68]  Then you heard about Project Eternity,
+[ 98.14-102.58]  a secret research program funded by the world's most powerful scientific organization.
+[103.20-105.36]  Their invention was called the Kronos Chamber.
+[105.80-107.84]  It didn't actually travel through time.
+[107.84-112.96]  Instead, it created a fully immersive artificial environment inside your brain.
+[113.54-116.48]  Your body remained in the real world, connected to medical systems,
+[116.76-119.50]  while your mind experienced an independent reality.
+[120.10-123.20]  Inside that reality, time could move at a different speed.
+[123.74-126.76]  One hour outside could feel like decades inside.
+[127.24-131.12]  The chamber could generate opponents, environments, injuries, and challenges.
+[131.42-135.82]  It could even simulate pain and physical exhaustion with extraordinary accuracy.
+[135.82-139.06]  But there was one feature that made it revolutionary.
+[139.70-141.82]  Your simulated body wouldn't age.
+[142.26-145.46]  You could train for a thousand years without becoming an old man.
+[145.94-148.70]  The scientists called it accelerated experience.
+[149.22-150.98]  You called it your only chance.
+[151.58-153.18]  The researchers explained the risks.
+[153.52-157.42]  Memory overload, psychological instability, identity distortion,
+[157.88-162.62]  the possibility that your brain might struggle to distinguish simulated experiences from real ones.
+[163.04-164.96]  They recommended starting with 10 years.
+[164.96-167.06]  You asked for one thousand.
+[167.58-168.84]  The director stared at you.
+[169.22-171.64]  Do you understand what a thousand years means?
+[172.16-172.84]  You nodded.
+[172.96-175.00]  No, she said. You don't.
+[175.14-176.82]  But you signed the agreement anyway.
+[177.24-178.84]  The chamber closed around you.
+[179.10-180.14]  A countdown appeared.
+[180.52-182.58]  Ten, nine, eight.
+[182.92-184.48]  And then the world disappeared.
+[185.10-186.66]  Your first opponent was a machine.
+[187.06-189.04]  It looked like a human-shaped training dummy,
+[189.24-191.82]  except it could move faster than any professional fighter.
+[192.24-194.50]  You attacked immediately. It dodged.
+[194.50-195.56]  You tried again.
+[195.80-198.56]  It struck you in the stomach so hard that you collapsed.
+[199.04-200.22]  The pain felt real.
+[200.52-202.46]  The humiliation felt even worse.
+[202.92-203.62]  You got up.
+[203.74-205.24]  It knocked you down again.
+[205.68-206.46]  And again.
+[206.90-207.58]  And again.
+[208.24-210.86]  For the first few weeks, you barely landed a hit.
+[211.42-213.14]  Then you started noticing patterns.
+[213.66-216.26]  The machine always shifted its weight before attacking.
+[216.72-219.30]  Its right shoulder moved slightly before a left hook.
+[219.72-221.90]  Its feet revealed where it intended to go.
+[221.90-224.16]  You began predicting its movements.
+[224.78-227.26]  After a year, you could survive a full minute.
+[227.68-229.92]  After five years, you could defeat it.
+[230.36-232.14]  You expected to feel incredible.
+[232.70-234.64]  Instead, the machine changed.
+[235.02-238.10]  It became faster, smarter, less predictable.
+[238.26-241.52]  Your first victory had simply unlocked the next difficulty.
+[242.02-244.20]  And that was how the next century began.
+[244.64-246.10]  You trained every day.
+[246.40-251.26]  You learned boxing, wrestling, judo, kickboxing, and dozens of martial arts.
+[251.26-257.34]  You studied balance, leverage, timing, and the smallest movements that could reveal an opponent's intentions.
+[258.02-259.88]  You fought people who were stronger than you.
+[260.20-261.44]  Then people who were faster.
+[261.86-263.08]  Then people who were both.
+[263.60-268.06]  Whenever you found a weakness, the chamber created an opponent designed to exploit it.
+[268.34-272.62]  If you relied too heavily on speed, it gave you someone who could anticipate your movements.
+[272.96-277.58]  If you depended on strength, it gave you someone who used your momentum against you.
+[277.58-282.32]  If you became too cautious, it gave you an opponent who never stopped attacking.
+[282.98-285.30]  You couldn't hide behind one perfect technique.
+[285.72-287.36]  You had to become adaptable.
+[287.68-289.18]  And slowly you did.
+[289.66-290.62]  But there was a problem.
+[291.08-293.26]  Your mind was keeping every memory.
+[293.74-299.02]  You remembered every defeat, every mistake, every moment when you could have reacted faster.
+[299.64-301.28]  At first, that helped you improve.
+[301.76-303.68]  Then it became unbearable.
+[303.68-310.32]  Imagine remembering a thousand years of conversations, battles, mistakes, and ordinary mornings.
+[310.68-313.62]  Imagine remembering every face you've ever seen.
+[314.10-314.78]  Every opponent.
+[315.30-315.96]  Every teacher.
+[316.48-317.78]  Every version of yourself.
+[318.40-322.78]  The chamber could create new environments, but it couldn't erase what you had experienced.
+[323.32-326.52]  And you were only 20 years into your thousand-year training.
+[327.06-330.68]  By year 50, you would become almost impossible to surprise.
+[330.68-336.52]  You could recognize a punch from a movement so small that an ordinary person wouldn't even notice it.
+[336.92-339.92]  You could estimate distance without looking directly at your opponent.
+[340.44-343.68]  You could remain calm while facing someone who seemed terrifying.
+[343.94-346.02]  But you had also stopped enjoying victory.
+[346.76-349.38]  Every opponent eventually became a problem to solve.
+[349.96-351.86]  Every fight became another calculation.
+[352.12-354.26]  You no longer celebrated when you won.
+[354.64-356.44]  You simply waited for the next challenge.
+[357.14-360.42]  Then, at year 100, the chamber gave you something different.
+[360.42-361.96]  A human opponent.
+[362.60-363.44]  Her name was Elena.
+[363.92-365.06]  She looked about your age.
+[365.38-367.36]  She wasn't especially strong or fast.
+[367.66-371.12]  But she had one ability that made her more dangerous than any machine.
+[371.60-372.52]  She could learn.
+[372.98-374.52]  You defeated her in the first fight.
+[374.90-376.62]  In the second, she lasted longer.
+[377.00-379.08]  In the tenth, she almost caught you.
+[379.20-381.06]  By the hundredth, she was beating you.
+[381.40-383.40]  You had spent a century becoming better.
+[383.80-386.04]  She had spent a century adapting to you.
+[386.38-390.18]  And for the first time in decades, you felt something you thought you had lost.
+[390.18-391.12]  Fear.
+[391.72-392.94]  Not the fear of being hurt.
+[393.38-395.10]  The fear of being surpassed.
+[395.60-396.48]  You trained harder.
+[396.84-397.92]  You studied her movements.
+[398.34-399.76]  You developed new combinations.
+[400.28-402.92]  You learned how to hide your intentions and change your rhythm.
+[403.52-405.30]  Eventually, you defeated her again.
+[405.74-407.18]  But the victory didn't last.
+[407.82-408.76]  Elena improved.
+[409.10-410.08]  And so did you.
+[410.46-413.84]  For the next 200 years, she became your greatest rival.
+[414.08-417.38]  You fought in forests, arenas, ruined cities,
+[417.38-421.72]  and environments where the ground itself seemed designed to betray you.
+[422.10-422.96]  Sometimes you won.
+[423.46-424.56]  Sometimes she did.
+[425.24-428.48]  You learned more from her than you had learned from a thousand machines.
+[429.10-430.38]  Because a machine followed rules.
+[431.52-432.82]  Elena challenged them.
+[433.40-435.64]  And then, one day, she didn't appear.
+[436.50-437.00]  You waited.
+[437.76-439.42]  A new opponent entered the arena.
+[440.00-441.46]  You defeated him in seconds.
+[441.74-442.76]  But you weren't interested.
+[443.28-445.24]  You asked the chamber where Elena was.
+[445.68-446.58]  There was no answer.
+[446.58-448.70]  You demanded that she return.
+[449.28-449.62]  Nothing.
+[450.30-453.54]  You spent years searching for her in every simulated environment.
+[454.08-455.70]  You fought through hundreds of opponents,
+[455.92-457.88]  hoping one of them would lead you back to her.
+[458.66-459.58]  Eventually, you understood.
+[460.98-462.64]  Elena had been part of the simulation.
+[463.12-465.26]  A character generated to challenge you.
+[465.42-466.88]  She wasn't a real person.
+[467.38-469.26]  But the memories were real to you.
+[469.58-471.84]  The conversations, the rivalries,
+[472.06-474.60]  the moments when she helped you stand up after a defeat.
+[474.60-477.42]  All of them had happened inside your mind.
+[478.06-481.82]  And somehow, losing someone who had never existed still hurt.
+[482.48-484.84]  For the first time, you didn't want to train.
+[485.26-486.32]  You wanted to leave.
+[486.86-489.10]  You asked the system how much time remained.
+[489.56-490.92]  700 years.
+[491.38-493.88]  You had barely completed a third of the program.
+[494.42-496.20]  But the chamber didn't give you an exit.
+[496.86-499.08]  Your agreement allowed emergency termination
+[499.08-502.62]  only if the medical team detected a serious threat to your survival.
+[502.62-506.00]  Inside the simulation, you were physically safe.
+[506.44-507.78]  So you had to continue.
+[508.44-509.56]  And something changed.
+[510.22-512.24]  You stopped training to become the strongest.
+[512.76-515.56]  You trained because it was the only thing left to do.
+[516.12-517.58]  Years became decades.
+[517.98-519.42]  Decades became centuries.
+[520.04-521.22]  You mastered weapons,
+[521.46-524.38]  even though the program prohibited using them against human opponents.
+[524.74-526.60]  You learned to fight in darkness.
+[527.10-528.90]  You learned to fight while exhausted.
+[529.42-531.96]  You learned to control your breathing so precisely
+[531.96-535.60]  that you could slow your heart rate and recover faster between attacks.
+[536.18-539.78]  You studied anatomy, physics, psychology, and strategy.
+[540.36-543.56]  You learned that strength wasn't simply about producing more force.
+[543.88-546.78]  It was about applying the right force at the right moment.
+[547.32-549.70]  You learned that speed wasn't just moving quickly.
+[550.02-553.56]  It was recognizing what needed to happen before everyone else did.
+[553.94-555.66]  And you learned that the best fighter
+[555.66-558.30]  wasn't necessarily the person who could hit the hardest.
+[558.58-560.94]  It was the person who made the fewest mistakes.
+[560.94-566.18]  By year 500, the chamber could no longer surprise you with ordinary opponents.
+[566.86-568.94]  So it created impossible ones.
+[569.58-571.86]  Opponents who moved in unpredictable patterns.
+[572.62-575.22]  Opponents who changed tactics halfway through a fight.
+[576.00-578.20]  Opponents who seemed to know your next move.
+[578.96-579.60]  You adapted.
+[580.34-582.70]  You began using feints that looked like mistakes.
+[583.46-586.72]  You deliberately exposed weaknesses to manipulate your opponents.
+[587.46-589.94]  You learned to control the rhythm of a fight so completely
+[590.24-594.44]  that your opponent felt as if they were always reacting instead of acting.
+[595.08-598.26]  But the more skilled you became, the more isolated you felt.
+[598.66-602.24]  You had spent 500 years surrounded by artificial people.
+[602.78-605.56]  You knew their voices, their habits, and their weaknesses.
+[606.12-608.74]  But none of them could truly surprise you anymore.
+[609.22-612.02]  And you couldn't tell whether you were becoming a better human being
+[612.02-613.64]  or simply a better weapon.
+[614.32-616.54]  Then the chamber changed the rules.
+[617.06-618.16]  A message appeared.
+[618.16-621.10]  Final phase. The human limit.
+[621.82-622.86]  The arena was empty.
+[623.30-626.18]  No machines, no weapons, no obstacles.
+[626.60-627.38]  Just you.
+[627.88-630.08]  And another person standing across from you.
+[630.42-632.28]  He looked exactly like you.
+[632.50-636.02]  Same height, same face, same body, same age.
+[636.48-638.44]  But there was something different in his eyes.
+[638.94-639.80]  He moved first.
+[640.28-640.92]  You blocked.
+[641.40-642.28]  He countered.
+[642.48-643.24]  You dodged.
+[643.58-644.22]  He followed.
+[644.78-646.90]  Every movement you made, he understood.
+[646.90-649.24]  Because he knew everything you knew.
+[649.56-653.34]  He had every technique you had mastered, every strategy you had developed,
+[653.60-655.58]  and every mistake you had ever made.
+[656.12-657.44]  You tried to surprise him.
+[657.62-658.66]  He wasn't surprised.
+[658.92-660.26]  You tried to outthink him.
+[660.52-662.34]  He was already thinking the same thing.
+[662.86-667.64]  For the first time in 500 years, you were fighting someone who was truly your equal.
+[668.24-670.44]  The battle lasted for what felt like days.
+[670.82-672.00]  You were exhausted.
+[672.48-673.72]  Your muscles trembled.
+[674.06-675.48]  Your breathing became uneven.
+[675.48-678.06]  And still, neither of you could win.
+[678.68-679.92]  Then you noticed something.
+[680.44-683.02]  Your opponent was doing exactly what you would do.
+[683.20-685.20]  He was avoiding unnecessary risks.
+[685.54-687.12]  He was protecting his weaknesses.
+[687.62-689.58]  He was waiting for you to make a mistake.
+[690.14-693.32]  You realized that you were trapped in a fight against your own habits.
+[693.78-696.02]  So you did something you had never done before.
+[696.40-697.94]  You stopped trying to win.
+[698.34-699.46]  You lowered your guard.
+[699.92-701.06]  Your opponent hesitated.
+[701.44-704.22]  For a fraction of a second, he didn't know what you were planning.
+[704.22-705.64]  And that was enough.
+[705.98-706.64]  You moved.
+[706.94-708.02]  Not with more strength.
+[708.50-709.50]  Not with more speed.
+[709.96-713.84]  With a decision he couldn't predict because it wasn't part of your usual strategy.
+[714.32-715.02]  You struck.
+[715.50-716.52]  The opponent fell.
+[716.96-718.12]  The arena disappeared.
+[718.60-719.60]  A message appeared.
+[720.04-721.32]  Final phase complete.
+[721.82-725.22]  And for the first time in what felt like forever, you saw a countdown.
+[725.82-726.98]  One hour remained.
+[727.42-730.40]  Then the chamber began showing you everything you had experienced.
+[730.82-731.56]  Every opponent.
+[732.00-732.68]  Every victory.
+[733.24-733.94]  Every defeat.
+[733.94-735.90]  Every version of yourself.
+[736.54-739.02]  You watched a 17-year-old boy enter the machine.
+[739.54-741.36]  You watched him become obsessed with winning.
+[741.92-744.10]  You watched him lose people who were never real.
+[744.66-747.46]  You watched him forget what life felt like outside a fight.
+[748.02-749.82]  And then you saw the final message.
+[750.54-752.24]  Experience simulation complete.
+[752.76-754.14]  Total subjective time.
+[754.50-755.82]  One thousand years.
+[756.14-757.10]  Your eyes opened.
+[757.54-759.48]  You were lying inside the Kronos chamber.
+[759.92-761.56]  The medical team rushed toward you.
+[761.90-763.26]  Someone asked if you could hear them.
+[763.26-764.58]  You tried to answer.
+[764.92-766.54]  Your voice was barely a whisper.
+[767.28-768.00]  How long?
+[768.44-769.74]  The director stepped closer.
+[770.26-771.28]  24 hours.
+[771.80-772.84]  24 hours!
+[773.18-775.26]  You had spent a thousand years inside.
+[775.66-777.86]  But outside, it was still the next morning.
+[778.26-779.48]  Your body hadn't changed.
+[779.76-781.52]  Your face was still 17.
+[782.22-785.36]  Your muscles were almost exactly as they had been when you entered.
+[785.90-787.74]  The doctors checked your reflexes.
+[787.90-789.24]  They were extraordinary.
+[789.78-792.46]  They showed you a moving target and asked you to respond.
+[792.46-795.66]  You reacted before the machine finished its movement.
+[796.26-797.44]  They tested your balance.
+[797.84-798.30]  Perfect.
+[798.88-799.72]  Your coordination.
+[800.30-801.26]  Almost flawless.
+[801.88-805.64]  Your ability to recognize patterns beyond anything they had recorded.
+[806.24-807.78]  The scientists were celebrating.
+[808.14-809.06]  They had done it.
+[809.32-814.46]  They had created a human being with a thousand years of combat experience in a single day.
+[815.06-816.92]  Then the director asked you to stand.
+[817.18-818.16]  You looked at the room.
+[818.60-819.92]  The lights were too bright.
+[820.28-821.66]  The voices were too loud.
+[821.66-823.94]  The people were moving too slowly.
+[824.68-826.24]  A nurse reached toward your shoulder.
+[826.62-828.14]  You instinctively stepped away.
+[828.50-829.22]  She froze.
+[829.74-830.62]  You apologized.
+[831.00-833.86]  But you couldn't explain why her hand had felt like an attack.
+[834.66-836.52]  Then the director showed you a video.
+[837.08-837.88]  Marcus Vail.
+[838.20-839.18]  Your old rival.
+[839.68-843.58]  He was scheduled to fight the world's strongest competitors in a televised tournament.
+[844.12-846.14]  The final match was in three hours.
+[846.66-847.76]  You watched him train.
+[848.12-849.26]  You watched his footwork.
+[849.44-850.32]  His combinations.
+[850.66-851.36]  His habits.
+[851.36-854.06]  And you knew exactly how to defeat him.
+[854.32-856.24]  Not because you had watched hundreds of videos.
+[856.80-860.16]  Because you had spent a thousand years learning how people fought.
+[860.82-863.62]  You could see the tiny movements that revealed his intentions.
+[864.12-866.32]  You could predict how he would react when pressured.
+[866.88-869.50]  You could identify the moment when he would lose his balance.
+[870.18-871.12]  The director smiled.
+[871.74-873.06]  Do you think you can beat him?
+[873.40-874.38]  You looked at the screen.
+[874.98-875.50]  Yes.
+[876.12-878.12]  Three hours later, you entered the arena.
+[878.58-879.94]  The crowd was enormous.
+[879.94-882.00]  Thousands of people were watching.
+[882.28-884.02]  Millions more were watching from home.
+[884.76-886.26]  Marcus looked at you and laughed.
+[886.60-890.40]  He remembered the 17-year-old who had lost to him again and again.
+[890.90-892.96]  You really think you can beat me now?
+[893.36-894.30]  You didn't answer.
+[894.74-895.50]  The bell rang.
+[895.92-897.34]  Marcus attacked immediately.
+[897.68-898.96]  A powerful right hook.
+[899.42-901.64]  You moved your head just enough to let it pass.
+[902.08-903.42]  He followed with a combination.
+[903.82-905.26]  You stepped between the strikes.
+[905.84-909.54]  For the first time in his life, Marcus couldn't understand what he was seeing.
+[909.54-911.76]  You weren't simply faster than him.
+[912.00-914.94]  You were already moving toward the space he was about to leave.
+[915.46-916.78]  You knew when he would attack.
+[917.20-918.52]  You knew when he would hesitate.
+[918.92-921.74]  You knew how he would react when his first strategy failed.
+[922.28-923.92]  Within seconds he was struggling.
+[924.42-925.92]  The crowd erupted.
+[926.14-927.38]  Marcus became desperate.
+[927.76-929.72]  He threw a punch with everything he had.
+[930.12-931.28]  You could have ended the fight.
+[931.74-933.22]  Instead, you stopped.
+[933.64-935.18]  His fist passed your face.
+[935.64-938.76]  You placed one hand against his chest and pushed him off balance.
+[938.76-939.70]  He fell.
+[940.20-941.70]  The referee stepped between you.
+[941.88-942.90]  The fight was over.
+[943.30-944.10]  You had won.
+[944.64-947.44]  A thousand years of training had finally paid off.
+[947.86-949.20]  But you didn't raise your arms.
+[949.60-950.42]  You didn't smile.
+[950.80-951.74]  You didn't celebrate.
+[952.26-954.62]  You simply looked at Marcus lying on the floor.
+[955.06-956.22]  He was breathing heavily.
+[956.60-958.28]  His face was full of confusion.
+[958.76-960.90]  And suddenly you understood something.
+[961.38-965.16]  He had spent his entire life trying to become the best fighter in the world.
+[965.44-968.26]  You had spent a thousand years doing the same thing.
+[968.26-972.14]  And now that you had achieved it, you didn't know what you were supposed to do next.
+[972.64-973.74]  The crowd was cheering.
+[974.08-975.30]  The cameras were flashing.
+[975.68-977.08]  People were shouting your name.
+[977.54-979.22]  But all you could think about was Elena.
+[979.78-982.08]  You wanted to tell her that you had finally won.
+[982.62-983.42]  Then you remembered.
+[983.96-984.84]  She wasn't real.
+[985.36-986.56]  You walked out of the arena.
+[986.90-988.10]  The director followed you.
+[988.26-989.92]  She said the project was a success.
+[990.26-992.36]  They could offer you another thousand years.
+[992.66-993.36]  Better opponents.
+[993.52-994.86]  More advanced simulations.
+[995.22-997.00]  A chance to become even stronger.
+[997.00-998.16]  You stopped.
+[998.92-1000.16]  How many years would it take?
+[1000.74-1001.38]  She smiled.
+[1001.82-1003.06]  As many as you want.
+[1003.76-1004.60]  You looked at your hands.
+[1004.96-1006.92]  They were still 17-year-old hands.
+[1007.24-1009.50]  But they carried a thousand years of memories.
+[1009.94-1011.98]  You had learned how to defeat almost anyone.
+[1012.40-1014.44]  You had learned how to survive almost anything.
+[1014.80-1017.16]  But you had never learned how to live without fighting.
+[1017.60-1018.78]  So you gave her an answer.
+[1019.28-1019.66]  No.
+[1019.66-1020.82]  And you walked away.
+[1021.20-1025.98]  Because the greatest lesson from a thousand years of training wasn't how to become unbeatable.
+[1025.98-1030.76]  It was understanding that there are things you can spend a thousand years preparing for.
+[1031.06-1033.50]  And still lose the moment you finally get them.
+[1034.08-1038.80]  You entered the chamber as a 17-year-old boy who wanted to become the strongest person alive.
+[1039.36-1044.30]  You left as someone who finally understood that strength was never supposed to be the whole point.
+[1044.90-1049.70]  And somewhere inside your mind, a thousand years later, you were still waiting for the next fight.
+[1050.22-1053.28]  But for the first time, you chose not to take it.
