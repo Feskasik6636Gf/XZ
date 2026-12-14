@@ -1,0 +1,12 @@
+{
+  "cells": [
+    {"id":"you","view":"face","light":"sunset"},
+    {"id":"you","view":"bust","turn":[0.05,-0.4,0.02],"face":{"eye":"happy","mouth":"laugh","talk":0.6,"blush":0.2}},
+    {"id":"you","view":"bust","yaw":1.22},
+    {"id":"you","view":"bust","yaw":2.8},
+    {"id":"you","view":"full","clip":"Sprint_Loop","t":0.25,"yaw":-0.75},
+    {"id":"you","view":"full","clip":"Jump_Loop","t":0.24},
+    {"id":"you2","view":"full","clip":"Idle_FoldArms_Loop","t":0.45},
+    {"id":"youKid","lib":"ual2","view":"full","face":{"eye":"wide","brow":0.9,"mouth":"o","jaw":1}}
+  ]
+}

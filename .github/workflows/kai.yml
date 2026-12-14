@@ -1,0 +1,135 @@
+name: kai-film
+on:
+  push:
+    branches: [kai-film]
+    paths: [".github/run.txt"]
+permissions:
+  contents: write
+concurrency: { group: kai-film, cancel-in-progress: false }
+env:
+  DEPS: libnss3 libdbus-1-3 libatk1.0-0 libgbm1 libasound2t64 libxrandr2 libxkbcommon0 libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2t64 ffmpeg
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.p.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "mode=$(sed -n 1p .github/run.txt | tr -d '[:space:]')" >> $GITHUB_OUTPUT
+
+  transcribe:
+    needs: plan
+    if: needs.plan.outputs.mode == 'transcribe'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { matrix: { part: [head, full] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: pip install -q faster-whisper
+      - run: |
+          mkdir -p out
+          if [ "${{ matrix.part }}" = head ]; then ffmpeg -y -loglevel error -i voice/src.mp3 -t 80 -ac 1 -ar 16000 out/a.wav; M=large-v3; else ffmpeg -y -loglevel error -i voice/src.mp3 -ac 1 -ar 16000 out/a.wav; M=medium; fi
+          python .github/tr.py out/a.wav out/words_${{ matrix.part }}.json $M > out/text_${{ matrix.part }}.txt
+          tail -5 out/text_${{ matrix.part }}.txt
+      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: bash .github/publish.sh words out/words_${{ matrix.part }}.json out/text_${{ matrix.part }}.txt
+
+  stills:
+    needs: plan
+    if: needs.plan.outputs.mode == 'stills' || needs.plan.outputs.mode == 'cast'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: deps
+        run: |
+          sudo apt-get update -q
+          for p in $DEPS; do sudo apt-get install -y -q $p >/dev/null 2>&1 || echo "skip $p"; done
+          npm ci --no-audit --no-fund
+          npx remotion browser ensure
+      - name: stills
+        run: |
+          mkdir -p out/seq out/stills
+          COMP=Sampler; [ "${{ needs.plan.outputs.mode }}" = cast ] && COMP=CastSheet
+          sed -n 2p .github/run.txt > out/props.json
+          npx remotion render src/index.ts $COMP out/seq --sequence --image-format=png --props=out/props.json --gl=swangle --concurrency=2 --timeout=240000 > out/stills.log 2>&1 || (tail -60 out/stills.log; exit 1)
+          python3 .github/name_stills.py out/props.json out/seq out/stills
+          grep -E "QA_|\[kit\]|\[cast\]|\[words\]|overlay replay|Error" out/stills.log | sort | uniq -c | head -50 || true
+      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        if: always()
+        run: bash .github/publish.sh stills/${{ github.run_id }} out/stills/*.png out/stills.log
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.mode == 'full'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: deps
+        run: |
+          sudo apt-get update -q
+          for p in $DEPS; do sudo apt-get install -y -q $p >/dev/null 2>&1 || echo "skip $p"; done
+          npm ci --no-audit --no-fund
+          npx remotion browser ensure
+      - name: render part
+        run: |
+          DUR=$(grep -oP 'export const DUR\s*=\s*\K[\d.]+' src/film/film.ts)
+          N=$(python3 -c "print(round($DUR*30))")
+          P=${{ matrix.part }}; S=$(( (N + 7) / 8 ))
+          A=$(( P * S )); B=$(( A + S - 1 )); [ $B -ge $N ] && B=$(( N - 1 ))
+          A0=$(( A - 4 )); [ $A0 -lt 0 ] && A0=0
+          DROP=$(( A - A0 ))
+          mkdir -p out/parts
+          npx remotion render src/index.ts Film out/raw.mp4 --frames=$A0-$B --muted --crf=14 --gl=swangle --concurrency=2 --timeout=240000 > out/render_$P.log 2>&1 || (tail -60 out/render_$P.log; exit 1)
+          ffmpeg -y -loglevel error -i out/raw.mp4 -vf "select=gte(n\,$DROP),setpts=PTS-STARTPTS" -c:v libx264 -crf 15 -pix_fmt yuv420p -r 30 out/parts/p$P.mp4
+          cp out/render_$P.log out/parts/
+          grep -E "QA_|\[kit\]|\[cast\]|\[words\]|overlay replay" out/render_$P.log | sort | uniq -c | head -40 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "part-${{ matrix.part }}", path: out/parts/ }
+
+  join:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: out/parts, pattern: "part-*", merge-multiple: true }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: pip install -q numpy scipy soundfile librosa pillow
+      - name: sounds
+        run: |
+          python tools/mk.py base
+          [ -f audio/sfx_extra.txt ] && python tools/mk.py get $(cat audio/sfx_extra.txt)
+          python tools/mk.py music $(cat audio/music.txt 2>/dev/null || echo Voltaic)
+      - name: join + mix + mux
+        run: |
+          cd out/parts; for i in 0 1 2 3 4 5 6 7; do echo "file 'p$i.mp4'" >> list.txt; done
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy ../film_video.mp4; cd ../..
+          cat out/parts/render_*.log > out/render_all.log
+          python tools/check.py qa out/render_all.log || true
+          python tools/mix.py | tee out/mix.txt
+          python tools/render.py mux
+          python tools/check.py measure out/film.mp4 $(cat audio/holds.txt 2>/dev/null) | tee out/measure.txt || true
+          python tools/check.py sheet out/film.mp4 || true
+          ls -la out out/*/ | head -60
+      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        if: always()
+        run: |
+          mkdir -p out/pub; cp out/film.mp4 out/film_phone.mp4 out/mix.txt out/measure.txt audio/mix_report.json out/pub/ 2>/dev/null || true
+          cp out/sheet*.jpg out/sheets/*.jpg out/pub/ 2>/dev/null || true
+          bash .github/publish.sh final/${{ github.run_id }} out/pub/*
