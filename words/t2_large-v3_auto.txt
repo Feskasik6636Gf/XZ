@@ -1,0 +1,24 @@
+LANG en 0.999
+[  0.00-  1.42] nsp=0.27 lp=-0.12  You are 17 years old.
+[  1.52-  3.88] nsp=0.27 lp=-0.12  At least, that's what the doctors wrote on your file.
+[  4.10-  8.16] nsp=0.27 lp=-0.12  But you have spent more time training than every human who has ever lived.
+[  8.32-  9.88] nsp=0.27 lp=-0.12  You have fought for centuries.
+[ 10.16- 13.32] nsp=0.27 lp=-0.12  You have broken every bone in your body thousands of times.
+[ 13.50- 17.50] nsp=0.27 lp=-0.12  You have learned to dodge attacks before your opponent even decides to throw them.
+[ 17.70- 21.02] nsp=0.27 lp=-0.12  You have watched entire civilizations rise and disappear.
+[ 21.34- 24.62] nsp=0.27 lp=-0.12  And you did all of it without growing a single year older.
+[ 24.62- 31.36] nsp=0.14 lp=-0.11  Because yesterday morning, you entered a machine designed to simulate 1,000 years of experience in a single day.
+[ 31.60- 33.74] nsp=0.14 lp=-0.11  The scientists promised you would come out stronger.
+[ 34.62- 37.94] nsp=0.14 lp=-0.11  They never considered what 1,000 years of fighting might do to your mind.
+[ 38.52- 40.04] nsp=0.14 lp=-0.11  And now, the door is opening.
+[ 40.44- 44.98] nsp=0.14 lp=-0.11  But before you can understand what you've become, you need to understand why you went inside.
+[ 45.42- 46.86] nsp=0.14 lp=-0.11  It started with a problem.
+[ 47.20- 49.54] nsp=0.14 lp=-0.11  You were talented, but not talented enough.
+[ 49.86- 53.50] nsp=0.14 lp=-0.11  At 17, you were one of the most promising fighters in the world.
+[ 53.50- 58.92] nsp=0.09 lp=-0.13  You had excellent reflexes, incredible discipline, and a natural ability to read your opponents.
+[ 59.16- 62.98] nsp=0.09 lp=-0.13  But every time you faced someone truly exceptional, you lost.
+[ 63.24- 68.86] nsp=0.09 lp=-0.13  Not because you were weak, because they had something you couldn't buy, steal, or learn in a few months.
+[ 69.42- 70.02] nsp=0.09 lp=-0.13  Experience.
+[ 70.60- 75.20] nsp=0.09 lp=-0.13  Your biggest rival, Marcus Vale, had been training since he was four years old.
+[ 75.34- 77.44] nsp=0.09 lp=-0.13  He had thousands of fights behind him.
+[ 77.50- 79.98] nsp=0.09 lp=-0.13  He knew exactly how people moved when they were tired.
