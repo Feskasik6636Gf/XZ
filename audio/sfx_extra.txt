@@ -1,0 +1,1 @@
+462=crowd_win 363=crowd_chant 364=crowd_talk 432=camera_flash 586=bell 490=heart_single 494=heart_slow 493=heart_fast 221=beep 2689=machine_start 2693=time_machine 2687=warp 200=door_slide 2685=glitch 2950=text_glitch 2232=breath 2155=punch_strong 2153=body_punch 2164=box_punch 2053=glove_punch 2142=air_hit 2048=air_whistle 2745=hum

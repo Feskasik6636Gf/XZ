@@ -1,331 +1,3799 @@
 {
- "dur": 59.6,
- "voice": {
-  "file": "voice/narr.wav"
- },
- "music": [
-  {
-   "file": "audio/music/Movement_Proposition.mp3",
-   "from": 0,
-   "to": 45.35,
-   "dips": [
-    [
-     9.28,
-     9.36,
-     0.0
-    ]
-   ],
-   "muffle": [
-    [
-     33.9,
-     35.2
-    ]
-   ],
-   "fade_out": 0.4
-  },
-  {
-   "file": "audio/music/Pump.mp3",
-   "from": 45.35,
-   "to": 59.6,
-   "fade_in": 0.3,
-   "dips": [
-    [
-     48.62,
-     48.7,
-     0.0
-    ]
-   ],
-   "fade_out": 0.6
-  }
- ],
- "sfx": [
-  {
-   "t": 0.3,
-   "name": "swell",
-   "cls": "soft",
-   "maxd": 0.6,
-   "why": "больше звуков по просьбе"
-  },
-  {
-   "t": 3.9,
-   "name": "whoosh_air",
-   "cls": "mid",
-   "why": "переход в арену"
-  },
-  {
-   "t": 5.7,
-   "name": "blow",
-   "cls": "soft",
-   "maxd": 0.6,
-   "why": "больше звуков по просьбе"
-  },
-  {
-   "t": 6.3,
-   "name": "blow",
-   "cls": "soft",
-   "maxd": 0.6,
-   "why": "больше звуков по просьбе"
-  },
-  {
-   "t": 8.3,
-   "name": "whoosh_fast",
-   "cls": "soft",
-   "maxd": 0.6,
-   "why": "больше звуков по просьбе"
-  },
-  {
-   "t": 8.75,
-   "name": "fast_blow",
-   "cls": "soft",
-   "maxd": 0.6,
-   "why": "больше звуков по просьбе"
-  },
-  {
-   "t": 9.36,
-   "name": "blow",
-   "cls": "soft",
-   "maxd": 0.5,
-   "why": "удар, вспышка"
-  },
-  {
-   "t": 9.9,
-   "name": "deep_impact",
-   "cls": "hit",
-   "align": "peak",
-   "pre": 0.04,
-   "maxd": 1.0,
-   "tail": 0.25,
-   "why": "удар в паузе"
-  },
-  {
-   "t": 11.2,
-   "name": "ball_ground",
-   "cls": "soft",
-   "maxd": 0.6,
-   "why": "больше звуков по просьбе"
-  },
-  {
-   "t": 13.6,
-   "name": "riser_short",
-   "cls": "soft",
-   "maxd": 0.6,
-   "why": "больше звуков по просьбе"
-  },
-  {
-   "t": 15.92,
-   "name": "whoosh_fast",
-   "cls": "soft",
-   "maxd": 0.5,
-   "why": "промах соперника"
-  },
-  {
-   "t": 17.7,
-   "name": "swell",
-   "cls": "soft",
-   "maxd": 0.6,
-   "why": "больше звуков по просьбе"
-  },
-  {
-   "t": 20.55,
-   "name": "swell",
-   "cls": "soft",
-   "maxd": 1.2,
-   "why": "города уходят"
-  },
-  {
-   "t": 24.6,
-   "name": "whoosh_air",
-   "cls": "soft",
-   "maxd": 0.6,
-   "why": "больше звуков по просьбе"
-  },
-  {
-   "t": 26.85,
-   "name": "whoosh_metal",
-   "cls": "soft",
-   "maxd": 0.8,
-   "why": "дверь капсулы"
-  },
-  {
-   "t": 29.7,
-   "name": "riser_short",
-   "cls": "soft",
-   "maxd": 0.6,
-   "why": "больше звуков по просьбе"
-  },
-  {
-   "t": 31.38,
-   "name": "riser_short",
-   "cls": "mid",
-   "maxd": 0.6,
-   "why": "сильнее"
-  },
-  {
-   "t": 33.76,
-   "name": "riser_rev",
-   "cls": "mid",
-   "maxd": 0.6,
-   "why": "тревога"
-  },
-  {
-   "t": 35.0,
-   "name": "whoosh_metal",
-   "cls": "soft",
-   "maxd": 0.6,
-   "why": "больше звуков по просьбе"
-  },
-  {
-   "t": 37.96,
-   "name": "whoosh_metal",
-   "cls": "mid",
-   "maxd": 0.6,
-   "why": "дверь начинает открываться"
-  },
-  {
-   "t": 39.7,
-   "name": "whoosh_metal",
-   "cls": "soft",
-   "maxd": 0.6,
-   "why": "больше звуков по просьбе"
-  },
-  {
-   "t": 40.06,
-   "name": "swell",
-   "cls": "mid",
-   "maxd": 0.6,
-   "why": "выход"
-  },
-  {
-   "t": 41.0,
-   "name": "swell",
-   "cls": "soft",
-   "maxd": 0.6,
-   "why": "больше звуков по просьбе"
-  },
-  {
-   "t": 43.7,
-   "name": "whoosh_fast",
-   "cls": "soft",
-   "maxd": 0.6,
-   "why": "больше звуков по просьбе"
-  },
-  {
-   "t": 45.0,
-   "name": "whoosh_air",
-   "cls": "mid",
-   "maxd": 0.6,
-   "why": "флешбэк"
-  },
-  {
-   "t": 46.88,
-   "name": "wood_hit",
-   "cls": "hit",
-   "align": "peak",
-   "pre": 0.03,
-   "maxd": 0.3,
-   "tail": 0.2,
-   "why": "удар по груше"
-  },
-  {
-   "t": 47.2,
-   "name": "blow",
-   "cls": "soft",
-   "maxd": 0.6,
-   "why": "больше звуков по просьбе"
-  },
-  {
-   "t": 48.7,
-   "name": "blow",
-   "cls": "soft",
-   "maxd": 0.5,
-   "why": "соперник бьёт"
-  },
-  {
-   "t": 49.56,
-   "name": "deep_impact",
-   "cls": "hit",
-   "align": "peak",
-   "pre": 0.04,
-   "maxd": 1.0,
-   "tail": 0.25,
-   "why": "падение в паузе"
-  },
-  {
-   "t": 50.82,
-   "name": "whoosh_fast",
-   "cls": "mid",
-   "maxd": 0.4,
-   "why": "бой с тенью"
-  },
-  {
-   "t": 52.0,
-   "name": "whoosh_fast",
-   "cls": "soft",
-   "maxd": 0.6,
-   "why": "больше звуков по просьбе"
-  },
-  {
-   "t": 53.5,
-   "name": "blow",
-   "cls": "soft",
-   "maxd": 0.6,
-   "why": "больше звуков по просьбе"
-  },
-  {
-   "t": 53.95,
-   "name": "fast_blow",
-   "cls": "soft",
-   "maxd": 0.4,
-   "why": "блок, искры"
-  },
-  {
-   "t": 55.4,
-   "name": "whoosh_air",
-   "cls": "soft",
-   "maxd": 0.6,
-   "why": "больше звуков по просьбе"
-  },
-  {
-   "t": 56.6,
-   "name": "riser_short",
-   "cls": "soft",
-   "maxd": 0.6,
-   "why": "больше звуков по просьбе"
-  }
- ],
- "amb": [
-  [
-   0,
-   "lab"
-  ],
-  [
-   4.03,
-   "wind"
-  ],
-  [
-   24.55,
-   "lab"
-  ],
-  [
-   45.35,
-   "city"
-  ]
- ],
- "amb_src": {
-  "lab": [
-   "amb_night",
-   2500,
-   -2.0
-  ],
-  "wind": [
-   "amb_wind",
-   3000,
-   0.0
-  ],
-  "city": [
-   "amb_city",
-   4500,
-   0.0
-  ]
- }
+"dur": 1054.6,
+"voice": {
+"file": "voice/narr.wav"
+},
+"music": [
+{
+"file": "audio/music/Movement_Proposition.mp3",
+"from": 0,
+"to": 45.35,
+"dips": [
+[
+9.28,
+9.36,
+0.0
+]
+],
+"muffle": [
+[
+33.9,
+35.2
+]
+],
+"fade_out": 0.4
+},
+{
+"file": "audio/music/Pump.mp3",
+"from": 45.35,
+"to": 95.35,
+"fade_in": 0.3,
+"dips": [
+[
+48.62,
+48.7,
+0.0
+]
+],
+"fade_out": 1.2
+},
+{
+"file": "audio/music/Ether_Vox.mp3",
+"from": 95.35,
+"to": 176.9,
+"fade_in": 0.8,
+"fade_out": 1.2
+},
+{
+"file": "audio/music/Voltaic.mp3",
+"from": 184.5,
+"to": 289.0,
+"fade_in": 0.8,
+"fade_out": 1.2
+},
+{
+"file": "audio/music/Movement_Proposition.mp3",
+"from": 289.0,
+"to": 356.9,
+"fade_in": 0.8,
+"fade_out": 1.2
+},
+{
+"file": "audio/music/Overworld.mp3",
+"from": 356.9,
+"to": 432.8,
+"fade_in": 0.8,
+"fade_out": 1.2
+},
+{
+"file": "audio/music/Ether_Vox.mp3",
+"from": 432.8,
+"to": 493.8,
+"fade_in": 0.8,
+"fade_out": 1.2
+},
+{
+"file": "audio/music/Getting_it_Done.mp3",
+"from": 493.8,
+"to": 564.3,
+"fade_in": 0.8,
+"fade_out": 1.2
+},
+{
+"file": "audio/music/Hitman.mp3",
+"from": 564.3,
+"to": 617.7,
+"fade_in": 0.8,
+"fade_out": 1.2
+},
+{
+"file": "audio/music/Voltaic.mp3",
+"from": 617.7,
+"to": 719.4,
+"fade_in": 0.8,
+"fade_out": 1.2
+},
+{
+"file": "audio/music/Ether_Vox.mp3",
+"from": 719.4,
+"to": 755.5,
+"fade_in": 0.8,
+"fade_out": 1.2
+},
+{
+"file": "audio/music/Movement_Proposition.mp3",
+"from": 755.5,
+"to": 835.5,
+"fade_in": 0.8,
+"fade_out": 1.2
+},
+{
+"file": "audio/music/Pump.mp3",
+"from": 835.5,
+"to": 875.5,
+"fade_in": 0.8,
+"fade_out": 1.2
+},
+{
+"file": "audio/music/Rocket_Power.mp3",
+"from": 875.5,
+"to": 944.1,
+"fade_in": 0.8,
+"fade_out": 1.2
+},
+{
+"file": "audio/music/Ether_Vox.mp3",
+"from": 944.1,
+"to": 984.8,
+"fade_in": 0.8,
+"fade_out": 1.2
+},
+{
+"file": "audio/music/Bossa_Antigua.mp3",
+"from": 984.8,
+"to": 1054.6,
+"fade_in": 0.8,
+"fade_out": 3.0
+}
+],
+"sfx": [
+{
+"t": 0.3,
+"name": "swell",
+"cls": "soft",
+"maxd": 0.6,
+"why": "больше звуков по просьбе"
+},
+{
+"t": 3.9,
+"name": "whoosh_air",
+"cls": "mid",
+"why": "переход в арену"
+},
+{
+"t": 5.7,
+"name": "blow",
+"cls": "soft",
+"maxd": 0.6,
+"why": "больше звуков по просьбе"
+},
+{
+"t": 6.3,
+"name": "blow",
+"cls": "soft",
+"maxd": 0.6,
+"why": "больше звуков по просьбе"
+},
+{
+"t": 8.3,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.6,
+"why": "больше звуков по просьбе"
+},
+{
+"t": 8.75,
+"name": "fast_blow",
+"cls": "soft",
+"maxd": 0.6,
+"why": "больше звуков по просьбе"
+},
+{
+"t": 9.36,
+"name": "blow",
+"cls": "soft",
+"maxd": 0.5,
+"why": "удар, вспышка"
+},
+{
+"t": 9.9,
+"name": "deep_impact",
+"cls": "hit",
+"align": "peak",
+"pre": 0.04,
+"maxd": 1.0,
+"tail": 0.25,
+"why": "удар в паузе"
+},
+{
+"t": 11.2,
+"name": "ball_ground",
+"cls": "soft",
+"maxd": 0.6,
+"why": "больше звуков по просьбе"
+},
+{
+"t": 13.6,
+"name": "riser_short",
+"cls": "soft",
+"maxd": 0.6,
+"why": "больше звуков по просьбе"
+},
+{
+"t": 15.92,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.5,
+"why": "промах соперника"
+},
+{
+"t": 17.7,
+"name": "swell",
+"cls": "soft",
+"maxd": 0.6,
+"why": "больше звуков по просьбе"
+},
+{
+"t": 20.55,
+"name": "swell",
+"cls": "soft",
+"maxd": 1.2,
+"why": "города уходят"
+},
+{
+"t": 24.6,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.6,
+"why": "больше звуков по просьбе"
+},
+{
+"t": 26.85,
+"name": "whoosh_metal",
+"cls": "soft",
+"maxd": 0.8,
+"why": "дверь капсулы"
+},
+{
+"t": 29.7,
+"name": "riser_short",
+"cls": "soft",
+"maxd": 0.6,
+"why": "больше звуков по просьбе"
+},
+{
+"t": 31.38,
+"name": "riser_short",
+"cls": "mid",
+"maxd": 0.6,
+"why": "сильнее"
+},
+{
+"t": 33.76,
+"name": "riser_rev",
+"cls": "mid",
+"maxd": 0.6,
+"why": "тревога"
+},
+{
+"t": 35.0,
+"name": "whoosh_metal",
+"cls": "soft",
+"maxd": 0.6,
+"why": "больше звуков по просьбе"
+},
+{
+"t": 37.96,
+"name": "whoosh_metal",
+"cls": "mid",
+"maxd": 0.6,
+"why": "дверь начинает открываться"
+},
+{
+"t": 39.7,
+"name": "whoosh_metal",
+"cls": "soft",
+"maxd": 0.6,
+"why": "больше звуков по просьбе"
+},
+{
+"t": 40.06,
+"name": "swell",
+"cls": "mid",
+"maxd": 0.6,
+"why": "выход"
+},
+{
+"t": 41.0,
+"name": "swell",
+"cls": "soft",
+"maxd": 0.6,
+"why": "больше звуков по просьбе"
+},
+{
+"t": 43.7,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.6,
+"why": "больше звуков по просьбе"
+},
+{
+"t": 45.0,
+"name": "whoosh_air",
+"cls": "mid",
+"maxd": 0.6,
+"why": "флешбэк"
+},
+{
+"t": 46.88,
+"name": "wood_hit",
+"cls": "hit",
+"align": "peak",
+"pre": 0.03,
+"maxd": 0.3,
+"tail": 0.2,
+"why": "удар по груше"
+},
+{
+"t": 47.2,
+"name": "blow",
+"cls": "soft",
+"maxd": 0.6,
+"why": "больше звуков по просьбе"
+},
+{
+"t": 48.7,
+"name": "blow",
+"cls": "soft",
+"maxd": 0.5,
+"why": "соперник бьёт"
+},
+{
+"t": 49.56,
+"name": "deep_impact",
+"cls": "hit",
+"align": "peak",
+"pre": 0.04,
+"maxd": 1.0,
+"tail": 0.25,
+"why": "падение в паузе"
+},
+{
+"t": 50.82,
+"name": "whoosh_fast",
+"cls": "mid",
+"maxd": 0.4,
+"why": "бой с тенью"
+},
+{
+"t": 52.0,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.6,
+"why": "больше звуков по просьбе"
+},
+{
+"t": 53.5,
+"name": "blow",
+"cls": "soft",
+"maxd": 0.6,
+"why": "больше звуков по просьбе"
+},
+{
+"t": 53.95,
+"name": "fast_blow",
+"cls": "soft",
+"maxd": 0.4,
+"why": "блок, искры"
+},
+{
+"t": 55.4,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.6,
+"why": "больше звуков по просьбе"
+},
+{
+"t": 56.6,
+"name": "riser_short",
+"cls": "soft",
+"maxd": 0.6,
+"why": "больше звуков по просьбе"
+},
+{
+"t": 59.9,
+"name": "box_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 60.45,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 63.533,
+"name": "box_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 64.083,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 67.823,
+"name": "breath",
+"cls": "soft",
+"maxd": 1.2
+},
+{
+"t": 69.55,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 70.793,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 70.943,
+"name": "punch_strong",
+"cls": "mid",
+"maxd": 0.7
+},
+{
+"t": 72.03,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 75.543,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 77.553,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 77.803,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 78.153,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 78.403,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 78.753,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 79.003,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 79.353,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 79.603,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 79.953,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 80.203,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 80.633,
+"name": "box_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 81.183,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 84.803,
+"name": "breath",
+"cls": "soft",
+"maxd": 1.2
+},
+{
+"t": 86.99,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 89.913,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 90.063,
+"name": "punch_strong",
+"cls": "mid",
+"maxd": 0.7
+},
+{
+"t": 95.233,
+"name": "whoosh_air",
+"cls": "mid"
+},
+{
+"t": 107.893,
+"name": "time_machine",
+"cls": "soft",
+"maxd": 1.5
+},
+{
+"t": 141.933,
+"name": "time_machine",
+"cls": "soft",
+"maxd": 1.5
+},
+{
+"t": 149.89,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 163.35,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 168.913,
+"name": "time_machine",
+"cls": "soft",
+"maxd": 1.5
+},
+{
+"t": 177.063,
+"name": "time_machine",
+"cls": "soft",
+"maxd": 1.5
+},
+{
+"t": 180.1,
+"name": "beep",
+"cls": "soft"
+},
+{
+"t": 180.85,
+"name": "beep",
+"cls": "soft"
+},
+{
+"t": 181.6,
+"name": "beep",
+"cls": "soft"
+},
+{
+"t": 181.67,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 183.4,
+"name": "machine_start",
+"cls": "mid"
+},
+{
+"t": 184.2,
+"name": "riser_short",
+"cls": "mid"
+},
+{
+"t": 184.413,
+"name": "warp",
+"cls": "mid"
+},
+{
+"t": 184.633,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 184.883,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 185.233,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 185.483,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 185.71,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 185.833,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 186.083,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 186.793,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 186.943,
+"name": "punch_strong",
+"cls": "mid",
+"maxd": 0.7
+},
+{
+"t": 189.213,
+"name": "box_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 189.763,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 192.043,
+"name": "breath",
+"cls": "soft",
+"maxd": 1.2
+},
+{
+"t": 194.663,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 195.713,
+"name": "box_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 196.263,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 198.593,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 198.843,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 199.193,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 199.443,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 199.793,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 200.043,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 200.173,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 200.423,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 200.773,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 201.023,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 201.373,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 201.623,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 201.973,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 202.223,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 202.623,
+"name": "breath",
+"cls": "soft",
+"maxd": 1.2
+},
+{
+"t": 203.733,
+"name": "box_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 204.283,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 205.363,
+"name": "breath",
+"cls": "soft",
+"maxd": 1.2
+},
+{
+"t": 211.143,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 216.393,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 216.643,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 216.993,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 217.243,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 217.593,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 217.843,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 218.193,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 218.443,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 218.793,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 219.043,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 219.353,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 219.603,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 219.953,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 220.203,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 220.553,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 220.803,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 221.153,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 221.403,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 222.093,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 222.243,
+"name": "punch_strong",
+"cls": "mid",
+"maxd": 0.7
+},
+{
+"t": 224.27,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 224.553,
+"name": "box_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 225.103,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 227.15,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 227.313,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 227.433,
+"name": "big_impact",
+"cls": "mid",
+"maxd": 0.9
+},
+{
+"t": 227.983,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 232.353,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 232.603,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 232.953,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 233.203,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 233.553,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 233.803,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 234.153,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 234.4,
+"name": "glitch",
+"cls": "soft"
+},
+{
+"t": 234.403,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 234.613,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 234.763,
+"name": "glove_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 234.99,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 236.203,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 236.353,
+"name": "punch_strong",
+"cls": "mid",
+"maxd": 0.7
+},
+{
+"t": 238.253,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 242.183,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 242.303,
+"name": "big_impact",
+"cls": "mid",
+"maxd": 0.9
+},
+{
+"t": 242.853,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 246.103,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 246.353,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 246.703,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 246.953,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 247.303,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 247.553,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 248.103,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 248.253,
+"name": "glove_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 250.203,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 250.353,
+"name": "punch_strong",
+"cls": "mid",
+"maxd": 0.7
+},
+{
+"t": 252.253,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 256.183,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 256.303,
+"name": "big_impact",
+"cls": "mid",
+"maxd": 0.9
+},
+{
+"t": 256.853,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 260.103,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 260.353,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 260.703,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 260.953,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 261.303,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 261.553,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 262.103,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 262.253,
+"name": "glove_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 264.103,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 264.253,
+"name": "glove_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 266.093,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 266.343,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 266.693,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 266.943,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 267.293,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 267.543,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 268.023,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 272.733,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 272.853,
+"name": "punch_strong",
+"cls": "mid",
+"maxd": 0.9
+},
+{
+"t": 273.403,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 277.713,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 277.863,
+"name": "punch_strong",
+"cls": "mid",
+"maxd": 0.7
+},
+{
+"t": 279.473,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 279.623,
+"name": "glove_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 282.393,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 282.643,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 282.993,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 283.243,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 283.593,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 283.843,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 284.193,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 284.443,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 284.793,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 285.043,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 285.483,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 286.05,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 293.303,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 293.853,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 294.403,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 294.953,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 295.503,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 296.053,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 325.91,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 326.143,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 328.033,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 328.153,
+"name": "punch_strong",
+"cls": "mid",
+"maxd": 0.9
+},
+{
+"t": 328.703,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 333.933,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 334.083,
+"name": "punch_strong",
+"cls": "mid",
+"maxd": 0.7
+},
+{
+"t": 343.863,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 346.273,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 346.393,
+"name": "big_impact",
+"cls": "mid",
+"maxd": 0.9
+},
+{
+"t": 346.943,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 352.053,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 352.203,
+"name": "punch_strong",
+"cls": "mid",
+"maxd": 0.7
+},
+{
+"t": 357.37,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 361.953,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 362.203,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 362.39,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 362.553,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 362.803,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 363.153,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 363.403,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 363.613,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 363.763,
+"name": "punch_strong",
+"cls": "mid",
+"maxd": 0.7
+},
+{
+"t": 365.033,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 365.183,
+"name": "glove_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 367.533,
+"name": "box_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 368.083,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 371.363,
+"name": "breath",
+"cls": "soft",
+"maxd": 1.2
+},
+{
+"t": 372.633,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 372.753,
+"name": "punch_strong",
+"cls": "mid",
+"maxd": 0.9
+},
+{
+"t": 373.303,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 379.013,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 379.263,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 379.613,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 379.863,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 380.213,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 380.463,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 381.093,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 381.243,
+"name": "punch_strong",
+"cls": "mid",
+"maxd": 0.7
+},
+{
+"t": 383.473,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 383.623,
+"name": "glove_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 386.193,
+"name": "box_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 386.743,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 388.233,
+"name": "box_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 388.783,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 390.2,
+"name": "heart_fast",
+"cls": "soft"
+},
+{
+"t": 390.33,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 396.493,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 396.743,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 397.093,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 397.343,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 398.073,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 398.223,
+"name": "punch_strong",
+"cls": "mid",
+"maxd": 0.7
+},
+{
+"t": 399.853,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 400.003,
+"name": "glove_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 403.333,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 403.453,
+"name": "punch_strong",
+"cls": "mid",
+"maxd": 0.9
+},
+{
+"t": 404.003,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 405.443,
+"name": "breath",
+"cls": "soft",
+"maxd": 1.2
+},
+{
+"t": 410.55,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 412.033,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 412.283,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 412.633,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 412.883,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 413.233,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 413.483,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 413.633,
+"name": "whoosh_air",
+"cls": "mid"
+},
+{
+"t": 413.853,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 414.103,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 414.453,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 414.703,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 415.053,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 415.303,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 415.653,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 415.903,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 416.253,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 416.503,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 416.773,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 416.923,
+"name": "glove_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 419.323,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 421.433,
+"name": "whoosh_air",
+"cls": "mid"
+},
+{
+"t": 421.733,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 421.853,
+"name": "punch_strong",
+"cls": "mid",
+"maxd": 0.9
+},
+{
+"t": 422.403,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 423.253,
+"name": "box_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 423.803,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 430.953,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 431.203,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 431.553,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 431.803,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 432.153,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 432.403,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 433.0,
+"name": "swell",
+"cls": "soft"
+},
+{
+"t": 442.863,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 443.413,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 443.963,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 444.513,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 453.393,
+"name": "whoosh_air",
+"cls": "mid"
+},
+{
+"t": 458.193,
+"name": "whoosh_air",
+"cls": "mid"
+},
+{
+"t": 460.3,
+"name": "glitch",
+"cls": "soft"
+},
+{
+"t": 489.0,
+"name": "riser_rev",
+"cls": "soft"
+},
+{
+"t": 489.15,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 494.003,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 494.553,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 495.103,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 495.653,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 500.263,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 500.813,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 501.363,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 501.913,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 502.463,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 507.963,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 508.513,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 509.063,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 512.323,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 512.873,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 513.423,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 513.973,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 514.523,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 515.073,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 519.583,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 520.133,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 520.683,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 524.443,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 524.993,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 525.19,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 525.543,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 526.093,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 528.8,
+"name": "breath",
+"cls": "soft"
+},
+{
+"t": 529.003,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 529.553,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 530.103,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 530.5,
+"name": "heart_slow",
+"cls": "soft"
+},
+{
+"t": 530.653,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 532.563,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 533.113,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 533.663,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 534.213,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 534.763,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 536.11,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 536.753,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 537.303,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 537.853,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 540.753,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 541.303,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 541.853,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 542.403,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 542.953,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 546.843,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 547.393,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 547.943,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 548.493,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 549.043,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 551.963,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 552.513,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 553.063,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 556.503,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 557.053,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 557.603,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 561.11,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 561.243,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 561.793,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 562.343,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 566.463,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 569.213,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 569.363,
+"name": "glove_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 572.333,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 572.453,
+"name": "punch_strong",
+"cls": "mid",
+"maxd": 0.9
+},
+{
+"t": 573.003,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 578.433,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 578.683,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 579.033,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 579.283,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 580.81,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 583.043,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 585.533,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 585.653,
+"name": "punch_strong",
+"cls": "mid",
+"maxd": 0.9
+},
+{
+"t": 586.203,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 587.123,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 589.133,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 589.283,
+"name": "glove_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 591.053,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 591.173,
+"name": "big_impact",
+"cls": "mid",
+"maxd": 0.9
+},
+{
+"t": 591.723,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 612.73,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 618.2,
+"name": "text_glitch",
+"cls": "mid"
+},
+{
+"t": 619.97,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 622.833,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 623.083,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 623.433,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 623.683,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 624.113,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 624.263,
+"name": "glove_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 624.863,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 626.173,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 626.323,
+"name": "glove_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 629.6,
+"name": "heart_single",
+"cls": "soft"
+},
+{
+"t": 630.67,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 632.053,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 632.303,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 632.653,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 632.903,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 633.013,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 633.163,
+"name": "glove_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 638.673,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 638.923,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 639.273,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 639.523,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 639.793,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 639.943,
+"name": "glove_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 641.103,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 641.993,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 642.143,
+"name": "glove_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 646.913,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 647.163,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 647.513,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 647.763,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 648.113,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 648.363,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 648.713,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 648.963,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 649.193,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 649.343,
+"name": "glove_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 657.193,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 657.443,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 657.793,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 658.043,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 658.393,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 658.643,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 658.693,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 658.843,
+"name": "glove_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 660.343,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 662.373,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 662.523,
+"name": "glove_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 666.37,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 670.493,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 670.743,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 671.093,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 671.343,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 671.693,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 671.943,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 672.053,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 672.203,
+"name": "glove_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 678.193,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 678.443,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 678.793,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 679.043,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 679.393,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 679.643,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 679.973,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 680.123,
+"name": "glove_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 697.7,
+"name": "heart_single",
+"cls": "soft"
+},
+{
+"t": 706.263,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 706.413,
+"name": "punch_strong",
+"cls": "mid",
+"maxd": 0.7
+},
+{
+"t": 707.093,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 707.213,
+"name": "big_impact",
+"cls": "mid",
+"maxd": 0.9
+},
+{
+"t": 707.763,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 708.683,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 708.833,
+"name": "punch_strong",
+"cls": "mid",
+"maxd": 0.7
+},
+{
+"t": 709.993,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 710.113,
+"name": "punch_strong",
+"cls": "mid",
+"maxd": 0.9
+},
+{
+"t": 710.663,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 712.663,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 712.813,
+"name": "punch_strong",
+"cls": "mid",
+"maxd": 0.7
+},
+{
+"t": 714.253,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 714.373,
+"name": "punch_strong",
+"cls": "mid",
+"maxd": 0.9
+},
+{
+"t": 714.923,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 715.493,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 715.613,
+"name": "big_impact",
+"cls": "mid",
+"maxd": 0.9
+},
+{
+"t": 716.163,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 716.3,
+"name": "warp",
+"cls": "mid"
+},
+{
+"t": 716.973,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 717.093,
+"name": "punch_strong",
+"cls": "mid",
+"maxd": 0.9
+},
+{
+"t": 717.643,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 719.4,
+"name": "text_glitch",
+"cls": "mid"
+},
+{
+"t": 725.29,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 738.813,
+"name": "warp",
+"cls": "mid"
+},
+{
+"t": 739.133,
+"name": "time_machine",
+"cls": "soft",
+"maxd": 1.5
+},
+{
+"t": 741.173,
+"name": "warp",
+"cls": "mid"
+},
+{
+"t": 741.443,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 741.993,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 742.543,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 743.093,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 743.643,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 744.263,
+"name": "breath",
+"cls": "soft",
+"maxd": 1.2
+},
+{
+"t": 750.0,
+"name": "text_glitch",
+"cls": "mid"
+},
+{
+"t": 752.83,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 755.593,
+"name": "warp",
+"cls": "mid"
+},
+{
+"t": 755.6,
+"name": "heart_single",
+"cls": "mid"
+},
+{
+"t": 757.0,
+"name": "door_slide",
+"cls": "mid"
+},
+{
+"t": 766.873,
+"name": "time_machine",
+"cls": "soft",
+"maxd": 1.5
+},
+{
+"t": 769.7,
+"name": "heart_single",
+"cls": "soft"
+},
+{
+"t": 769.81,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 771.33,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 776.313,
+"name": "time_machine",
+"cls": "soft",
+"maxd": 1.5
+},
+{
+"t": 779.73,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 826.653,
+"name": "whoosh_fast",
+"cls": "mid",
+"maxd": 0.5
+},
+{
+"t": 826.703,
+"name": "heart_single",
+"cls": "soft"
+},
+{
+"t": 829.693,
+"name": "whoosh_fast",
+"cls": "mid",
+"maxd": 0.5
+},
+{
+"t": 829.743,
+"name": "heart_single",
+"cls": "soft"
+},
+{
+"t": 834.673,
+"name": "whoosh_fast",
+"cls": "mid",
+"maxd": 0.5
+},
+{
+"t": 834.723,
+"name": "heart_single",
+"cls": "soft"
+},
+{
+"t": 835.483,
+"name": "whoosh_air",
+"cls": "mid"
+},
+{
+"t": 835.653,
+"name": "glitch",
+"cls": "soft",
+"maxd": 1.0
+},
+{
+"t": 838.023,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 838.953,
+"name": "whoosh_air",
+"cls": "mid"
+},
+{
+"t": 841.373,
+"name": "whoosh_air",
+"cls": "mid"
+},
+{
+"t": 841.543,
+"name": "glitch",
+"cls": "soft",
+"maxd": 1.0
+},
+{
+"t": 843.763,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 844.09,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 846.343,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 847.533,
+"name": "whoosh_air",
+"cls": "mid"
+},
+{
+"t": 851.093,
+"name": "whoosh_air",
+"cls": "mid"
+},
+{
+"t": 851.263,
+"name": "glitch",
+"cls": "soft",
+"maxd": 1.0
+},
+{
+"t": 853.883,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 856.483,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 858.413,
+"name": "whoosh_air",
+"cls": "mid"
+},
+{
+"t": 860.053,
+"name": "whoosh_air",
+"cls": "mid"
+},
+{
+"t": 860.223,
+"name": "glitch",
+"cls": "soft",
+"maxd": 1.0
+},
+{
+"t": 863.843,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 866.523,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 869.453,
+"name": "whoosh_air",
+"cls": "mid"
+},
+{
+"t": 874.57,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 875.473,
+"name": "whoosh_air",
+"cls": "mid"
+},
+{
+"t": 875.6,
+"name": "crowd_chant",
+"cls": "mid"
+},
+{
+"t": 878.233,
+"name": "crowd_chant",
+"cls": "soft",
+"maxd": 2.5
+},
+{
+"t": 880.133,
+"name": "crowd_win",
+"cls": "soft",
+"maxd": 2.5
+},
+{
+"t": 882.03,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 882.113,
+"name": "crowd_chant",
+"cls": "soft",
+"maxd": 2.5
+},
+{
+"t": 888.333,
+"name": "crowd_chant",
+"cls": "soft",
+"maxd": 2.5
+},
+{
+"t": 890.633,
+"name": "crowd_win",
+"cls": "soft",
+"maxd": 2.5
+},
+{
+"t": 893.053,
+"name": "crowd_chant",
+"cls": "soft",
+"maxd": 2.5
+},
+{
+"t": 894.2,
+"name": "bell",
+"cls": "mid"
+},
+{
+"t": 894.273,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 894.523,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 895.3,
+"name": "bell",
+"cls": "soft"
+},
+{
+"t": 895.733,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 897.893,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 899.473,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 902.153,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 903.973,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 905.353,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 905.603,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 906.853,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 907.103,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 907.813,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 909.673,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 909.823,
+"name": "glove_punch",
+"cls": "mid",
+"maxd": 0.6
+},
+{
+"t": 916.793,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 917.043,
+"name": "body_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 918.293,
+"name": "air_whistle",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 918.543,
+"name": "box_punch",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 919.093,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 922.293,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 923.9,
+"name": "crowd_win",
+"cls": "mid"
+},
+{
+"t": 923.953,
+"name": "crowd_win",
+"cls": "soft",
+"maxd": 2.5
+},
+{
+"t": 927.543,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 931.543,
+"name": "air_hit",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 933.733,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 935.293,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 935.413,
+"name": "punch_strong",
+"cls": "mid",
+"maxd": 0.9
+},
+{
+"t": 935.963,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 938.813,
+"name": "whoosh_fast",
+"cls": "soft",
+"maxd": 0.4
+},
+{
+"t": 938.933,
+"name": "big_impact",
+"cls": "mid",
+"maxd": 0.9
+},
+{
+"t": 939.483,
+"name": "deep_impact",
+"cls": "soft",
+"maxd": 0.8
+},
+{
+"t": 941.5,
+"name": "bell",
+"cls": "mid"
+},
+{
+"t": 941.593,
+"name": "crowd_chant",
+"cls": "soft",
+"maxd": 2.5
+},
+{
+"t": 942.79,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 942.8,
+"name": "crowd_win",
+"cls": "mid"
+},
+{
+"t": 944.55,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 947.393,
+"name": "crowd_chant",
+"cls": "soft",
+"maxd": 2.5
+},
+{
+"t": 961.053,
+"name": "crowd_chant",
+"cls": "soft",
+"maxd": 2.5
+},
+{
+"t": 972.1,
+"name": "crowd_win",
+"cls": "soft"
+},
+{
+"t": 972.173,
+"name": "crowd_chant",
+"cls": "soft",
+"maxd": 2.5
+},
+{
+"t": 973.7,
+"name": "camera_flash",
+"cls": "soft"
+},
+{
+"t": 973.793,
+"name": "crowd_win",
+"cls": "soft",
+"maxd": 2.5
+},
+{
+"t": 975.373,
+"name": "crowd_chant",
+"cls": "soft",
+"maxd": 2.5
+},
+{
+"t": 982.2,
+"name": "swell",
+"cls": "soft"
+},
+{
+"t": 983.573,
+"name": "crowd_chant",
+"cls": "soft",
+"maxd": 2.5
+},
+{
+"t": 984.693,
+"name": "whoosh_air",
+"cls": "mid"
+},
+{
+"t": 1018.79,
+"name": "whoosh_air",
+"cls": "soft",
+"maxd": 0.5
+},
+{
+"t": 1018.8,
+"name": "heart_single",
+"cls": "mid"
+}
+],
+"amb": [
+[
+0,
+"lab"
+],
+[
+4.03,
+"wind"
+],
+[
+24.55,
+"lab"
+],
+[
+45.35,
+"city"
+],
+[
+95.353,
+"lab"
+],
+[
+184.533,
+"wind"
+],
+[
+413.753,
+"city"
+],
+[
+421.553,
+"wind"
+],
+[
+453.513,
+"city"
+],
+[
+458.313,
+"wind"
+],
+[
+738.933,
+"lab"
+],
+[
+741.293,
+"wind"
+],
+[
+755.713,
+"lab"
+],
+[
+835.603,
+"city"
+],
+[
+839.073,
+"lab"
+],
+[
+841.493,
+"city"
+],
+[
+847.653,
+"lab"
+],
+[
+851.213,
+"city"
+],
+[
+858.533,
+"lab"
+],
+[
+860.173,
+"city"
+],
+[
+869.573,
+"lab"
+],
+[
+875.593,
+"crowd"
+],
+[
+984.813,
+"city"
+]
+],
+"amb_src": {
+"lab": [
+"hum",
+3000,
+0.0
+],
+"wind": [
+"amb_wind",
+3000,
+0.0
+],
+"city": [
+"amb_city",
+4500,
+0.0
+],
+"crowd": [
+"crowd_talk",
+5000,
+4.0
+]
+}
 }
