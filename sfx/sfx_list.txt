@@ -1,0 +1,228 @@
+== crowd 36
+424 Crowd laugh 0:04
+478 Ending show audience clapping 0:24
+444 Restaurant crowd talking ambience 2:00
+462 Huge crowd cheering victory 0:10
+429 Laughing teenagers 0:11
+476 Conference audience clapping strongly 0:08
+364 Big crowd talking loop 0:59
+610 Cheering crowd loud whistle 0:14
+368 People in fair ambience and laughter 0:15
+3022 Stadium joy shouting crowd 0:15
+460 Big crowd laughing 0:07
+461 Big army crowd marching 0:08
+459 Male crowd cheering short 0:04
+502 Auditorium moderate applause and cheering 0:17
+360 Very crowded pub or party loop 0:36
+485 Medium size crowd applause 0:11
+432 Reporters crowd and camera flashes 0:16
+423 Small man crowd laughing 0:08
+437 Small crowd ovation 0:06
+363 Stadium chaotic loud applause, drums and chants 0:17
+477 End of show clapping crowd 0:08
+361 City downtown crowd ambience 2:00
+458 Angry male crowd ambience 0:31
+531 Birthday crowd party cheer 0:05
+377 Shopping center crowd 0:28
+2111 Crowd at the stadium 0:05
+354 Audience light applause 0:05
+438 Crowd chanting at stadium 0:11
+504 Rhythmic applause and cheering 0:14
+506 Classroom long applause and whistle 0:19
+376 Rioting Crowd 0:43
+453 Hotel lobby with dining area ambience 0:46
+469 People moaning sadly 0:43
+442 Crowd clapping 0:10
+1573 Busy crowd at airport terminal estation 1:06
+2110 Crowd yelling at stadium 0:06
+== stadium 7
+362 Stadium crowd light applause 0:11
+3022 Stadium joy shouting crowd 0:15
+363 Stadium chaotic loud applause, drums and chants 0:17
+2111 Crowd at the stadium 0:05
+438 Crowd chanting at stadium 0:11
+2110 Crowd yelling at stadium 0:06
+436 Whistling stadium crowd 0:17
+== bell 36
+933 Bell notification 0:03
+937 Happy bells notification 0:03
+600 Achievement bell 0:02
+3109 Relaxing bell chime 0:01
+110 Cartoon door melodic bell 0:02
+603 Church bell calling 0:27
+938 Uplifting bells notification 0:02
+931 Service bell 0:01
+2256 Kids cartoon close bells 0:02
+601 Happy bell alert 0:02
+2352 Magic glitter or particles 0:06
+1569 Airport announcement ding 0:04
+1791 Cooking bell ding 0:01
+111 Melodic classic door bell 0:04
+621 Church bell loop 0:12
+619 Cinematic church bell hit 0:07
+109 Home standard ding dong 0:04
+939 Christmas magic bell hit 0:04
+584 Sleigh Bells 0:04
+586 Attention bell ding 0:01
+598 Horror bell cartoon transition 0:05
+1743 Cowbell sharp hit 0:01
+1046 Bell tick tock timer 0:48
+595 Bike bell ring 0:02
+1368 Typewriter return bell 0:01
+113 Modern classic door bell sound 0:02
+591 Bike magical bell 0:02
+930 Bell of promise 0:08
+623 Low church bell calling 1:41
+587 Clock tower or cathedral bell 0:28
+2609 Whoosh resonating metallic hit 0:03
+765 Alert bells echo 0:04
+112 Elevator announcement bells 0:05
+592 Notification bell 0:05
+217 Arcade score interface 0:01
+945 Sleigh bells suspense 0:45
+== heartbeat 12
+488 Cinematic transition swoosh heartbeat trailer 0:08
+492 Cinematic mystery heartbeat transition 1:07
+565 Hard horror hit drum 0:04
+490 Human single heart beat 0:01
+497 Cinematic heartbeat ambience 0:05
+489 Cinematic horror heartbeat transition 0:50
+494 Slow heartbeat 0:45
+493 Fast Heartbeat 0:09
+559 Horror deep drum heartbeat 0:04
+495 Heartbeat medium speed 0:29
+491 Heartbeat horror cinematic transition 0:40
+496 Inside a beating heart 0:20
+== beep 11
+1083 Censorship beep long 0:06
+1082 Censorship beep 0:01
+988 Alarm clock beep 0:08
+221 Positive interface beep 0:01
+1073 Shop scanner beeps 0:06
+918 Sport start bleeps 0:03
+2964 System beep buzzer fail 0:01
+1084 Repeating arcade beep 0:02
+989 Alarm digital clock beep 0:08
+1076 Appliance ready beep 0:01
+1077 Truck reversing beeps loop 0:01
+== machine 24
+1092 Fast tape rewind cinematic transition 0:01
+1939 Coins handling 0:01
+1095 Reel to reel rewind 0:03
+1936 Magical coin win 0:02
+1931 Slot machine win alert 0:03
+2685 Tech weird glitch 0:03
+2689 Futuristic machine starting 0:07
+1934 Payout award 0:04
+1938 Melodic bonus collect 0:02
+2688 Console glitch 0:04
+1932 Slot machine wheel 0:06
+3096 Tape switch 0:02
+1933 Arcade slot machine wheel 0:03
+1928 Slot machine win 0:05
+2686 Mechanical glitch 0:02
+3097 Cassette tape stretch 0:02
+1929 Slot machine win siren 0:07
+2691 Sci fi alien space metallic machines 0:03
+2683 Glitch in radio transmission 0:08
+1930 Slot machine random wheel 0:05
+760 Sci Fi drill alert 0:03
+1935 Payout award ding 0:05
+2693 Time machine working 0:03
+2687 Time travel warp 0:03
+== sci-fi 36
+900 Sci fi click 0:01
+914 Sci Fi confirmation 0:01
+911 Interface hint notification 0:01
+1093 Glitch sci fi rewind transition 0:03
+896 Sci-Fi reject notification 0:03
+3114 Fast sci fi transition sweep 0:01
+3108 Crystal chime 0:02
+3116 Cybernetic technology affirmation 0:02
+3057 Apocalyptic stomp impact 0:02
+894 Horror sci-fi wind tunnel 1:04
+2950 Intro text glitch 0:04
+901 Sci fi interface robot click 0:01
+686 Glitchy Sci Fi bass suspense 1:34
+2745 Low drone engine hum 1:28
+200 Industrial metal sliding door 0:02
+164 Fast sweeping transition 0:01
+3180 Machine activation short 0:02
+2749 Drone terror ambience 1:29
+266 Sci Fi positive notification 0:04
+905 Scanning sci fi alarm 0:10
+890 Sci Fi interface zoom 0:01
+902 Water sci fi bleep 0:01
+169 Futuristic sweep pass by 0:03
+1681 Laser weapon shot 0:02
+167 Long sweeping air swoosh 0:04
+1030 Small sci fi glitch 0:01
+277 Retro video game bubble laser 0:04
+903 Fast sci fi bleep 0:01
+646 Dark synth oscillator 0:09
+3118 Alien technology button 0:01
+2137 Sci fi machine deep hum 0:40
+1679 Sci fi plasma gun power up 0:02
+2523 Futuristic space intro 0:08
+3146 Mechanical brush transition 0:04
+210 Arcade mechanical bling 0:02
+183 Futuristic door open 0:02
+== breath 24
+2234 Terrifying Creature Breath 0:03
+2233 Single zombie breath 0:02
+1978 Monster breath 0:04
+378 Old male gasping breath 0:10
+2237 Child deep breath 0:01
+1746 Cow animal breath 0:03
+2232 Strong breathing of a person 0:05
+2240 Creepy demon heavy breathing 0:05
+2659 Human mouth fast blow 0:01
+2238 Deep child breathing and exhaling 0:02
+2236 Male sleep breathe 0:05
+2660 Person blows 0:01
+496 Inside a beating heart 0:20
+2231 Loud creature breathing 0:01
+2661 Person&#39;s mouth blowing 0:01
+1914 Sleep breathing 0:17
+2229 An artificial respirator 0:23
+2656 Cartoon air blow 0:01
+57 Little pug dog heavy breathing 0:05
+2230 Fire breathing dragon 0:04
+2235 Frightening zombie roar 0:01
+1909 Man sleep breathe 0:08
+1962 Monster sleep snore 0:41
+2239 Single artificial breathe 0:01
+== punch 33
+2198 Strong punches to the body 0:03
+2047 Martial arts fast punch 0:01
+2155 Impact of a strong punch 0:01
+2151 Soft quick punch 0:01
+2161 Air in a hit 0:01
+2141 Punch through air 0:02
+2153 Body punch quick hit 0:01
+2167 Short slap or clap 0:03
+2149 Cartoon punch 0:01
+2072 Small hit in a game 0:01
+2143 Hard and quick punch 0:01
+2148 Weak hit impact 0:01
+2174 Voice from effort to punch 0:01
+2142 Quick hit through air 0:02
+2163 Martial arts kick 0:01
+2050 Punch with a hard whistle 0:01
+2144 Fast blow 0:01
+2052 Martial arts punch 0:01
+2184 Knife fast hit 0:01
+2053 Punch with boxing gloves 0:02
+2145 Weak fast blow 0:01
+2113 Training with punching bag 0:23
+2154 Karate fighter hit 0:01
+2146 Quick ninja strike 0:01
+2162 Kung fu strike with effort 0:02
+2165 Short punch in the face 0:01
+2057 Blow breaking the air 0:01
+2164 Short boxing punch 0:01
+2147 Karate fighter hitting 0:02
+2054 Boxer punch exhaling 0:04
+2049 Punch with short whistle 0:01
+2048 Air whistle punch 0:01
+2114 Box to bag punches 0:01
