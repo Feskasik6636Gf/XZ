@@ -9,7 +9,7 @@ jobs:
   tr:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy: { fail-fast: false, matrix: { v: ["large-v3 ru", "large-v3 auto", "small ru"] } }
+    strategy: { fail-fast: false, matrix: { v: ["0 180", "180 360", "360 540", "540 720", "720 900", "900 1100"] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,9 +18,9 @@ jobs:
       - run: pip install -q faster-whisper
       - run: |
           mkdir -p out; set -- ${{ matrix.v }}; T=$(head -1 .github/tr.txt)
-          ffmpeg -y -loglevel error -i voice/src.mp3 -t $T -ac 1 -ar 16000 out/a.wav
-          N="$1_$2"
-          python .github/tr2.py out/a.wav out/w2_$N.json $1 $2 | tee out/t2_$N.txt
+          ffmpeg -y -loglevel error -i voice/src.mp3 -ac 1 -ar 16000 out/a.wav
+          N="en_$1"
+          python .github/tr2.py out/a.wav out/w2_$N.json large-v3 $1 $2 | tee out/t2_$N.txt
           echo "N=$N" >> $GITHUB_ENV
       - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: bash .github/publish.sh words out/w2_${{ env.N }}.json out/t2_${{ env.N }}.txt
