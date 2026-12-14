@@ -1,0 +1,87 @@
+Bundling 6%
+Bundling 21%
+Bundling 32%
+Bundling 43%
+Bundling 54%
+Bundling 65%
+Bundling 70%
+Bundling 75%
+Bundling 80%
+Bundling 85%
+Bundling 91%
+Bundling 98%
+Bundling 100%
+Getting composition
+⚡️ Cached bundle. Subsequent renders will be faster.
+[90mComposition          Sampler[39m
+[90mCodec                h264[39m
+[90mOutput               out/seq[39m
+[90mConcurrency          2x[39m
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+Rendered 1/13
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+Rendered 2/13
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+Rendered 3/13
+Rendered 4/13
+Rendered 5/13
+Rendered 6/13
+Rendered 7/13
+Rendered 8/13
+Rendered 9/13
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+Rendered 10/13
+Rendered 11/13
+Rendered 12/13
+Rendered 13/13
+[34m○                    out/seq[39m
