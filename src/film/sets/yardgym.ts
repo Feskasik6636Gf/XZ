@@ -21,9 +21,9 @@ export const useYard = defineLocation('yard', [1400, 0, 0], (k) => {
 		k.box(4.3, 0.18, 5.4, '#5a5560', [x, 2.8, -9.5]);
 		k.mesh(new THREE.PlaneGeometry(3.1, 2.3), toon('#ffffff', {map: paintedWall(60 + i, 3.1, 2.3, {base: cols[i], plinth: '#4a4048', plinthH: 0.25, ppm: 140})}), [x, 1.15, -6.99], [0, 0, 0], false);
 	}
-	const gr = decalPlane(graffiti(9, 'СИЛА'), 3.0, 1.2); gr.position.set(-4.2, 1.5, -6.96); k.add(gr);
-	const ps = decalPlane(poster(21, 'ТУРНИР', 'юниоры до 18', '#e8c25a', '#2a2230'), 0.6, 0.85); ps.position.set(2.1, 1.6, -6.96); k.add(ps);
-	const ps2 = decalPlane(poster(22, 'ТУРНИР', 'финал в субботу', '#e8c25a', '#2a2230'), 0.6, 0.85); ps2.position.set(2.9, 1.6, -6.96); k.add(ps2);
+	const gr = decalPlane(graffiti(9, 'POWER'), 3.0, 1.2); gr.position.set(-4.2, 1.5, -6.96); k.add(gr);
+	const ps = decalPlane(poster(21, 'BOXING', 'juniors under 18', '#e8c25a', '#2a2230'), 0.6, 0.85); ps.position.set(2.1, 1.6, -6.96); k.add(ps);
+	const ps2 = decalPlane(poster(22, 'FINALS', 'this Saturday', '#e8c25a', '#2a2230'), 0.6, 0.85); ps2.position.set(2.9, 1.6, -6.96); k.add(ps2);
 	// рама для мешков
 	const b = new Batch();
 	b.box('#3a4048', -4.2, 1.35, -3, 0.12, 2.7, 0.12); b.box('#3a4048', 0.6, 1.35, -3, 0.12, 2.7, 0.12); b.box('#3a4048', -1.8, 2.7, -3, 5.0, 0.12, 0.12);
@@ -62,14 +62,14 @@ export const useYard = defineLocation('yard', [1400, 0, 0], (k) => {
 	// мелочь двора: мусорный контейнер, барьер, указатель, ящики, бутылки воды, канистры, провода и бельё
 	k.prop('dumpster', 1.3, -9.5, -5.6, 0.1); k.prop('barrier', 0.9, 0.2, 5.6, 0.2); k.prop('streetSign', 3, -10.5, 2.5, 1.2);
 	k.prop('trafficLight', 4.5, 13, 5, -PI / 2); k.prop('awning', 1.2, -1.5, -6.6, 0);
-	for (const [x, z, sd] of [[7.6, -4.9, 1], [8.3, -4.2, 2], [-8.2, -4.6, 3], [-7.6, -3.9, 4]]) tbox(k, 0.6, 0.5, 0.6, crateTex(80 + sd, '#a8784a', sd % 2 ? 'ИНВЕНТАРЬ' : ''), [x, 0, z], sd);
+	for (const [x, z, sd] of [[7.6, -4.9, 1], [8.3, -4.2, 2], [-8.2, -4.6, 3], [-7.6, -3.9, 4]]) tbox(k, 0.6, 0.5, 0.6, crateTex(80 + sd, '#a8784a', sd % 2 ? 'GEAR' : ''), [x, 0, z], sd);
 	for (const [x, z, sd] of [[2.6, -1.9, 1], [2.75, -2.05, 2], [2.5, -2.15, 3]]) tcyl(k, 0.04, 0.25, metalTex(90 + sd, '#7ab8d8', 1, 64), [x, 0.12, z]);
 	tcyl(k, 0.18, 0.5, metalTex(94, '#c23b3b', 1, 128), [-8.8, 0, -3.2]); tcyl(k, 0.18, 0.5, metalTex(95, '#3a7a4a', 1, 128), [-8.4, 0, -3.4]);
 	tbox(k, 1.2, 0.75, 0.6, metalTex(96, '#5f6a78', 2), [2.2, 0, -2.4], 0.1); clutter(k, 2.2, 0.75, -2.4, 7, 0.35);
 	laundryLine(k.g, new THREE.Vector3(-12, 3.6, -6.4), new THREE.Vector3(-4, 3.4, -6.4), 5);
 	for (const z of [-6.9, -7.1]) catenary(k.g, new THREE.Vector3(-12, 8.6, z), new THREE.Vector3(12, 8.6, z), 0.9);
 	for (let i = 0; i < 7; i++) k.prop('trees', 7 + (i % 3), -16 + i * 5.5, -15 - (i % 2) * 3, i * 1.3, {node: 'NormalTree_' + ((i % 5) + 1), toon: {sat: 0.55, light: 0.95, tint: i % 2 ? '#b9d39a' : '#a9c98c'}, ink: false});
-	const sg = decalPlane(signTex('СЕКЦИЯ БОКСА', 2.2, 0.4, {bg: '#2c6f9a', fg: '#fff6e0', seed: 5}), 2.2, 0.4); sg.position.set(-1.8, 3.05, -2.98); k.add(sg);
+	const sg = decalPlane(signTex('BOXING CLUB', 2.2, 0.4, {bg: '#2c6f9a', fg: '#fff6e0', seed: 5}), 2.2, 0.4); sg.position.set(-1.8, 3.05, -2.98); k.add(sg);
 	k.horizon({keep: [[-30, -30, 30, 30]], seed: 11});
 	k.loc.tick = (T) => { bags.forEach((g, i) => { g.rotation.x = BAG.swing * (i === 0 ? 1 : 0.2) * Math.sin(T * 5.2 + i); g.rotation.z = 0.02 * Math.sin(T * 1.3 + i * 2); }); };
 });

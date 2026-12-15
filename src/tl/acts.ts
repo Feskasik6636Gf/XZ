@@ -39,6 +39,7 @@ function camFace(st: Stage, c: Char, dir: number[], fov: number, T: number, shar
 	cam(st, p, [hp.x + rx * sx, ey - 0.2 * tn * d, hp.z + rz * sx], fov, 0, sh, T);
 }
 function ctext(st: Stage, str: string, x: number, y: number, size: number, prog: number, o: any = {}) {
+	const room = 1920 * 0.9, w0 = str.length * size * 1.22 * 0.56; if (w0 > room) size *= room / w0;   // long English words: shrink to fit
 	const s = size * 1.22, w = str.length * s * 0.56;
 	const lo = 1920 * 0.045 + w / 2, hi = 1920 * 0.955 - w / 2;
 	st.ov.chalkText(str, lo > hi ? 960 : clamp(x, lo, hi), clamp(y, 1080 * 0.055 + s * 0.6, 1080 * 0.945 - s * 0.45), size, prog, o);
@@ -312,7 +313,7 @@ const TPL: Record<string, Fn> = {
 		const hp = r.headPos();
 		cam(st, [hp.x - 2.0, hp.y - 0.3, hp.z + 2.2 + 0.3 * u], [hp.x, hp.y - 0.4, hp.z], 40, 0, 0, T);
 		const m = 70; st.ov.chalk([[m, m], [1920 - m, m], [1920 - m, 1080 - m], [m, 1080 - m], [m, m]], 1, {w: 10});
-		ctext(st, 'запись', 260, 150, 112, 1, {rot: -0.03});
+		ctext(st, 'REC', 260, 150, 112, 1, {rot: -0.03});
 		void v; chalk(st, b, T);
 	},
 	// трибуны: зрители, кричат

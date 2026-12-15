@@ -29,7 +29,7 @@ function drawScreens(T: number) {
 		}
 		x.stroke();
 		x.fillStyle = p > 0.5 ? '#ffb0b0' : '#bff8ee'; x.font = '700 22px Montserrat';
-		x.fillText(p > 0.5 ? 'ОШИБКА' : 'ГОД ' + Math.floor(Math.min(1000, T * 27 + s.seed * 7) % 1000), 12, 28);
+		x.fillText(p > 0.5 ? 'ERROR' : 'YEAR ' + Math.floor(Math.min(1000, T * 27 + s.seed * 7) % 1000), 12, 28);
 		s.t.needsUpdate = true;
 	}
 }
@@ -88,15 +88,15 @@ export const useLab = defineLocation('lab', [1000, 0, 0], (k) => {
 	// большой экран на задней стене + вывеска проекта
 	const big = screen(3.6, 1.6, 9); big.position.set(-3.8, 2.4, -5.96); k.add(big);
 	k.box(3.8, 1.8, 0.08, '#2a2d38', [-3.8, 1.5, -6.0]);
-	const sg = decalPlane(signTex('ПРОЕКТ «ВЕЧНОСТЬ»', 3.4, 0.5, {bg: '#2a3a52', fg: '#e8f2ff', seed: 3}), 3.4, 0.5); sg.position.set(2.6, 3.4, -5.95); k.add(sg);
-	const sg2 = decalPlane(signTex('КРОНОС', 1.6, 0.42, {bg: '#c23b3b', fg: '#fff6e0', seed: 4}), 1.6, 0.42); sg2.position.set(-6.0, 3.3, -5.95); k.add(sg2);
-	const ps = decalPlane(poster(12, 'ТЕХНИКА БЕЗОПАСНОСТИ', 'не входить без допуска', '#efe6c8', '#2a2230'), 0.7, 1.0); ps.position.set(5.9, 1.6, -5.95); k.add(ps);
-	const ps2 = decalPlane(poster(15, 'ВРЕМЯ ×1000', 'режим ускорения', '#d8e8f0', '#203040'), 0.7, 1.0); ps2.position.set(-7.95, 1.6, -2.5); ps2.rotation.y = PI / 2; k.add(ps2);
+	const sg = decalPlane(signTex('PROJECT ETERNITY', 3.4, 0.5, {bg: '#2a3a52', fg: '#e8f2ff', seed: 3}), 3.4, 0.5); sg.position.set(2.6, 3.4, -5.95); k.add(sg);
+	const sg2 = decalPlane(signTex('KRONOS', 1.6, 0.42, {bg: '#c23b3b', fg: '#fff6e0', seed: 4}), 1.6, 0.42); sg2.position.set(-6.0, 3.3, -5.95); k.add(sg2);
+	const ps = decalPlane(poster(12, 'SAFETY', 'authorized staff only', '#efe6c8', '#2a2230'), 0.7, 1.0); ps.position.set(5.9, 1.6, -5.95); k.add(ps);
+	const ps2 = decalPlane(poster(15, 'TIME ×1000', 'boost mode', '#d8e8f0', '#203040'), 0.7, 1.0); ps2.position.set(-7.95, 1.6, -2.5); ps2.rotation.y = PI / 2; k.add(ps2);
 	// серверные стойки вдоль боковых стен (рисованные фасады)
 	for (let i = 0; i < 5; i++) { tbox(k, 0.8, 2.3, 1.1, rackTex(60 + i), [-7.5, 0, -5 + i * 1.3], PI / 2); tbox(k, 0.8, 2.3, 1.1, rackTex(70 + i), [7.5, 0, -5 + i * 1.3], -PI / 2); }
 	// баллоны, ящики, тележка, стол с инструментами — всё с фактурой
 	for (let i = 0; i < 3; i++) tcyl(k, 0.14, 1.3, metalTex(80 + i, '#6a8aa8', 1, 256), [6.4 + i * 0.35, 0, 3.6]);
-	tbox(k, 1.0, 0.8, 0.7, crateTex(5, '#a8784a', 'КРОНОС'), [-6.2, 0, 4.2], 0.1); tbox(k, 0.8, 0.5, 0.6, crateTex(6, '#9a6a40', 'ХРУПКО'), [-6.2, 0.8, 4.2], -0.2);
+	tbox(k, 1.0, 0.8, 0.7, crateTex(5, '#a8784a', 'KRONOS'), [-6.2, 0, 4.2], 0.1); tbox(k, 0.8, 0.5, 0.6, crateTex(6, '#9a6a40', 'FRAGILE'), [-6.2, 0.8, 4.2], -0.2);
 	tbox(k, 0.6, 0.6, 0.6, crateTex(7, '#b08050'), [-5.3, 0, 4.6], 0.5);
 	tbox(k, 1.6, 1.0, 0.8, metalTex(83, '#5f6a78', 2), [3.4, 0, -4.8]); tbox(k, 1.4, 0.06, 0.7, metalTex(84, '#7c8796', 1), [3.4, 1.0, -4.8]);
 	clutter(k, 3.2, 1.06, -4.8, 3, 0.5);
@@ -110,10 +110,10 @@ export const useLab = defineLocation('lab', [1000, 0, 0], (k) => {
 	const duct = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.5, 13), toon('#ffffff', {map: metalTex(87, '#a9b1ba', 4, 512)})); duct.position.set(-2.2, 4.1, 0.5); duct.castShadow = false; k.add(duct);
 	// вентрешётки, доска с формулами, часы, ещё плакаты
 	for (const [x, y, z, ry] of [[-5.5, 3.2, -5.94, 0], [5.2, 0.6, -5.94, 0], [-7.94, 3.3, 3.5, PI / 2], [7.94, 3.3, 3.5, -PI / 2]]) { const v = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.5), toon('#ffffff', {map: ventTex(Math.round(x * 10))})); v.position.set(x, y, z); v.rotation.y = ry; v.layers.set(1); k.add(v); }
-	const wb = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.5), toon('#ffffff', {map: boardTex(3, ['t × 1000 = 1 день', '1 день = 1000 лет', 'риск: психика?', 'v = 365 000 ч'])})); wb.position.set(-7.94, 1.8, 1.0); wb.rotation.y = PI / 2; wb.layers.set(1); k.add(wb);
+	const wb = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.5), toon('#ffffff', {map: boardTex(3, ['t × 1000 = 1 day', '1 day = 1000 years', 'risk: the mind?', 'v = 365,000 h'])})); wb.position.set(-7.94, 1.8, 1.0); wb.rotation.y = PI / 2; wb.layers.set(1); k.add(wb);
 	k.box(0.05, 1.6, 2.7, '#7c8796', [-7.97, 1.8, 1.0]);
-	const ps3 = decalPlane(poster(21, 'НЕ ОТКЛЮЧАТЬ', 'питание капсулы', '#e8c25a', '#2a2230'), 0.6, 0.85); ps3.position.set(7.95, 1.7, 1.6); ps3.rotation.y = -PI / 2; k.add(ps3);
-	const ps4 = decalPlane(poster(24, 'ГРАФИК ДЕЖУРСТВ', 'смена 3', '#f2ecd8', '#203040'), 0.6, 0.85); ps4.position.set(4.6, 1.7, -5.95); k.add(ps4);
+	const ps3 = decalPlane(poster(21, 'DO NOT UNPLUG', 'pod power', '#e8c25a', '#2a2230'), 0.6, 0.85); ps3.position.set(7.95, 1.7, 1.6); ps3.rotation.y = -PI / 2; k.add(ps3);
+	const ps4 = decalPlane(poster(24, 'ON DUTY', 'shift 3', '#f2ecd8', '#203040'), 0.6, 0.85); ps4.position.set(4.6, 1.7, -5.95); k.add(ps4);
 	extinguisher(k, 7.6, 2.6); extinguisher(k, -7.6, 5.6); extinguisher(k, 1.9, -5.7);
 	// жёлто-чёрная разметка кольцом вокруг подиума
 	const ring = new THREE.Mesh(new THREE.RingGeometry(1.85, 2.0, 48), new THREE.MeshBasicMaterial({color: '#e8c25a'})); ring.rotation.x = -PI / 2; ring.position.set(px, 0.01, pz); ring.layers.set(1); k.add(ring);
@@ -123,7 +123,7 @@ export const useLab = defineLocation('lab', [1000, 0, 0], (k) => {
 	k.prop('furn_trashcan', 0.5, 5.6, 2.6); k.prop('furn_pottedPlant', 1.1, -7.2, 6.4); k.prop('furn_plant1', 0.5, 3.4, -4.4, 0, {y: 1.06});
 	k.prop('furn_coatRack', 1.8, 7.2, 6.4, -0.6); k.prop('furn_lampFloor', 1.6, -7.2, 3.0);
 	// разметка на полу вокруг подиума
-	const mark = decalPlane(signTex('ОПАСНАЯ ЗОНА', 2.4, 0.3, {bg: '#e8c25a', fg: '#2a2230', seed: 8}), 2.4, 0.3); mark.position.set(px, 0.012, pz + 2.1); mark.rotation.x = -PI / 2; k.add(mark);
+	const mark = decalPlane(signTex('DANGER ZONE', 2.4, 0.3, {bg: '#e8c25a', fg: '#2a2230', seed: 8}), 2.4, 0.3); mark.position.set(px, 0.012, pz + 2.1); mark.rotation.x = -PI / 2; k.add(mark);
 	k.loc.tick = (T) => {
 		drawScreens(T);
 		hinge.rotation.y = LAB.door * 1.9;

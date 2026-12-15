@@ -40,7 +40,7 @@ export const useArena = defineLocation('arena', [1200, 0, 0], (k) => {
 		const arm = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.1, 0.1), toon('#ffffff', {map: wood})); arm.position.set(x, 1.3, z); arm.rotation.y = x; arm.castShadow = true; k.add(arm);
 		const hd = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 8), toon('#ffffff', {map: crateTex(73, '#c9a87a')})); hd.position.set(x, 1.85, z); hd.castShadow = true; k.add(hd);
 	}
-	for (const [x, z, s2] of [[-10, 6, 0], [-9.3, 6.6, 1], [10.5, 1.5, 2], [6.5, 9.5, 3]]) tbox(k, 0.7, 0.6, 0.7, crateTex(74 + s2, '#a8784a', s2 % 2 ? 'ВОДА' : ''), [x, 0, z], s2 * 0.7);
+	for (const [x, z, s2] of [[-10, 6, 0], [-9.3, 6.6, 1], [10.5, 1.5, 2], [6.5, 9.5, 3]]) tbox(k, 0.7, 0.6, 0.7, crateTex(74 + s2, '#a8784a', s2 % 2 ? 'WATER' : ''), [x, 0, z], s2 * 0.7);
 	for (const [x, z] of [[-10.6, 5.2], [10.9, 2.4], [7.2, 10.1]]) tcyl(k, 0.32, 0.85, crateTex(78, '#7a5030'), [x, 0, z]);
 	// пучки сухой травы
 	const grassM = new THREE.MeshToonMaterial({color: '#a89a5a', side: THREE.DoubleSide});

@@ -15,7 +15,7 @@ function matTex() {
 	x.strokeStyle = '#e8e0d0'; x.lineWidth = 14; x.beginPath(); x.arc(S / 2, S / 2, S * 0.18, 0, Math.PI * 2); x.stroke();
 	x.fillStyle = '#c23a3a'; x.fillRect(0, 0, 110, 110); x.fillStyle = '#2a6ac2'; x.fillRect(S - 110, S - 110, 110, 110);
 	for (let i = 0; i < 40; i++) { x.fillStyle = `rgba(20,20,30,${0.05 + r() * 0.08})`; x.beginPath(); x.ellipse(r() * S, r() * S, 20 + r() * 60, 10 + r() * 30, r() * 3, 0, 7); x.fill(); }
-	x.font = '120px Neucha'; x.fillStyle = 'rgba(240,232,214,0.85)'; x.textAlign = 'center'; x.fillText('ФИНАЛ', S / 2, S / 2 + 40);
+	x.font = '120px Neucha'; x.fillStyle = 'rgba(240,232,214,0.85)'; x.textAlign = 'center'; x.fillText('FINAL', S / 2, S / 2 + 40);
 	return tex(c);
 }
 function screenTex() {
@@ -25,7 +25,7 @@ function screenTex() {
 	// два силуэта бойцов
 	x.fillStyle = '#e8402f'; x.beginPath(); x.ellipse(330, 240, 60, 70, 0, 0, 7); x.fill(); x.fillRect(270, 300, 120, 220);
 	x.fillStyle = '#2fa8a2'; x.beginPath(); x.ellipse(700, 240, 60, 70, 0, 0, 7); x.fill(); x.fillRect(640, 300, 120, 220);
-	x.font = '110px Neucha'; x.fillStyle = '#ffe9b0'; x.textAlign = 'center'; x.fillText('против', W / 2, 330);
+	x.font = '110px Neucha'; x.fillStyle = '#ffe9b0'; x.textAlign = 'center'; x.fillText('vs', W / 2, 330);
 	x.fillStyle = 'rgba(255,255,255,0.08)'; for (let y = 0; y < H; y += 6) x.fillRect(0, y, W, 2);
 	return tex(c);
 }
@@ -44,7 +44,7 @@ export const useTourn = defineLocation('tourn', [1800, 0, 0], (k) => {
 	k.ground('#4a4a52');
 	k.mesh(tiledPlane(90, 90, 10), toon('#ffffff', {map: tiles(97, '#6a6a74', 12)}), [0, 0.0, 0], [-PI / 2, 0, 0], false);
 	// помост и ринг
-	const apron = signTex('ТУРНИР СИЛЬНЕЙШИХ', 8, 0.9, {bg: '#1c1c26', fg: '#f0d070', seed: 5});
+	const apron = signTex('TOURNAMENT OF CHAMPIONS', 8, 0.9, {bg: '#1c1c26', fg: '#f0d070', seed: 5});
 	for (let i = 0; i < 4; i++) { const yaw = (i * PI) / 2; const m = new THREE.Mesh(new THREE.PlaneGeometry(2 * RW + 0.6, RINGY), toon('#ffffff', {map: apron})); m.position.set(Math.sin(yaw) * (RW + 0.3), RINGY / 2, Math.cos(yaw) * (RW + 0.3)); m.rotation.y = yaw; k.add(m); }
 	k.mesh(new THREE.BoxGeometry(2 * RW + 0.58, RINGY - 0.02, 2 * RW + 0.58), toon('#ffffff', {map: metalTex(98, '#2a2a34', 3)}), [0, RINGY / 2 - 0.01, 0]);
 	k.mesh(new THREE.PlaneGeometry(2 * RW + 0.6, 2 * RW + 0.6), toon('#ffffff', {map: matTex()}), [0, RINGY + 0.005, 0], [-PI / 2, 0, 0], false);
@@ -64,7 +64,7 @@ export const useTourn = defineLocation('tourn', [1800, 0, 0], (k) => {
 	tbox(k, 1.2, 0.3, 0.6, metalTex(110, '#3a3a44', 2), [0, 0, RW + 0.9]); tbox(k, 1.2, 0.6, 0.4, metalTex(111, '#3a3a44', 2), [0, 0, RW + 0.6]);
 	[[-RW - 1.1, -RW - 1.1], [RW + 1.1, RW + 1.1]].forEach(([x, z], i) => { tbox(k, 0.5, 0.5, 0.5, crateTex(112 + i, i ? '#2a5aa2' : '#a23a3a', ''), [x, 0, z]); tcyl(k, 0.18, 0.35, metalTex(114 + i, '#c8c8d0', 1), [x + 0.6, 0, z]); });
 	// стол судей и камеры
-	tbox(k, 3.2, 0.8, 0.8, clothTex(120, '#1c2a4a', 'СУДЬИ'), [-1.5, 0, -RW - 2.2]);
+	tbox(k, 3.2, 0.8, 0.8, clothTex(120, '#1c2a4a', 'JUDGES'), [-1.5, 0, -RW - 2.2]);
 	for (let i = 0; i < 3; i++) { tbox(k, 0.4, 0.04, 0.3, metalTex(121 + i, '#222', 1), [-2.6 + i * 1.1, 0.8, -RW - 2.2]); }
 	[[-RW - 3, 2], [RW + 3, -2], [4, RW + 3.5]].forEach(([x, z], i) => {
 		tcyl(k, 0.04, 1.5, metalTex(130, '#2a2a30', 1), [x, 0, z]);
@@ -72,7 +72,7 @@ export const useTourn = defineLocation('tourn', [1800, 0, 0], (k) => {
 		tcyl(k, 0.09, 0.2, metalTex(134, '#111', 1), [x - Math.sin(Math.atan2(-x, -z)) * -0.35, 1.6, z - Math.cos(Math.atan2(-x, -z)) * -0.35]);
 	});
 	// ограждение вокруг ринга
-	const fence = signTex('ТУРНИР · ФИНАЛ · ТУРНИР · ФИНАЛ', 6, 0.9, {bg: '#7a1e2a', fg: '#ffe0a0', seed: 7});
+	const fence = signTex('FINAL · TOURNAMENT · FINAL', 6, 0.9, {bg: '#7a1e2a', fg: '#ffe0a0', seed: 7});
 	for (let i = 0; i < 4; i++) { const yaw = (i * PI) / 2; const d = RW + 4.5; const m = new THREE.Mesh(new THREE.BoxGeometry(2 * d, 0.9, 0.08), toon('#ffffff', {map: fence})); m.position.set(Math.sin(yaw) * d, 0.45, Math.cos(yaw) * d); m.rotation.y = yaw; m.castShadow = true; k.add(m); }
 	// трибуны: 4 стороны, ярусы ступенями
 	const sm = toon('#ffffff', {map: standTex()});

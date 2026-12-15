@@ -321,7 +321,7 @@ export class Stage {
 		// poster
 		const pc = document.createElement('canvas'); pc.width = 256; pc.height = 360; const px = pc.getContext('2d')!;
 		px.fillStyle = '#f26b3a'; px.fillRect(0, 0, 256, 360); px.fillStyle = '#1b1730'; px.beginPath(); px.arc(128, 150, 78, 0, 7); px.fill(); px.strokeStyle = '#f26b3a'; px.lineWidth = 6; px.beginPath(); px.moveTo(50, 150); px.lineTo(206, 150); px.moveTo(128, 72); px.lineTo(128, 228); px.stroke();
-		px.fillStyle = '#fff'; px.font = '900 44px Montserrat'; px.textAlign = 'center'; px.fillText('ВЫШЕ', 128, 300);
+		px.fillStyle = '#fff'; px.font = '900 44px Montserrat'; px.textAlign = 'center'; px.fillText('RISE', 128, 300);
 		const pt = new THREE.CanvasTexture(pc); pt.colorSpace = THREE.SRGBColorSpace;
 		const poster = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.84), new THREE.MeshBasicMaterial({map: pt})); poster.position.set(-1.6, 1.6, -1.585); r.add(poster);
 		// chalk marks canvas on the back wall (centre x=0, from floor to 2.5m, 1px = 2.5mm)

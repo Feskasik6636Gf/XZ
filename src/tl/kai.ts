@@ -38,6 +38,7 @@ function camFace(st: Stage, c: Char, dir: number[], fov: number, T: number, shar
 }
 /** мел, который не вылезает за край кадра (x — центр надписи) */
 function ctext(st: Stage, str: string, x: number, y: number, size: number, prog: number, o: any = {}) {
+	const room = 1920 * 0.9, w0 = str.length * size * 1.22 * 0.56; if (w0 > room) size *= room / w0;   // long English words: shrink to fit
 	const s = size * 1.22, w = str.length * s * 0.56;
 	const lo = 1920 * 0.045 + w / 2, hi = 1920 * 0.955 - w / 2;
 	st.ov.chalkText(str, lo > hi ? 960 : clamp(x, lo, hi), clamp(y, 1080 * 0.055 + s * 0.6, 1080 * 0.945 - s * 0.45), size, prog, o);
@@ -95,7 +96,7 @@ const shots: Shot[] = [
 		prof(st, L, T, {...FACES.calm, look: [0.5, 0]}, {p: [-1.9, 0.7], yaw: yawTo([-1.9, 0.7], [-0.2, 4.2]), turn: [0, 0.45, 0]});
 		cam(st, l3(L.w(0.9, 1.5, 5.4), L.w(0.6, 1.45, 4.9), eIO(u)), L.w(0.1, 1.3, -0.3), 38, 0, 0, T);
 		const q = P2(st, d.headPos().toArray());
-		ctext(st, '17 лет?', clamp(q[0] + 330, 300, 1640), clamp(q[1] - 120, 160, 900), 150, eOut(pr(T, at('doctors'), 0.35)), {rot: 0.05});
+		ctext(st, '17 years?', clamp(q[0] + 330, 300, 1640), clamp(q[1] - 120, 160, 900), 150, eOut(pr(T, at('doctors'), 0.35)), {rot: 0.05});
 	}},
 	// 3 — арена, общий: герой один отрабатывает удары в каменном круге, камера поднимается
 	{a: cut('but'), f: ({st, u, T}) => {
@@ -113,8 +114,8 @@ const shots: Shot[] = [
 		const hp = c.headPos();
 		cam(st, [hp.x + 0.9, hp.y - 0.35, hp.z + lerp(2.6, 2.2, u)], [hp.x, hp.y - 0.4, hp.z], 40, 0.02, 0.01, T);
 		const hit = (t % 0.55) / 0.55; if (hit > 0.35 && hit < 0.6) st.ov.streaks(0, 0.35);
-		ctext(st, '1000 лет', 1450, 300, 190, back(pr(T, at('every') - 0.1, 0.25)), {rot: -0.05});
-		ctext(st, 'больше всех людей', 1430, 520, 120, eOut(pr(T, at('human'), 0.5)), {rot: -0.03});
+		ctext(st, '1000 years', 1450, 300, 190, back(pr(T, at('every') - 0.1, 0.25)), {rot: -0.05});
+		ctext(st, 'more than any human', 1430, 520, 120, eOut(pr(T, at('human'), 0.5)), {rot: -0.03});
 	}},
 	// 5 — бой: громила замахивается, герой уходит и отвечает
 	{a: cut('you', 3), f: ({st, t, u, T}) => {
@@ -139,7 +140,7 @@ const shots: Shot[] = [
 			const G = L.v(F0[0], AY, F0[1]);
 			st.ov.shock(G, t - 0.1, {radius: 5, life: 0.55});
 			st.ov.dust(G, t - 0.1, {radius: 1.6, size: 0.17, life: 1.0, seed: 4});
-			ctext(st, 'века', 420, 330, 230, back(pr(t, 0.3, 0.25)), {rot: 0.06});
+			ctext(st, 'centuries', 420, 330, 230, back(pr(t, 0.3, 0.25)), {rot: 0.06});
 		}
 	}},
 	// 7 — герой пропускает удар и падает
@@ -214,8 +215,8 @@ const shots: Shot[] = [
 		const c = put(st, 'you', L.w(0.4, AY, -4.8), {clip: 'Idle_Loop', ct: T, yaw: PI - 0.4 + 0.5 * eIO(pr(t, 0.6, 1.0)), face: {...FACES.calm, blink: blink(T), mouth: t > 2.2 ? 'smirk' : 'flat'}});
 		lit(c);
 		camFace(st, c, ry(-0.35, 0.03, 1, PI - 0.2).toArray(), 32, T, lerp(0.35, 0.40, u), 0, 0.3);
-		ctext(st, 'всё ещё 17', 520, 330, 170, eOut(pr(T, at('single') - 0.1, 0.4)), {rot: 0.05});
-		ctext(st, '+0 лет', 560, 560, 210, back(pr(T, at('year'), 0.25)), {rot: 0.04});
+		ctext(st, 'still 17', 520, 330, 170, eOut(pr(T, at('single') - 0.1, 0.4)), {rot: 0.05});
+		ctext(st, '+0 years', 560, 560, 210, back(pr(T, at('year'), 0.25)), {rot: 0.04});
 	}},
 	// 14 — лаборатория, утро «вчера»: герой идёт к капсуле, учёные у пультов
 	{a: cut('because'), f: ({st, t, u, T}) => {
@@ -235,7 +236,7 @@ const shots: Shot[] = [
 		const c = podHero(st, L, T, {...FACES.determined, blink: T > at('1') + 0.3 ? 1 : blink(T)});
 		lit(c);
 		cam(st, l3(L.w(-1.8, 1.7, 3.6), L.w(-1.5, 1.75, 3.0), eIO(u)), L.w(0, 1.65, -1.2), 38, 0, 0, T);
-		ctext(st, '1000 лет', 1430, 330, 190, back(pr(T, at('1') - 0.05, 0.25)), {rot: -0.05});
+		ctext(st, '1000 years', 1430, 330, 190, back(pr(T, at('1') - 0.05, 0.25)), {rot: -0.05});
 	}},
 	// 16 — капсула светится; скобка «= 1 день»
 	{a: cut('experience'), f: ({st, t, u, T}) => {
@@ -244,7 +245,7 @@ const shots: Shot[] = [
 		podHero(st, L, T, {eye: 'closed'});
 		prof(st, L, T, {...FACES.happy}, {p: [-2.2, 0.8]});
 		cam(st, l3(L.w(2.8, 1.2, 3.6), L.w(2.4, 1.3, 3.2), eIO(u)), L.w(-0.4, 1.6, -1.2), 40, 0, 0, T);
-		bracket(st, L.w(1.2, 0.7, -1.2), L.w(1.2, 3.0, -1.2), eOut(pr(T, at('in', 2), 0.45)), '= 1 день', {dx: 230, size: 150});
+		bracket(st, L.w(1.2, 0.7, -1.2), L.w(1.2, 3.0, -1.2), eOut(pr(T, at('in', 2), 0.45)), '= 1 day', {dx: 230, size: 150});
 		void t;
 	}},
 	// 17 — учёные довольны, кивают: «выйдешь сильнее»
@@ -255,7 +256,7 @@ const shots: Shot[] = [
 		doc(st, L, T, {...FACES.grin}, {clip: 'Yes', p: [0.6, 2.0], yaw: yawTo([0.6, 2.0], [-1.0, 1.6]) - 0.4});
 		cam(st, l3(L.w(-0.4, 1.55, 5.0), L.w(-0.1, 1.55, 4.6), eIO(u)), L.w(-0.2, 1.45, 1.6), 36, 0, 0, T);
 		const q = P2(st, p.headPos().toArray());
-		ctext(st, 'сильнее!', clamp(q[0] + 520, 400, 1600), 300, 200, back(pr(T, at('stronger'), 0.25)), {rot: -0.06});
+		ctext(st, 'stronger!', clamp(q[0] + 520, 400, 1600), 300, 200, back(pr(T, at('stronger'), 0.25)), {rot: -0.06});
 		void t;
 	}},
 	// 18 — тревога: экраны красные, врач в ужасе смотрит на монитор
@@ -273,7 +274,7 @@ const shots: Shot[] = [
 		const c = podHero(st, L, T, {...FACES.strain, vein: 0.4 + 0.4 * Math.sin(T * 7)});
 		const sh = 0.004 * (1 + Math.sin(T * 23));
 		camFace(st, c, [-0.2, 0.03, 1], 32, T, lerp(0.36, 0.41, u), sh, -0.3);
-		ctext(st, '1000 лет боёв', 1340, 330, 160, eOut(pr(T, at('fighting'), 0.45)), {rot: -0.04});
+		ctext(st, '1000 years of fighting', 1340, 330, 160, eOut(pr(T, at('fighting'), 0.45)), {rot: -0.04});
 		void t;
 	}},
 	// 20 — мониторы горят красным, учёные отходят; дверь начинает открываться
@@ -337,7 +338,7 @@ const shots: Shot[] = [
 		const c = put(st, 'you', L.w(hp0[0], 0, hp0[1]), {clip: Math.floor(t / 0.6) % 2 ? 'Punch_Cross' : 'Punch_Jab', ct: (t % 0.6) * 1.5, yaw: yawTo(hp0, BAGS[0]), face: {...FACES.determined, blink: 0}});
 		lit(c);
 		cam(st, l3(L.w(-4.1, 1.45, 1.4), L.w(-3.8, 1.4, 0.9), eIO(u)), L.w(-3.3, 1.2, -2.8), 38, 0, 0, T);
-		ctext(st, '17 лет', 1450, 300, 180, eOut(pr(t, 0.3, 0.4)), {rot: -0.05});
+		ctext(st, '17 years', 1450, 300, 180, eOut(pr(t, 0.3, 0.4)), {rot: -0.05});
 	}},
 	// 26 — спарринг на ринге: соперник быстрее
 	{a: cut('you', 13), f: ({st, t, u, T}) => {
@@ -346,7 +347,7 @@ const shots: Shot[] = [
 		put(st, 'rival', L.w(RR[0] + 0.1 * Math.sin(T * 5), RY0, RR[1]), {clip: 'Idle_Loop', ct: T, yaw: -PI / 2, face: {...FACES.smug, blink: blink(T)}, pre: (c) => { c.play('Idle_Loop', T, 'Crouch_Idle_Loop', 0.3, 0.35 * eIO(pr(t, 0.3, 0.3))); }});
 		lit(h);
 		cam(st, l3(L.w(5.0, 1.3, 4.3), L.w(4.6, 1.3, 3.9), eIO(u)), L.w(5.0, 1.2, 0.6), 40, 0, 0, T);
-		bracket(st, L.w(3.3, 0.2, 1.6), L.w(3.3, 1.6, 1.6), eOut(pr(T, at('talented'), 0.4)), 'почти', {dx: -170, size: 130});
+		bracket(st, L.w(3.3, 0.2, 1.6), L.w(3.3, 1.6, 1.6), eOut(pr(T, at('talented'), 0.4)), 'almost', {dx: -170, size: 130});
 	}},
 	// 27 — УДАР: соперник отправляет героя на пол; мел «не хватило»
 	{a: cut('talented', 2), f: ({st, t, T}) => {
@@ -362,7 +363,7 @@ const shots: Shot[] = [
 		const ph = impactSeq(st, t, {x: hp[0], y: hp[1], cards: 3, seed: 11, rays: 1.1});
 		if (ph !== 'card') {
 			st.ov.dust(L.v(RH[0] - 0.7, RY0, RH[1]), t - 0.3, {radius: 1.3, size: 0.15, life: 0.9, seed: 5});
-			ctext(st, 'не хватило', 470, 330, 170, eOut(pr(T, at('enough'), 0.4)), {rot: 0.05});
+			ctext(st, 'not enough', 470, 330, 170, eOut(pr(T, at('enough'), 0.4)), {rot: 0.05});
 		}
 	}},
 	// 28 — встаёт с пола: снова «17», упрямо
@@ -381,7 +382,7 @@ const shots: Shot[] = [
 		const c = put(st, 'you', L.w(2.4, 0, -4.6), {clip: Math.floor(t / 0.5) % 2 ? 'Punch_Jab' : 'Punch_Cross', ct: (t % 0.5) * 1.8, yaw: 0.25, face: {...FACES.determined, blink: 0}});
 		lit(c);
 		cam(st, l3(L.w(0.4, 1.1, -0.8), L.w(0.8, 1.2, -1.1), eIO(u)), L.w(2.4, 1.4, -5.6), 40, 0, 0, T);
-		ctext(st, 'ТОП', 520, 320, 250, back(pr(T, at('world') - 0.1, 0.25)), {rot: 0.06});
+		ctext(st, 'TOP', 520, 320, 250, back(pr(T, at('world') - 0.1, 0.25)), {rot: 0.06});
 		const a = P2(st, L.w(2.5, 2.05, -6.9)); st.ov.circle(a[0], a[1], 120, 150, eOut(pr(T, at('fighters'), 0.4)), {w: 7});
 	}},
 	// 30 — реакция: соперник бьёт быстро, герой ловит удар блоком
@@ -395,7 +396,7 @@ const shots: Shot[] = [
 		const hp = h.headPos();
 		cam(st, [hp.x - 1.1, hp.y - 0.1, hp.z + lerp(1.9, 1.6, u)], [hp.x + 0.5, hp.y - 0.15, hp.z], 38, 0, t > 0.5 ? 0.02 * Math.exp(-(t - 0.5) * 8) : 0, T);
 		if (t > 0.5) st.ov.sparks(P2(st, [hp.x + 0.4, hp.y - 0.05, hp.z]), t - 0.5, {n: 14, speed: 1200, life: 0.3});
-		ctext(st, 'реакция', 1400, 300, 170, eOut(pr(T, at('reflexes'), 0.4)), {rot: -0.05});
+		ctext(st, 'reflexes', 1400, 300, 170, eOut(pr(T, at('reflexes'), 0.4)), {rot: -0.05});
 	}},
 	// 31 — дисциплина: пробежка по двору ранним утром
 	{a: cut('incredible'), f: ({st, t, u, T}) => {
@@ -404,7 +405,7 @@ const shots: Shot[] = [
 		const c = put(st, 'you', L.w(x, 0, 3.0), {clip: 'Jog_Fwd_Loop', ct: t, yaw: PI / 2, face: {...FACES.determined, blink: blink(T)}});
 		lit(c);
 		cam(st, l3(L.w(x - 1.6, 1.1, 6.6), L.w(x - 0.6, 1.2, 6.4), u), L.w(x + 0.2, 1.1, 3.0), 38, 0, 0, T);
-		ctext(st, 'каждый день', 1380, 300, 150, eOut(pr(T, at('discipline'), 0.4)), {rot: -0.04});
+		ctext(st, 'every day', 1380, 300, 150, eOut(pr(T, at('discipline'), 0.4)), {rot: -0.04});
 	}},
 	// 32 — крупно: герой «читает» соперника, мел рисует траекторию будущего удара
 	{a: cut('and', 4), f: ({st, t, u, T}) => {
