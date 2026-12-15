@@ -51,7 +51,9 @@ export function bracket(st: Stage, a: number[], b: number[], prog: number, label
 	if (prog > 0.1) st.ov.chalk([[A[0] - 20, A[1]], [A[0] + 20, A[1]]], 1, {w, color: o.color, seed: 5});
 	if (prog > 0.95) st.ov.chalk([[B[0] - 20, B[1]], [B[0] + 20, B[1]]], 1, {w, color: o.color, seed: 7});
 	const lp = o.lp ?? 0.5;
-	stext(st, label, lerp(A[0], B[0], lp) + (o.dx ?? 120), lerp(A[1], B[1], lp) + (o.dy ?? 0), o.size ?? 96, {prog: clamp((prog - 0.45) * 2.5), color: o.color});
+	const sz = o.size ?? 96, hw = (label.length * sz * 1.22 * 0.56) / 2;   // keep the label inside the safe zone
+	const lx = clamp(lerp(A[0], B[0], lp) + (o.dx ?? 120), 1920 * 0.045 + hw, Math.max(1920 * 0.045 + hw, 1920 * 0.955 - hw));
+	stext(st, label, lx, lerp(A[1], B[1], lp) + (o.dy ?? 0), sz, {prog: clamp((prog - 0.45) * 2.5), color: o.color});
 }
 
 // ---------- world constants ----------
