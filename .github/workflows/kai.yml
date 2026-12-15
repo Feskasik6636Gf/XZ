@@ -17,6 +17,8 @@ jobs:
       parts: ${{ steps.p.outputs.parts }}
       np: ${{ steps.p.outputs.np }}
       base: ${{ steps.p.outputs.base }}
+      base2: ${{ steps.p.outputs.base2 }}
+      k: ${{ steps.p.outputs.k }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -26,7 +28,10 @@ jobs:
           echo "np=$NP" >> $GITHUB_OUTPUT
           ONLY=$(sed -n 4p .github/run.txt | tr -d '[:space:]'); BASE=$(sed -n 5p .github/run.txt | tr -d '[:space:]')
           echo "base=$BASE" >> $GITHUB_OUTPUT
-          if [ -n "$ONLY" ]; then echo "parts=[$ONLY]" >> $GITHUB_OUTPUT
+          echo "base2=$(sed -n 6p .github/run.txt | tr -d '[:space:]')" >> $GITHUB_OUTPUT
+          K=$(sed -n 7p .github/run.txt | tr -d '[:space:]'); [ -z "$K" ] && K=1; echo "k=$K" >> $GITHUB_OUTPUT
+          if [ -n "$ONLY" ] && [ "$K" -gt 1 ]; then echo "parts=$(python3 -c "import json;print(json.dumps([f'{p}.{k}' for p in [$ONLY] for k in range($K)]))")" >> $GITHUB_OUTPUT
+          elif [ -n "$ONLY" ]; then echo "parts=[$ONLY]" >> $GITHUB_OUTPUT
           else echo "parts=$(python3 -c "import json;print(json.dumps(list(range($NP))))")" >> $GITHUB_OUTPUT; fi
 
   transcribe:
@@ -99,13 +104,17 @@ jobs:
         run: |
           DUR=$(grep -oP 'export const DUR\s*=\s*\K[\d.]+' src/film/film.ts)
           N=$(python3 -c "print(round($DUR*30))")
-          NP=${{ needs.plan.outputs.np }}; P=${{ matrix.part }}; S=$(( (N + NP - 1) / NP ))
+          NP=${{ needs.plan.outputs.np }}; M=${{ matrix.part }}; P=${M%%.*}; S=$(( (N + NP - 1) / NP ))
           A=$(( P * S )); B=$(( A + S - 1 )); [ $B -ge $N ] && B=$(( N - 1 ))
+          OUTN=p$P
+          if [ "$M" != "$P" ]; then K=${{ needs.plan.outputs.k }}; SUB=${M#*.}; SS=$(( (B - A + K) / K )); BP=$B
+            A=$(( A + SUB * SS )); B=$(( A + SS - 1 )); [ $B -gt $BP ] && B=$BP; OUTN=p${P}_$SUB; P=${P}_$SUB; fi
+          echo "frames $A-$B -> $OUTN"
           A0=$(( A - 4 )); [ $A0 -lt 0 ] && A0=0
           DROP=$(( A - A0 ))
           mkdir -p out/parts
           npx remotion render src/index.ts Film out/raw.mp4 --frames=$A0-$B --muted --crf=14 --gl=swangle --concurrency=2 --timeout=600000 > out/render_$P.log 2>&1 || (tail -60 out/render_$P.log; exit 1)
-          ffmpeg -y -loglevel error -i out/raw.mp4 -vf "select=gte(n\,$DROP),setpts=PTS-STARTPTS" -c:v libx264 -crf 15 -pix_fmt yuv420p -r 30 out/parts/p$P.mp4
+          ffmpeg -y -loglevel error -i out/raw.mp4 -vf "select=gte(n\,$DROP),setpts=PTS-STARTPTS" -c:v libx264 -crf 15 -pix_fmt yuv420p -r 30 out/parts/$OUTN.mp4
           cp out/render_$P.log out/parts/
           grep -E "QA_|\[kit\]|\[cast\]|\[words\]|overlay replay" out/render_$P.log | sort | uniq -c | head -40 || true
       - uses: actions/upload-artifact@v4
@@ -120,7 +129,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: wait for base run
-        if: needs.plan.outputs.base != ''
+        if: needs.plan.outputs.base != '' && needs.plan.outputs.k == '1'
         env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
           for i in $(seq 1 100); do st=$(gh api repos/${{ github.repository }}/actions/runs/${{ needs.plan.outputs.base }}/jobs?per_page=100 --jq '[.jobs[]|select(.name|startswith("render"))|.status]|map(select(.!="completed"))|length'); echo "base renders left: $st"; [ "$st" = "0" ] && break; sleep 60; done
@@ -128,7 +137,21 @@ jobs:
         if: needs.plan.outputs.base != ''
         with: { path: out/parts, pattern: "part-*", merge-multiple: true, run-id: "${{ needs.plan.outputs.base }}", github-token: "${{ secrets.GITHUB_TOKEN }}" }
       - uses: actions/download-artifact@v4
+        if: needs.plan.outputs.base2 != ''
+        with: { path: out/parts, pattern: "part-*", merge-multiple: true, run-id: "${{ needs.plan.outputs.base2 }}", github-token: "${{ secrets.GITHUB_TOKEN }}" }
+      - uses: actions/download-artifact@v4
         with: { path: out/parts, pattern: "part-*", merge-multiple: true }
+      - name: assemble split parts
+        run: |
+          cd out/parts
+          for f in p*_0.mp4; do
+            [ -f "$f" ] || continue
+            P=${f%_0.mp4}
+            ls ${P}_*.mp4 | sort -t_ -k2 -n | sed "s/.*/file '&'/" > sl_$P.txt
+            cat sl_$P.txt
+            ffmpeg -y -loglevel error -f concat -safe 0 -i sl_$P.txt -c copy $P.mp4
+          done
+          ls
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
