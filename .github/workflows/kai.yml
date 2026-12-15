@@ -166,6 +166,7 @@ jobs:
           [ -f audio/sfx_extra.txt ] && python tools/mk.py get $(cat audio/sfx_extra.txt)
           python tools/mk.py music $(cat audio/music.txt 2>/dev/null || echo Voltaic)
       - name: join + mix + mux
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
           ffmpeg -y -loglevel error -i voice/src.mp3 -ac 1 -ar 44100 voice/narr.wav
           NP=${{ needs.plan.outputs.np }}
@@ -179,7 +180,7 @@ jobs:
           rm -f out/film_video.mp4; df -h . | tail -1
           mkdir -p out/pub; cp out/film_phone*.mp4 out/mix.txt out/measure.txt audio/mix_report.json out/pub/ 2>/dev/null || true
           cp out/sheet*.jpg out/sheets/*.jpg out/pub/ 2>/dev/null || true
-          bash .github/publish.sh final/${{ github.run_id }} out/pub/*
+          bash .github/publish.sh final/${{ github.run_id }} out/pub/* || true
           ffprobe -v error -show_entries format=duration -of csv=p=0 out/film.mp4
           ffmpeg -y -loglevel error -i out/film.mp4 -c:v libx264 -preset veryfast -crf 21 -pix_fmt yuv420p -c:a copy -movflags +faststart out/film_1080.mp4
           ls -la out out/*/ | head -60
@@ -187,4 +188,4 @@ jobs:
         if: always()
         run: |
           if [ -f out/film_1080.mp4 ]; then gh release create film-${{ github.run_id }} out/film_1080.mp4 out/film_phone*.mp4 --repo ${{ github.repository }} --target kai-film --title "film ${{ github.run_id }}" --notes "Music: Kevin MacLeod (incompetech.com), CC BY 4.0" || true; fi
-          if [ ! -d out/pub ]; then mkdir -p out/pub; cp out/film_phone*.mp4 out/mix.txt out/measure.txt audio/mix_report.json out/pub/ 2>/dev/null || true; bash .github/publish.sh final/${{ github.run_id }} out/pub/*; fi
+          mkdir -p out/pub; cp out/film_phone*.mp4 out/mix.txt out/measure.txt audio/mix_report.json out/pub/ 2>/dev/null || true; bash .github/publish.sh final/${{ github.run_id }} out/pub/*
