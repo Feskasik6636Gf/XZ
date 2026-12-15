@@ -176,12 +176,11 @@ jobs:
           python tools/check.py qa out/render_all.log || true
           python tools/mix.py | tee out/mix.txt
           python tools/render.py mux
-          python tools/check.py measure out/film.mp4 $(cat audio/holds.txt 2>/dev/null) | tee out/measure.txt || true
-          python tools/check.py sheet out/film.mp4 || true
           rm -f out/film_video.mp4; df -h . | tail -1
           mkdir -p out/pub; cp out/film_phone*.mp4 out/mix.txt out/measure.txt audio/mix_report.json out/pub/ 2>/dev/null || true
           cp out/sheet*.jpg out/sheets/*.jpg out/pub/ 2>/dev/null || true
           bash .github/publish.sh final/${{ github.run_id }} out/pub/*
+          ffprobe -v error -show_entries format=duration -of csv=p=0 out/film.mp4
           ffmpeg -y -loglevel error -i out/film.mp4 -c:v libx264 -preset veryfast -crf 21 -pix_fmt yuv420p -c:a copy -movflags +faststart out/film_1080.mp4
           ls -la out out/*/ | head -60
       - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
