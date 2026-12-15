@@ -143,6 +143,8 @@ jobs:
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with: { path: out/parts, pattern: "part-*", merge-multiple: true }
+      - name: free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h . | tail -1
       - name: assemble split parts
         run: |
           cd out/parts
@@ -169,18 +171,21 @@ jobs:
           NP=${{ needs.plan.outputs.np }}
           cd out/parts; for i in $(seq 0 $((NP-1))); do [ -f p$i.mp4 ] || { echo "MISSING p$i"; exit 1; }; echo "file 'p$i.mp4'" >> list.txt; done
           ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy ../film_video.mp4; cd ../..
+          find out/parts -name '*.mp4' -delete; df -h . | tail -1
           cat out/parts/render_*.log > out/render_all.log
           python tools/check.py qa out/render_all.log || true
           python tools/mix.py | tee out/mix.txt
           python tools/render.py mux
           python tools/check.py measure out/film.mp4 $(cat audio/holds.txt 2>/dev/null) | tee out/measure.txt || true
           python tools/check.py sheet out/film.mp4 || true
-          ffmpeg -y -loglevel error -i out/film.mp4 -c:v libx264 -preset medium -crf 21 -pix_fmt yuv420p -c:a copy -movflags +faststart out/film_1080.mp4
+          rm -f out/film_video.mp4; df -h . | tail -1
+          mkdir -p out/pub; cp out/film_phone*.mp4 out/mix.txt out/measure.txt audio/mix_report.json out/pub/ 2>/dev/null || true
+          cp out/sheet*.jpg out/sheets/*.jpg out/pub/ 2>/dev/null || true
+          bash .github/publish.sh final/${{ github.run_id }} out/pub/*
+          ffmpeg -y -loglevel error -i out/film.mp4 -c:v libx264 -preset veryfast -crf 21 -pix_fmt yuv420p -c:a copy -movflags +faststart out/film_1080.mp4
           ls -la out out/*/ | head -60
       - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         if: always()
         run: |
           if [ -f out/film_1080.mp4 ]; then gh release create film-${{ github.run_id }} out/film_1080.mp4 out/film_phone*.mp4 --repo ${{ github.repository }} --target kai-film --title "film ${{ github.run_id }}" --notes "Music: Kevin MacLeod (incompetech.com), CC BY 4.0" || true; fi
-          mkdir -p out/pub; cp out/film_phone*.mp4 out/mix.txt out/measure.txt audio/mix_report.json out/pub/ 2>/dev/null || true
-          cp out/sheet*.jpg out/sheets/*.jpg out/pub/ 2>/dev/null || true
-          bash .github/publish.sh final/${{ github.run_id }} out/pub/*
+          if [ ! -d out/pub ]; then mkdir -p out/pub; cp out/film_phone*.mp4 out/mix.txt out/measure.txt audio/mix_report.json out/pub/ 2>/dev/null || true; bash .github/publish.sh final/${{ github.run_id }} out/pub/*; fi
