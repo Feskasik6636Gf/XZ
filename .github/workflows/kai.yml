@@ -30,7 +30,8 @@ jobs:
           echo "base=$BASE" >> $GITHUB_OUTPUT
           echo "base2=$(sed -n 6p .github/run.txt | tr -d '[:space:]')" >> $GITHUB_OUTPUT
           K=$(sed -n 7p .github/run.txt | tr -d '[:space:]'); [ -z "$K" ] && K=1; echo "k=$K" >> $GITHUB_OUTPUT
-          if [ -n "$ONLY" ] && [ "$K" -gt 1 ]; then echo "parts=$(python3 -c "import json;print(json.dumps([f'{p}.{k}' for p in [$ONLY] for k in range($K)]))")" >> $GITHUB_OUTPUT
+          if [ "$ONLY" = "none" ]; then echo "parts=[]" >> $GITHUB_OUTPUT
+          elif [ -n "$ONLY" ] && [ "$K" -gt 1 ]; then echo "parts=$(python3 -c "import json;print(json.dumps([f'{p}.{k}' for p in [$ONLY] for k in range($K)]))")" >> $GITHUB_OUTPUT
           elif [ -n "$ONLY" ]; then echo "parts=[$ONLY]" >> $GITHUB_OUTPUT
           else echo "parts=$(python3 -c "import json;print(json.dumps(list(range($NP))))")" >> $GITHUB_OUTPUT; fi
 
@@ -83,7 +84,7 @@ jobs:
 
   render:
     needs: plan
-    if: needs.plan.outputs.mode == 'full'
+    if: needs.plan.outputs.mode == 'full' && needs.plan.outputs.parts != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
@@ -140,6 +141,7 @@ jobs:
         if: needs.plan.outputs.base2 != ''
         with: { path: out/parts, pattern: "part-*", merge-multiple: true, run-id: "${{ needs.plan.outputs.base2 }}", github-token: "${{ secrets.GITHUB_TOKEN }}" }
       - uses: actions/download-artifact@v4
+        continue-on-error: true
         with: { path: out/parts, pattern: "part-*", merge-multiple: true }
       - name: assemble split parts
         run: |

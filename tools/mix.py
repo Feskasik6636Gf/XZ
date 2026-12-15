@@ -306,6 +306,12 @@ def dip(g, t, a, b, depth, fa=0.04, fb=0.08):
 music = np.zeros((2, N), np.float32)
 for m in EVJ.get('music', []):
     path = A(m['file']); a = float(m.get('from', 0.0)); b = min(float(m.get('to', DUR)), DUR); L = b - a
+    if not os.path.exists(path):   # трек не скачался: берём близкий по настроению из скачанных
+        alt = {'Ether_Vox': ['Overworld', 'Hitman'], 'Movement_Proposition': ['Hitman', 'Overworld'], 'Getting_it_Done': ['Pump', 'Voltaic'],
+               'Bossa_Antigua': ['Pump', 'Overworld'], 'Rocket_Power': ['Voltaic', 'Pump']}.get(os.path.basename(path)[:-4], []) + ['Voltaic', 'Hitman', 'Overworld', 'Pump']
+        alt = [A('audio', 'music', x + '.mp3') for x in alt if os.path.exists(A('audio', 'music', x + '.mp3'))]
+        if not alt: print('нет музыки', path); continue
+        print('нет', path, '-> замена', alt[0]); path = alt[0]; m = {**m, 'offset': None}
     off = m.get('offset')
     if off is None:
         try:

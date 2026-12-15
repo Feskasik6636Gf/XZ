@@ -12,7 +12,7 @@
 transition, cinematic, crowd, laugh, wind, city, ambience, footsteps, sport, basketball, water, glass, wood, metal,
 cartoon, magic, boom, explosion, gasp, applause, door, car, nature, birds, rain, school, kitchen, office ...
 """
-import os, re, sys, urllib.request
+import os, re, sys, urllib.request, urllib.parse
 
 sys.stdout.reconfigure(encoding='utf-8', line_buffering=True)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -72,8 +72,11 @@ def main():
         for n in a[1:]:
             out = os.path.join(MUS, n + '.mp3')
             if os.path.exists(out): print('есть', n); continue
-            try: data = get(f'https://incompetech.com/music/royalty-free/mp3-royaltyfree/{n}.mp3')
-            except Exception as e: print('НЕ СКАЧАЛОСЬ', n, e); continue
+            data = None
+            for nm in dict.fromkeys([n, n.replace('_', ' ')]):
+                try: data = get('https://incompetech.com/music/royalty-free/mp3-royaltyfree/' + urllib.parse.quote(nm) + '.mp3'); break
+                except Exception as e: print('НЕ СКАЧАЛОСЬ', nm, e)
+            if data is None: continue
             open(out, 'wb').write(data)
             open(os.path.join(MUS, 'sources.tsv'), 'a', encoding='utf-8').write(
                 f'{n}.mp3\t{n.replace("_", " ")} — Kevin MacLeod (incompetech.com)\tCC BY 4.0\thttps://incompetech.com/\n')
