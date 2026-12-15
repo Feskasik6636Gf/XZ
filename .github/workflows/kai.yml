@@ -5,6 +5,7 @@ on:
     paths: [".github/run.txt"]
 permissions:
   contents: write
+  actions: read
 concurrency: { group: kai-film, cancel-in-progress: false }
 env:
   DEPS: libnss3 libdbus-1-3 libatk1.0-0 libgbm1 libasound2t64 libxrandr2 libxkbcommon0 libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2t64 ffmpeg
@@ -15,6 +16,7 @@ jobs:
       mode: ${{ steps.p.outputs.mode }}
       parts: ${{ steps.p.outputs.parts }}
       np: ${{ steps.p.outputs.np }}
+      base: ${{ steps.p.outputs.base }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -22,7 +24,10 @@ jobs:
           echo "mode=$(sed -n 1p .github/run.txt | tr -d '[:space:]')" >> $GITHUB_OUTPUT
           NP=$(sed -n 3p .github/run.txt | tr -d '[:space:]'); [ -z "$NP" ] && NP=8
           echo "np=$NP" >> $GITHUB_OUTPUT
-          echo "parts=$(python3 -c "import json;print(json.dumps(list(range($NP))))")" >> $GITHUB_OUTPUT
+          ONLY=$(sed -n 4p .github/run.txt | tr -d '[:space:]'); BASE=$(sed -n 5p .github/run.txt | tr -d '[:space:]')
+          echo "base=$BASE" >> $GITHUB_OUTPUT
+          if [ -n "$ONLY" ]; then echo "parts=[$ONLY]" >> $GITHUB_OUTPUT
+          else echo "parts=$(python3 -c "import json;print(json.dumps(list(range($NP))))")" >> $GITHUB_OUTPUT; fi
 
   transcribe:
     needs: plan
@@ -114,6 +119,9 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        if: needs.plan.outputs.base != ''
+        with: { path: out/parts, pattern: "part-*", merge-multiple: true, run-id: "${{ needs.plan.outputs.base }}", github-token: "${{ secrets.GITHUB_TOKEN }}" }
       - uses: actions/download-artifact@v4
         with: { path: out/parts, pattern: "part-*", merge-multiple: true }
       - uses: actions/setup-python@v5
