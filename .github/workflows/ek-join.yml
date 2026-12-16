@@ -36,7 +36,7 @@ jobs:
           python tools/render.py mux
           python tools/check.py measure out/film.mp4 > out/measure.txt 2>&1; echo "measure exit $?" >> out/measure.txt; cat out/measure.txt
           python tools/review.py pack out/film.mp4 || true
-          ffmpeg -y -loglevel error -i out/film.mp4 -c:v libx264 -preset slow -crf 19 -pix_fmt yuv420p -c:a copy -movflags +faststart out/film_1080.mp4
+          ffmpeg -y -loglevel error -i out/film.mp4 -c:v libx264 -preset slow -crf 21 -maxrate 10M -bufsize 20M -pix_fmt yuv420p -c:a copy -movflags +faststart out/film_1080.mp4
           ls -la out review/* | head -40
       - if: always()
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
