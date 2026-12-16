@@ -23,14 +23,15 @@ jobs:
         with: { path: film/out/parts, pattern: "part-*", merge-multiple: true, run-id: "${{ steps.p.outputs.r2 }}", github-token: "${{ secrets.GITHUB_TOKEN }}" }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: sudo apt-get install -y -q --no-install-recommends ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
       - run: pip install -q numpy scipy soundfile librosa pillow
       - name: join + mux + checks
         run: |
+          set +e
           git fetch -q --depth 1 origin echo-kai-out && git show origin/echo-kai-out:audio/latest/mix.wav > audio/mix.wav && ls -la audio/mix.wav
           cd out/parts; for i in 0 1 2 3 4 5; do [ -f p$i.mp4 ] || { echo "MISSING p$i"; exit 1; }; echo "file 'p$i.mp4'" >> list.txt; done
           ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy ../film_video.mp4; cd ../..
-          cat out/parts/render_*.log > out/render_all.log
+          cat out/parts/render_*.log > out/render_all.log; grep -ohE '(QA_[A-Z]+|\[cast\]|\[words\])[^"]{0,200}' out/render_all.log | sort | uniq > out/qa_full.txt; wc -l out/qa_full.txt
           python tools/check.py qa out/render_all.log > out/qa.txt 2>&1; echo "qa exit $?" >> out/qa.txt; tail -30 out/qa.txt
           python tools/render.py mux
           python tools/check.py measure out/film.mp4 > out/measure.txt 2>&1; echo "measure exit $?" >> out/measure.txt; cat out/measure.txt
@@ -41,6 +42,6 @@ jobs:
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         working-directory: .
         run: |
-          mkdir -p pub; cp film/out/film_1080.mp4 film/out/film_phone.mp4 film/out/qa.txt film/out/measure.txt pub/ 2>/dev/null || true
+          mkdir -p pub; cp film/out/film_1080.mp4 film/out/film_phone.mp4 film/out/qa.txt film/out/qa_full.txt film/out/measure.txt pub/ 2>/dev/null || true
           cp -r film/review pub/ 2>/dev/null || true
           bash .github/publish.sh film/latest pub/*
