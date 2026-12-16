@@ -1,0 +1,54 @@
+LANG en 0.999
+[   0.00-   4.22]  You're halfway across a bridge when a thousand copies of you come screaming out of the fog.
+[   4.58-   6.44]  One of them has a broken front tooth.
+[   6.64-   8.08]  One's dressed as a hot dog.
+[   8.28-  10.72]  The one in the hospital gown is gaining on you.
+[  10.80-  14.54]  And the skinny kid in the yellow shirt, the slowest runner you've ever been,
+[  14.68-  17.06]  is about to cost you a million dollars.
+[  17.64-  22.06]  Five years ago, that kid walks into a shoe store with $11 and a coupon.
+[  22.44-  23.76]  How much for the yellow ones?
+[  24.04-  25.12]  Those are the boxes.
+[  25.80-  26.40]  You're 15.
+[  26.72-  28.26]  Tomorrow is the school mile.
+[  28.26-  31.58]  Last year, the gym teacher sent somebody back to look for you.
+[  31.66-  33.22]  This year, you've got a plan.
+[  33.48-  35.08]  You take the money down to the river,
+[  35.16-  39.54]  where a company called Echo has just built the most expensive running trail on Earth.
+[  40.02-  44.42]  Five kilometers of black rubber, lined on both sides with little glass posts.
+[  44.78-  47.58]  Run between them once, and the trail remembers you.
+[  47.74-  49.92]  Come back tomorrow, and you can race yourself.
+[  50.28-  51.34]  First run's free.
+[  51.52-  53.80]  You put your $11 back in your sock.
+[  54.04-  57.98]  At the starting line, a woman in a silver jacket is trying to get a bunch of reporters
+[  57.98-  58.24]  to come and help her.
+[  58.26-  59.54]  She has to look at an enormous check.
+[  60.02-  62.60]  Everybody's looking at the dog that just ran through the ribbon.
+[  62.78-  66.06]  Five years from today, we're opening this course for one race.
+[  66.38-  71.44]  Anybody who runs here every single day until then gets a shot at a million dollars.
+[  72.02-  73.72]  Somebody asks who you have to beat.
+[  73.98-  75.18]  She points at you.
+[  75.90-  76.70]  You look behind you.
+[  77.06-  77.62]  Yourself.
+[  77.72-  80.30]  The fastest version of you we can build.
+[  80.80-  81.74]  Five kilometers.
+[  82.08-  84.24]  Fifty sections of a hundred meters each.
+[  84.52-  87.22]  Echo takes your fastest time through each section,
+[  87.36-  88.24]  from any day to any minute.
+[  88.24-  89.12]  You can play in those five years,
+[  89.22-  92.16]  and stitches them together into one perfect run.
+[  92.38-  93.88]  Beat it, and the money's yours.
+[  94.44-  96.80]  Your older sister June does the math on her phone.
+[  97.14-  98.96]  If you win, we can get a house.
+[  99.20- 100.04]  With a yard?
+[ 100.30- 102.16]  With a bathroom door that closes.
+[ 102.62- 104.58]  Does the clock start when I cross the line?
+[ 104.84- 106.12]  When the gun goes off.
+[ 106.24- 107.24]  Eyes forward, kid.
+[ 107.58- 108.52]  You sign up.
+[ 108.64- 113.12]  The local news gets a beautiful shot of you taking off down the river in your yellow school shirt.
+[ 113.40- 116.56]  For about eight seconds, you're the fastest kid in the city.
+[ 116.96- 118.14]  Then the $11.
+[ 118.24- 119.82]  Start working their way under your heel.
+[ 120.16- 124.56]  You make it to the first glass post, bend over, and throw up in a flower bed.
+[ 124.88- 127.70]  A little girl watering the flowers moves on to the next one.
+[ 127.94- 128.98]  You walk the rest of the way.
