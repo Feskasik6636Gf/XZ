@@ -1,0 +1,277 @@
+{
+ "dur": 63.3,
+ "voice": {
+  "file": "voice/narr.wav",
+  "raw": true
+ },
+ "music": [
+  {
+   "file": "audio/music/Voltaic.mp3",
+   "from": 0,
+   "to": 17.55,
+   "dips": [
+    [
+     4.0,
+     4.25,
+     0.0
+    ],
+    [
+     16.9,
+     17.1,
+     0.0
+    ]
+   ],
+   "fade_out": 0.3
+  },
+  {
+   "file": "audio/music/Funkorama.mp3",
+   "from": 17.6,
+   "to": 63.3,
+   "dips": [
+    [
+     25.4,
+     25.6,
+     0.0
+    ],
+    [
+     33.1,
+     33.3,
+     0.0
+    ],
+    [
+     62.4,
+     62.62,
+     0.0
+    ]
+   ],
+   "fade_out": 0.6
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.45,
+   "name": "gulls",
+   "cls": "soft",
+   "d": -2,
+   "pan": -0.4,
+   "maxd": 2.5,
+   "why": "чайки срываются с троса"
+  },
+  {
+   "t": 1.9,
+   "name": "stampede",
+   "cls": "soft",
+   "maxd": 2.3,
+   "why": "гул тысячи ног из тумана"
+  },
+  {
+   "t": 4.25,
+   "name": "big_impact",
+   "cls": "hit",
+   "align": "peak",
+   "pre": 0.02,
+   "maxd": 1.2,
+   "tail": 0.6,
+   "why": "копии вылетают из тумана (кадр-удар)"
+  },
+  {
+   "t": 6.55,
+   "name": "whoosh",
+   "cls": "soft",
+   "maxd": 0.6,
+   "why": "проезд вбок к хот-догу"
+  },
+  {
+   "t": 7.5,
+   "name": "gulls",
+   "cls": "soft",
+   "d": -3,
+   "pan": 0.5,
+   "start": 1.0,
+   "maxd": 1.2,
+   "why": "чайка пикирует на горчицу"
+  },
+  {
+   "t": 9.2,
+   "name": "iv_rattle",
+   "cls": "soft",
+   "maxd": 1.6,
+   "why": "капельница гремит колёсиками"
+  },
+  {
+   "t": 11.75,
+   "name": "stumble",
+   "cls": "soft",
+   "maxd": 0.9,
+   "why": "подросток спотыкается о шнурок"
+  },
+  {
+   "t": 16.25,
+   "name": "ka_ching",
+   "cls": "mid",
+   "d": -2,
+   "maxd": 1.2,
+   "why": "миллион долларов"
+  },
+  {
+   "t": 17.08,
+   "name": "big_impact",
+   "cls": "hit",
+   "align": "peak",
+   "pre": 0.02,
+   "maxd": 0.5,
+   "tail": 0.4,
+   "why": "удар на «dollars»"
+  },
+  {
+   "t": 17.35,
+   "name": "rewind",
+   "cls": "mid",
+   "maxd": 0.7,
+   "why": "перемотка на 5 лет назад"
+  },
+  {
+   "t": 19.3,
+   "name": "door_bell",
+   "cls": "soft",
+   "maxd": 1.4,
+   "why": "колокольчик на двери магазина"
+  },
+  {
+   "t": 20.48,
+   "name": "money_slap",
+   "cls": "mid",
+   "maxd": 0.5,
+   "why": "деньги шлёпаются на прилавок"
+  },
+  {
+   "t": 25.6,
+   "name": "box_thud",
+   "cls": "hit",
+   "maxd": 0.6,
+   "why": "коробка падает с горки"
+  },
+  {
+   "t": 26.9,
+   "name": "whistle",
+   "cls": "soft",
+   "maxd": 1.0,
+   "why": "свисток физрука"
+  },
+  {
+   "t": 33.28,
+   "name": "stamp",
+   "cls": "hit",
+   "maxd": 0.4,
+   "why": "ПЛАН"
+  },
+  {
+   "t": 34.3,
+   "name": "pigeons",
+   "cls": "soft",
+   "maxd": 1.6,
+   "why": "чайки взлетают у лестницы"
+  },
+  {
+   "t": 39.58,
+   "name": "ka_ching",
+   "cls": "mid",
+   "maxd": 0.6,
+   "why": "самая дорогая трасса"
+  },
+  {
+   "t": 44.45,
+   "name": "glass_chime",
+   "cls": "soft",
+   "maxd": 1.0,
+   "why": "стеклянные столбики"
+  },
+  {
+   "t": 46.55,
+   "name": "shimmer",
+   "cls": "soft",
+   "maxd": 1.4,
+   "why": "трасса запоминает — появляется эхо"
+  },
+  {
+   "t": 49.95,
+   "name": "sparkle",
+   "cls": "mid",
+   "maxd": 0.5,
+   "why": "FIRST RUN FREE"
+  },
+  {
+   "t": 59.58,
+   "name": "shutter",
+   "cls": "mid",
+   "maxd": 0.45,
+   "why": "вспышки репортёров у чека"
+  },
+  {
+   "t": 61.0,
+   "name": "dog_bark",
+   "cls": "soft",
+   "maxd": 0.6,
+   "why": "собака лает"
+  },
+  {
+   "t": 62.64,
+   "name": "ribbon_tear",
+   "cls": "hit",
+   "maxd": 0.6,
+   "tail": 0.5,
+   "why": "собака рвёт ленту"
+  },
+  {
+   "t": 62.9,
+   "name": "dog_bark",
+   "cls": "mid",
+   "maxd": 0.5,
+   "why": "довольный лай"
+  }
+ ],
+ "amb": [
+  [
+   0,
+   "wind"
+  ],
+  [
+   17.6,
+   "shop"
+  ],
+  [
+   26.65,
+   "crowd"
+  ],
+  [
+   33.4,
+   "river"
+  ],
+  [
+   54.0,
+   "crowd"
+  ]
+ ],
+ "amb_src": {
+  "wind": [
+   "amb_wind",
+   3000,
+   0.0
+  ],
+  "shop": [
+   "amb_shop",
+   4000,
+   0.0
+  ],
+  "crowd": [
+   "amb_crowd",
+   4000,
+   0.0
+  ],
+  "river": [
+   "amb_river",
+   5000,
+   0.0
+  ]
+ }
+}

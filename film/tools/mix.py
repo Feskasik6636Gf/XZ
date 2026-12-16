@@ -297,7 +297,8 @@ for ln in EVJ.get('lines', []):
     put(voice, fade(load(A(ln['file']))), float(ln['t']), float(ln.get('db', 0.0)))
 voice *= 0.92 / max(1e-6, np.abs(voice).max())
 SIB0 = sib_stats(voice)
-voice = tone(voice); voice, CGR = compress(voice); voice, DGR = deess_mb(voice); voice, NCLK = declick(voice, passes=4)
+if VJ.get('raw'): CGR = DGR = 0.0; NCLK = 0   # своя озвучка автора: без обработки, только уровень
+else: voice = tone(voice); voice, CGR = compress(voice); voice, DGR = deess_mb(voice); voice, NCLK = declick(voice, passes=4)
 voice *= 0.92 / max(1e-6, np.abs(voice).max())
 
 # ---------- музыка ----------
@@ -468,7 +469,7 @@ fx = fx + amb
 for _ in range(2):
     dg = MIX_TARGET + 0.2 - lufs(voice + music + fx)
     vg *= 10 ** (dg / 20); voice, vgr = limiter(voice_raw * vg, -1.5, 0.005, 0.08)
-    voice, NCLK2 = declick(voice, passes=3)
+    voice, NCLK2 = (voice, 0) if VJ.get('raw') else declick(voice, passes=3)
     music *= 10 ** (dg / 20); fx *= 10 ** (dg / 20); amb *= 10 ** (dg / 20)
 mix = voice + music + fx
 out_mix, mgr = limiter(mix, -1.3, 0.005, 0.12)

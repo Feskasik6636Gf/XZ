@@ -12,7 +12,7 @@ import {impactSeq} from '../engine/fx';
 import {useBridge} from '../film/sets/bridge';
 import {hotdog, ivPole, fogCrowd, gull} from '../film/props';
 import {keepHead} from '../kit/frame';
-import {at, cut} from '../kit/words';
+import {at, cut, end} from '../kit/words';
 
 type L = ReturnType<typeof useBridge>;
 const PI = Math.PI;
@@ -95,7 +95,7 @@ const shots: Shot[] = [
 		copies(st, L, T, {faces: {eTooth: {...FACES.angry, mouth: 'shout', jaw: 1}}});
 		const zc = copyZ('eGown', T);
 		cam(st, L.w(0.9, 0.32, zc + lerp(5.2, 3.4, u)), L.w(0.2, 1.3, zc - 4), 50, 0.04, 0.03 * clamp(t * 2), T);
-		const hit = at('screaming') - (T - t) + 0.1;
+		const hit = end('fog') + 0.03 - (T - t);
 		const G = L.v(0.4, 0, zc + 0.5);
 		st.ov.dust(G, t - 0.1, {n: 22, radius: 2.4, size: 0.22, life: 1.3, seed: 6, rise: 0.4, color: '#f2d6d6'});
 		st.ov.debris(G, t - hit, {n: 10, speed: 3, up: 2.5, size: 0.06, seed: 3, color: '#6a6478'});
@@ -176,7 +176,7 @@ const shots: Shot[] = [
 		keepHead(st, c, 0.08);
 		const pm = eOut(pr(T, at('million') - 0.05, 0.35));
 		stext(st, '$1,000,000', 1380, 300, 140, {prog: pm, rot: -0.06, color: '#ffe25a'});
-		const hit = at('dollars') + 0.25 - (T - t);
+		const hit = end('dollars') + 0.04 - (T - t);
 		impactSeq(st, t - hit, {x: 1380, y: 300, cards: 2, seed: 8});
 		void wline; void wtext; void THREE;
 	}},

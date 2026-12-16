@@ -11,7 +11,7 @@ import {impactSeq} from '../engine/fx';
 import {useTrail, TL} from '../film/sets/trail';
 import {cash, dog, gull} from '../film/props';
 import {keepHead} from '../kit/frame';
-import {at, cut} from '../kit/words';
+import {at, cut, end} from '../kit/words';
 
 type L = ReturnType<typeof useTrail>;
 const PI = Math.PI;
@@ -237,7 +237,7 @@ const shots: Shot[] = [
 	{a: at('dog', 2) - 0.15, in: 'whipR', f: ({st, t, u, T}) => {
 		st.lightShot('overcast_break', {...SUN, az: -70, focus: V(1600, 0, 0)});
 		const L = useT(st, T);
-		const tb = at('through') + 0.15;
+		const tb = end('ribbon') + 0.02;
 		const dx = TL.startX + 0.4 + (T - tb) * 7.5;
 		dog(st, L.w(dx, 0, 0.1), 0, T, 1, {s: 1.25});
 		const rL = (L.parts as any).ribL as THREE.Mesh, rR = (L.parts as any).ribR as THREE.Mesh;
