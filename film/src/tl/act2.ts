@@ -136,7 +136,7 @@ const shots: Shot[] = [
 		st.lightShot('overcast_back', {az: 130, focus: V(1400, 0, 0)});
 		const L = useTrack(st, T);
 		put(st, 'mate1', L.w(2.5, Math.abs(Math.sin(T * 6)) * 0.08, -1.0), {clip: 'Jog_Fwd_Loop', ct: T * 0.6, yaw: -PI / 2 + 0.3, face: FACES.happy});
-		put(st, 'mate2', L.w(3.4, 0, 1.6), {clip: 'Idle_Loop', ct: T, yaw: -PI / 2 - 0.4, face: {...FACES.grin}, pre: (c: any) => { c.arm('L', ry(0.2, 1, 0.1, 0)); c.arm('R', ry(-0.2, 1, 0.1, 0)); }});
+		put(st, 'mate2', L.w(3.4, 0, 1.6), {clip: 'Idle_Loop', ct: T, yaw: -PI / 2 - 0.4, face: {...FACES.grin}, pre: (c: any) => { const yw = -PI / 2 - 0.4; c.arm('L', ry(0.55, 0.8, 0.15, yw)); c.arm('R', ry(-0.55, 0.8, 0.15, yw)); }});
 		put(st, 'kid', L.w(6.0, 0, 0.4), {clip: 'Idle_Loop', ct: T, yaw: -PI / 2, face: {...FACES.worried, sweat: 2, wobT: T}});
 		cam(st, L.w(lerp(13, 12, eIO(u)), lerp(2.2, 2.6, u), 4.5), L.w(0, 2.2, 0), 46, 0, 0, T);
 	}},

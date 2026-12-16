@@ -30,6 +30,7 @@ export const RIM_Y = 3.05;
 export const BLD = {x: 0, z: 27.5, floors: 12, floorH: 3.016, h: 36.2, depth: 5.8, width: 10.3};
 export const ROOM = {x: 400, z: 0};
 
+export const FILM_GRADE = {expo: 0.8, sat: 1.18, lift: 0.08, setSat: 0.82};
 export class Stage {
 	scene = new THREE.Scene();
 	cam = new THREE.PerspectiveCamera(35, W / H, 0.1, 1500);
@@ -200,6 +201,10 @@ export class Stage {
 		if (p.expo !== undefined) post.expo = (post.expo ?? 1) * p.expo;
 		if (p.split !== undefined) post.split = (post.split ?? 1) * p.split;
 		if (p.vig !== undefined) post.vig = p.vig;
+		// r2 film grade (Echo Kai): the overcast/day moods measured V 0.64 / S 0.22 against the 0.50 / 0.28 bar -> darker, richer
+		post.expo = (post.expo ?? 1) * FILM_GRADE.expo; post.gradeSat = (post.gradeSat ?? 1) * FILM_GRADE.sat;
+		if ((post.setLift ?? -1) < 0) post.setLift = FILM_GRADE.lift;
+		post.setSat = Math.max((post.setSat ?? -1) < 0 ? 0.6 : post.setSat!, FILM_GRADE.setSat);
 		// gobo: the shot's own st.gobo() wins; otherwise the preset's
 		if (p.gobo && p.gobo !== 'none' && !this.goboReq) this.goboReq = {on: true, kind: p.gobo, k: p.goboK, scale: p.goboScale, floor: p.goboFloor, radius: p.goboR};
 		else if (p.gobo === 'none' && !this.goboReq) this.goboReq = {on: false};

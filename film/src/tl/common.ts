@@ -16,7 +16,10 @@ export const ry = (x: number, y: number, z: number, yaw: number) => V(x, y, z).a
 export const gauss = (x: number, s: number) => Math.exp(-(x * x) / (s * s));
 export function cam(st: Stage, p: number[], l: number[], fov = 35, roll = 0, sh = 0, T = 0) {
 	const sx = sh ? Math.sin(T * 61) * sh : 0, sy = sh ? Math.cos(T * 47) * sh : 0;
-	st.camera(V(p[0] + sx, p[1] + sy, p[2]), V(l[0] + sx * 0.4, l[1] + sy * 0.4, l[2]), fov, roll);
+	// r2: slow handheld float on every shot (no frozen frames, livelier image); amplitude follows distance and lens
+	const d = Math.hypot(p[0] - l[0], p[1] - l[1], p[2] - l[2]), k = 0.007 * d * Math.min(1, 40 / Math.max(fov, 8));
+	const hx = (Math.sin(T * 0.83) + 0.45 * Math.sin(T * 2.17 + 1.3)) * k, hy = (Math.sin(T * 1.07 + 0.7) + 0.4 * Math.sin(T * 2.71)) * k * 0.6, hz = Math.sin(T * 0.61 + 2.1) * k * 0.8;
+	st.camera(V(p[0] + sx + hx, p[1] + sy + hy, p[2] + hz), V(l[0] + sx * 0.4 + hx * 0.25, l[1] + sy * 0.4 + hy * 0.25, l[2] + hz * 0.25), fov, roll);
 }
 export type PO = {clip?: string; ct?: number; yaw?: number; s?: number; wide?: number; face?: Partial<Face>; head?: number; turn?: number[]; pre?: (c: Char) => void; rx?: number};
 export function put(st: Stage, id: string, p: number[], o: PO = {}) {

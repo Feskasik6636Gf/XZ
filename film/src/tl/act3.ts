@@ -47,7 +47,7 @@ function echo(st: Stage, L: L, T: number, face: any = FACES.smug) {
 	return put(st, 'joggerE', L.w(x, 0, 0.5), {clip: 'Jog_Fwd_Loop', ct: (x - J0) / 3 + 0.3, yaw: PI / 2, face});
 }
 // старт: сцена с женщиной в серебряной куртке, репортёры, чек
-const REP: [string, number, number, number, string][] = [['rep1', -6.1, -1.3, PI - 0.15, 'Consume'], ['rep2', -4.6, -0.7, PI + 0.1, 'Idle_TalkingPhone_Loop'], ['rep3', -3.2, -1.5, PI + 0.35, 'Idle_Loop']];
+const REP: [string, number, number, number, string][] = [['rep1', -6.1, -1.3, PI - 0.15, 'Idle_Talking_Loop'], ['rep2', -4.6, -0.7, PI + 0.1, 'Idle_TalkingPhone_Loop'], ['rep3', -3.2, -1.5, PI + 0.35, 'Idle_Loop']];
 function reporters(st: Stage, L: L, T: number, look = 0) {
 	REP.forEach(([id, x, z, yaw, clip], i) => {
 		const f: any = look > 0 ? {...FACES.shocked, eye: 'wide', mouth: 'o', jaw: 0.4, look: [-0.6, 0]} :
