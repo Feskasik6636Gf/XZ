@@ -23,37 +23,13 @@
  "fx_max_vs_voice_db": -13.1,
  "fx_under_speech_min_db": 17.5,
  "amb_max_vs_voice_db": -37.3,
- "amb_onsets": [
-  31.5
- ],
- "sibilance": 0.059,
- "clicks": 10,
- "click_times": [
-  29.44,
-  41.32,
-  42.51,
-  43.7,
-  44.88,
-  46.07,
-  53.5,
-  55.58,
-  56.77,
-  57.95
- ],
+ "amb_onsets": [],
+ "sibilance": 0.053,
+ "clicks": 0,
+ "click_times": [],
  "click_src": {
   "voice": [],
-  "music": [
-   9.5,
-   29.44,
-   41.32,
-   42.51,
-   43.7,
-   43.99,
-   44.88,
-   46.07,
-   50.83,
-   52.01
-  ],
+  "music": [],
   "fx": [
    2.22,
    2.27,
