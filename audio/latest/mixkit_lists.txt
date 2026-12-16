@@ -1,0 +1,676 @@
+== birds 36
+17 Little birds singing in the trees 0:08
+2472 Morning birds 3:29
+1210 Forest birds ambience 2:31
+1185 Sea waves with birds loop 0:38
+746 Cartoon dazzle hit and birds 0:01
+2473 Birds chirping near the river 1:30
+1232 Running through the forest 0:14
+1212 Forest birds singing 0:02
+20 Flock of wild geese 0:05
+61 Natural ambience with flowing water and birds 0:48
+2434 Birds in the jungle 1:00
+1238 Windy humming forest with birds 2:05
+1216 River in the forest with birds 1:35
+27 Tropical bird squeak 0:01
+2470 Short rooster crowing 0:02
+2467 Morning birds singing 2:00
+1213 European forest ambience 2:41
+2466 Owl in a forest 1:30
+23 Little bird calling chirp 0:01
+2464 Morning sound in a garden 1:50
+2458 Atmosphere of a river at sunrise 1:00
+7 Farm animals in the morning 0:44
+2432 Bird singing and flapping wings 0:03
+2932 Urban park and traffic 1:49
+2453 Sounds of the river and birds 1:00
+1277 Hawk call squawk 0:02
+2431 Rain in the jungle and birds 0:30
+2697 Fly wings movement 0:05
+67 Melodic songbird chirp 0:01
+62 Wild raven bird calling 0:01
+1235 Forest with birds singing 1:38
+2433 Birds chirping in the jungle 0:06
+1241 Forest ambience with croaking frogs 1:53
+1239 Birds in forest loop 0:54
+2392 Jungle rain and birds 1:20
+70 Big wild Eagle calling 0:01
+== crowd 36
+424 Crowd laugh 0:04
+478 Ending show audience clapping 0:24
+444 Restaurant crowd talking ambience 2:00
+462 Huge crowd cheering victory 0:10
+429 Laughing teenagers 0:11
+476 Conference audience clapping strongly 0:08
+364 Big crowd talking loop 0:59
+610 Cheering crowd loud whistle 0:14
+3022 Stadium joy shouting crowd 0:15
+368 People in fair ambience and laughter 0:15
+460 Big crowd laughing 0:07
+461 Big army crowd marching 0:08
+459 Male crowd cheering short 0:04
+502 Auditorium moderate applause and cheering 0:17
+360 Very crowded pub or party loop 0:36
+485 Medium size crowd applause 0:11
+432 Reporters crowd and camera flashes 0:16
+423 Small man crowd laughing 0:08
+437 Small crowd ovation 0:06
+363 Stadium chaotic loud applause, drums and chants 0:17
+361 City downtown crowd ambience 2:00
+477 End of show clapping crowd 0:08
+458 Angry male crowd ambience 0:31
+2111 Crowd at the stadium 0:05
+531 Birthday crowd party cheer 0:05
+377 Shopping center crowd 0:28
+354 Audience light applause 0:05
+438 Crowd chanting at stadium 0:11
+504 Rhythmic applause and cheering 0:14
+376 Rioting Crowd 0:43
+506 Classroom long applause and whistle 0:19
+453 Hotel lobby with dining area ambience 0:46
+2110 Crowd yelling at stadium 0:06
+469 People moaning sadly 0:43
+1573 Busy crowd at airport terminal estation 1:06
+442 Crowd clapping 0:10
+== footsteps 35
+532 Footsteps on tall grass 0:23
+542 Footsteps on heels on the pavement 0:05
+1232 Running through the forest 0:14
+375 Street ambience with walking people 0:47
+1230 Footsteps in the forest ground 0:34
+543 Footsteps in a tunnel loop 0:08
+1269 Walking on stones loop 0:15
+1274 Crunchy road fast walking loop 0:23
+539 Footsteps on the snow 0:10
+534 Footsteps on mattress loop 0:26
+461 Big army crowd marching 0:08
+1222 Walking through dry forest leaves 0:31
+1236 Man running in the forest 0:11
+1270 Footsteps on stones loop 0:29
+535 Crunchy footsteps loop 0:09
+533 Footsteps in woods loop 0:24
+536 Footsteps in a muddy puddle 0:03
+1921 Walking on grass 0:14
+3127 Rock golem walking 0:09
+537 Footsteps in deep mud 0:31
+1974 Giant monster footstep 0:03
+37 Cartoon insect running fast 0:01
+1920 Grass step 0:01
+365 Hotel lobby crowd ambience and footsteps 0:16
+540 Footsteps through the wastelands 0:17
+1214 Walking in the forest 0:28
+538 Footsteps on frozen ground 0:12
+1922 Heavy grass step 0:01
+1975 Monster footstep 0:03
+1417 Robot step 0:01
+1231 Walking in the forest with birds 0:16
+630 Small military parade marching troops 0:45
+2711 Bus station environment 0:22
+541 Footsteps on hay loop 0:22
+507 Concert hall stomping applause 0:16
+== metal 36
+833 Metal hammer hit 0:01
+2858 Gear metallic lock sound 0:01
+2160 Metallic sword strike 0:01
+2857 Gear fast lock tap 0:01
+201 Prison metal door close 0:01
+2183 Glass hitting a metal 0:01
+2980 Factory metal hard hit 0:01
+2795 Heavy sword smashes metal 0:01
+835 Metal tool drop 0:01
+3117 Mechanical technology movements 0:02
+200 Industrial metal sliding door 0:02
+3158 Thin metal plate drop 0:01
+2958 Collapsing structure 0:05
+1265 Heavy rain over metal roof 1:53
+2799 Metallic sword scrape 0:01
+2669 Short sci-fi swell 0:02
+2856 Gear lock sound 0:01
+2789 Samurai Sword Impact 0:01
+2345 Magic spell mystery whoosh 0:05
+2839 Dropping keys in the floor 0:01
+783 Submarine metal impact 0:08
+2766 Medieval metal sword blade 0:01
+2609 Whoosh resonating metallic hit 0:03
+820 Metal tool falling 0:01
+2544 Metal button radio ping 0:01
+2177 Metal grill quick hit 0:01
+831 Metal tools search 0:25
+2794 Heavy sword hit 0:01
+2838 Keys moving and clicking 0:01
+1534 Metallic door sliding 0:02
+389 Falling empty can 0:01
+2774 Axe hits to a plate 0:01
+752 Falling on metal roof 0:01
+1306 Cinematic water metal hit 0:04
+2798 Fantasy sword slide 0:01
+2124 Golf shot breaking the air 0:01
+== cash-register 0
+== money 14
+1993 Clinking coins 0:01
+1999 Gold coin prize 0:01
+2841 Atm cash machine key press 0:01
+1939 Coins handling 0:01
+1996 Slot machine payout alarm 0:10
+1989 Money bag drop 0:01
+2003 Coins sound 0:01
+1992 Coin win notification 0:02
+1936 Magical coin win 0:02
+2000 Melodic gold price 0:01
+1997 Classic winner alarm 0:10
+1991 Casino jackpot alarm and coins 0:17
+1990 Casino win alarm and coins 0:16
+2846 Entering pin in a cash machine 0:02
+== bell 36
+933 Bell notification 0:03
+937 Happy bells notification 0:03
+600 Achievement bell 0:02
+3109 Relaxing bell chime 0:01
+110 Cartoon door melodic bell 0:02
+603 Church bell calling 0:27
+938 Uplifting bells notification 0:02
+931 Service bell 0:01
+2256 Kids cartoon close bells 0:02
+601 Happy bell alert 0:02
+2352 Magic glitter or particles 0:06
+1791 Cooking bell ding 0:01
+1569 Airport announcement ding 0:04
+111 Melodic classic door bell 0:04
+621 Church bell loop 0:12
+619 Cinematic church bell hit 0:07
+939 Christmas magic bell hit 0:04
+584 Sleigh Bells 0:04
+109 Home standard ding dong 0:04
+586 Attention bell ding 0:01
+595 Bike bell ring 0:02
+598 Horror bell cartoon transition 0:05
+1743 Cowbell sharp hit 0:01
+1046 Bell tick tock timer 0:48
+1368 Typewriter return bell 0:01
+113 Modern classic door bell sound 0:02
+591 Bike magical bell 0:02
+587 Clock tower or cathedral bell 0:28
+623 Low church bell calling 1:41
+930 Bell of promise 0:08
+2609 Whoosh resonating metallic hit 0:03
+765 Alert bells echo 0:04
+112 Elevator announcement bells 0:05
+592 Notification bell 0:05
+945 Sleigh bells suspense 0:45
+217 Arcade score interface 0:01
+== door 24
+195 Creaky door open 0:02
+197 Knocking on a thick wooden door 0:01
+110 Cartoon door melodic bell 0:02
+190 Scary wooden door opening 0:03
+1523 Heavy sliding door 0:01
+194 Slamming a door 0:01
+201 Prison metal door close 0:01
+337 Wooden floorboard creak 0:01
+2842 Door key in door lock 0:02
+189 Creaky closing wood door 0:02
+111 Melodic classic door bell 0:04
+109 Home standard ding dong 0:04
+196 Door hard shut 0:01
+199 Creaking door open and close 0:05
+187 Old medieval door lock 0:05
+192 Cabinet door closing 0:01
+1637 Train door open 0:02
+2856 Gear lock sound 0:01
+193 Old church door open 0:03
+113 Modern classic door bell sound 0:02
+1908 Cupboard soft sliding door 0:02
+1638 Train door close 0:03
+182 Lightweight sliding door close 0:02
+183 Futuristic door open 0:02
+== paper 30
+1530 Paper slide 0:01
+1104 Page turn single 0:01
+2379 Papers being moved or wrinkling 0:06
+1107 Page forward single chime 0:01
+2380 Paper quick movement 0:01
+1101 Single book paging 0:02
+3194 Writing pencil 0:01
+2369 Writing scribble on paper 0:01
+2996 Quick paper crumple sound 0:01
+2385 Paper crinkle 0:03
+1105 Big paper page turn 0:01
+1103 Stiff paper book paging 0:05
+1108 Page back chime 0:02
+2653 Papers blowing in the windstorm 0:05
+2368 Signing on a paper 0:02
+2384 Paper quick slice 0:01
+2386 Pages of paper moving 0:01
+1099 Browsing book by pages 0:08
+386 Newspaper falling to the floor 0:01
+2378 Scissors cutting paper 0:02
+1097 Turning the newspaper big page 0:09
+3102 Duct tape bandage 0:02
+2383 Paper scroll in an office 0:01
+1102 Fast browsing book paging 0:09
+1100 Paper magazine paging 0:06
+2389 Crumpled paper 0:01
+2387 Paper crumpled up 0:04
+2388 Paper debris pour in office 0:04
+2382 Paper crumble 0:01
+2381 Pile of paper trash 0:01
+== stamp 0
+== magic 36
+2350 Magic sparkle whoosh 0:03
+871 Fairy magic sparkle 0:01
+2589 Shot light energy flowing 0:07
+2344 Magic notification ring 0:03
+2638 Magic transition sweep presentation 0:03
+869 Fairy sparkle whoosh 0:04
+867 Fairy glitter 0:02
+2353 Magic glitter shot 0:04
+2633 Sweeping sparkle presentation intro 0:02
+2628 Relaxing harp sweep 0:06
+3062 Magic wand sparkle 0:02
+270 Fantasy game success notification 0:03
+2352 Magic glitter or particles 0:06
+3083 Magic sparkle touch 0:02
+939 Christmas magic bell hit 0:04
+2583 Magical light transition 0:05
+2586 Magical light sweep 0:04
+2342 Arcade magic notification 0:02
+870 Sparkling fairy glow 0:03
+598 Horror bell cartoon transition 0:05
+3082 Magic sparkle poof hit 0:03
+2407 Strong wild wind in a storm 0:13
+2629 Magic astral sweep effect 0:04
+1528 Magical stone slide 0:04
+2345 Magic spell mystery whoosh 0:05
+658 Choir magic shine 0:04
+873 Light spell 0:02
+1463 Spellcaster fairy swoosh 0:02
+930 Bell of promise 0:08
+2343 Cinematic whoosh magic gust 0:07
+2584 Magical light moving 0:05
+868 Fairy teleport 0:02
+2999 Magic bubbles spell 0:01
+255 Fantasy game sweep notification 0:03
+2984 Funny melody audio logo 0:05
+875 Casting long fairy magic spell 0:06
+== glass 14
+2826 Pouring water in a glass 0:08
+759 Glass break with hammer thud 0:01
+1317 Water bubble 0:01
+2836 Glasses clinking 0:01
+2936 Wine glass clink 0:01
+2183 Glass hitting a metal 0:01
+1248 Heavy rain on car glass interior 0:39
+2834 Dropping ice into a glass 0:02
+2833 Pouring soda in a glass 0:06
+154 A couple of glasses clink 0:02
+125 Liquid poured in a jar with ice 0:03
+172 Sweeping glass debris 0:03
+1324 Pouring water to glass 0:07
+153 Mouth sipping a hot small drink 0:02
+== camera 12
+1133 Camera shutter click 0:01
+1430 Camera shutter hard click 0:01
+1438 Vintage camera shutter 0:01
+1432 Camera digital shutter 0:01
+1440 Classic camera click 0:01
+1433 Camera lens shutter 0:01
+1434 Nikon camera shutter 0:01
+432 Reporters crowd and camera flashes 0:16
+1431 Camera long shutter 0:01
+1437 Camera lens autofocus 0:09
+1436 Camera auto focus 0:04
+1439 Camera closing lens 0:01
+== dog 19
+1 Dog barking twice 0:01
+60 Horde of barking dogs 0:10
+54 Medium size angry dog bark 0:02
+741 Happy puppy barks 0:06
+59 Giant dog aggressive growl 0:05
+51 Annoyed big dog barking 0:03
+466 Dog whimper sad 0:03
+52 Big tired dog panting 0:03
+49 Dog sniffing the ground 0:04
+467 Dog sad whimper 0:04
+3015 Hellhound monster attack  dog wolf creature 0:01
+53 Angry and agitated dog growling 0:03
+58 Medium size dog walking pant 0:09
+620 Suburb nightfall church bell and dog barking 1:47
+56 Aggressive medium sized dog growling 0:06
+55 Labrador dog playing 0:06
+468 Dog whimper really sad 0:02
+57 Little pug dog heavy breathing 0:05
+50 Defensive big dog snarl 0:05
+== wind 36
+788 Big cinematic impact 0:07
+2608 Air zoom vacuum 0:01
+2658 Wind blowing ambience 1:01
+1474 Transition windy swoosh 0:03
+1461 Short wind swoosh 0:01
+1471 Cinematic wind swoosh 0:01
+1267 Wind in the top of the mountain 0:31
+2427 Breeze through the trees 0:14
+1177 Deep cinematic wind hum 0:54
+1237 Wind in the forest 0:25
+1157 Scary graveyard wind 0:12
+1168 Woosh wind 0:03
+2792 Fast sword whoosh 0:01
+2504 Industrial machine hum 0:50
+1175 Winter wind loop 0:13
+1238 Windy humming forest with birds 2:05
+2607 Fast air woosh 0:01
+1482 Ending wind swoosh 0:02
+2919 Movie trailer whoosh hit 0:04
+2604 Deep air woosh 0:02
+894 Horror sci-fi wind tunnel 1:04
+2495 Desert ambience 1:00
+2615 Mighty mysterious swoosh 0:04
+1162 Scary wind 0:54
+2605 Quick air woosh 0:01
+1200 Windy sea loop 0:30
+1172 Wind cold interior 0:26
+1153 Blizzard cold winds 2:10
+1468 Cinematic transition wind swoosh 0:01
+2411 Storm wind 0:02
+2632 Whoosh wind sweep 0:01
+2625 Fast air zoom 0:01
+2483 Scary woods at night 0:50
+2413 Dark storm wind 0:03
+2500 Creepy tomb ambience 0:41
+1275 Abstract wind howl interior 0:29
+== water 36
+2364 Hard pop click 0:01
+1185 Sea waves with birds loop 0:38
+3126 Water flowing ambience loop 0:51
+2826 Pouring water in a glass 0:08
+2473 Birds chirping near the river 1:30
+1311 Water splash 0:01
+1317 Water bubble 0:01
+2454 River water flowing 3:00
+61 Natural ambience with flowing water and birds 0:48
+3179 Water drop splashes in cave 0:02
+3000 Liquid bubble 0:01
+1180 Jump into the water 0:02
+2836 Glasses clinking 0:01
+1216 River in the forest with birds 1:35
+2359 Silly pop cluster 0:01
+1189 Sea waves ambience 2:31
+1198 Sea water splash 0:01
+1321 Deep water bubbles 0:05
+2835 Stirring cutlery in ceramic plate 0:03
+2456 Wildlife environment in a river 2:01
+2180 Exciting fast hit 0:02
+1225 Forest rain loop 0:24
+2458 Atmosphere of a river at sunrise 1:00
+1819 Filling sink with water 0:10
+1879 Bathroom sink water drip 0:08
+1187 Wooden ship on the sea 0:33
+2513 Waterfall ambience 0:13
+1318 Water pour light stream 0:36
+2452 River water flow and surroundings 1:00
+1307 Sip of water 0:02
+1181 Sea swimming loop 0:10
+125 Liquid poured in a jar with ice 0:03
+2135 Underwater transmitter hum 0:13
+2517 Waterfall in the woods 1:22
+2457 Fish flapping 0:01
+1870 Shower water 0:05
+== ambience 36
+2393 Light rain loop 0:15
+2472 Morning birds 3:29
+39 Crickets and insects in the wild ambience 0:26
+1210 Forest birds ambience 2:31
+444 Restaurant crowd talking ambience 2:00
+2482 Horror ambience 1:22
+492 Cinematic mystery heartbeat transition 1:07
+2930 City traffic background ambience 1:07
+462 Huge crowd cheering victory 0:10
+2395 Thunder rumble during a storm 0:51
+1247 Long rain ambience 5:35
+375 Street ambience with walking people 0:47
+1212 Forest birds singing 0:02
+2399 Heavy rain drops 0:12
+364 Big crowd talking loop 0:59
+61 Natural ambience with flowing water and birds 0:48
+447 Office ambience 0:42
+368 People in fair ambience and laughter 0:15
+1782 Night crickets near the swamp 0:33
+369 Urban city sounds and light car traffic 0:23
+2504 Industrial machine hum 0:50
+2744 Tactical drone ambience 0:54
+1253 Light rain loop 0:39
+1329 Campfire burning crackles 0:14
+2394 Rain long loop 0:57
+1736 Campfire night wind 0:30
+1789 Summer night crickets loop 0:42
+1189 Sea waves ambience 2:31
+2510 Cinematic suspense ambience 1:02
+461 Big army crowd marching 0:08
+459 Male crowd cheering short 0:04
+1249 Light rain looping 1:36
+360 Very crowded pub or party loop 0:36
+2507 Futuristic Sci Fi computer ambience 0:23
+2264 Busy park playground with kids playing 1:00
+1213 European forest ambience 2:41
+== store 3
+934 Store door bell ring 0:01
+936 Wooden store door bell ring 0:02
+935 Store bell ring 0:02
+== shop 2
+1073 Shop scanner beeps 0:06
+202 Locking a shop door with keys 0:04
+== running 15
+1232 Running through the forest 0:14
+1274 Crunchy road fast walking loop 0:23
+689 Game level music 0:30
+1236 Man running in the forest 0:11
+535 Crunchy footsteps loop 0:09
+2506 Futuristic technology workshop ambience 0:17
+220 Arcade retro run sound 0:02
+1192 Running out from sea 0:08
+1953 Race countdown 0:04
+1952 Arcade race game countdown 0:03
+37 Cartoon insect running fast 0:01
+1323 Running water 0:11
+1875 Bathroom sink water running 0:08
+1893 Water sink running 0:04
+1892 Sink running water 0:07
+== fall 6
+406 Short whistle fall 0:01
+753 Heavy fall into mud 0:01
+3136 Wood plank dominoes fall 0:02
+754 Fall on foam splash 0:01
+404 Dusty debris short fall 0:02
+749 Sci Fi fall 0:01
+== wings 2
+2432 Bird singing and flapping wings 0:03
+2697 Fly wings movement 0:05
+== applause 36
+518 Small group cheer and applause 0:10
+478 Ending show audience clapping 0:24
+422 Small crowd laugh and applause 0:05
+476 Conference audience clapping strongly 0:08
+362 Stadium crowd light applause 0:11
+610 Cheering crowd loud whistle 0:14
+502 Auditorium moderate applause and cheering 0:17
+3035 Small crowd clapping 0:15
+485 Medium size crowd applause 0:11
+437 Small crowd ovation 0:06
+477 End of show clapping crowd 0:08
+512 Light applause with laughter audience 0:10
+482 One man clapping 0:02
+354 Audience light applause 0:05
+523 Animated small group applause 0:04
+510 Girls audience applause 0:06
+504 Rhythmic applause and cheering 0:14
+506 Classroom long applause and whistle 0:19
+103 Cartoon monkey applause 0:04
+442 Crowd clapping 0:10
+484 Crowd in church applauding 0:18
+522 Rhythmic audience clapping loop 0:05
+517 Small group light applause 0:05
+3039 Clapping indoors 0:22
+519 Theatre audience light applause 0:08
+515 Girls crowd cheer, scream, and applause 0:06
+513 Applause ambience loop 0:13
+509 Football team applause 0:04
+505 Small group moderate applause 0:06
+500 Classroom spontaneous applause 0:06
+3036 Small young crowd clapping 0:16
+507 Concert hall stomping applause 0:16
+516 Medium size group applause and laugh 0:08
+521 Small audience weak applause 0:07
+508 Stand up club audience applause 0:20
+439 Clapping male crowd 0:06
+== cartoon 36
+616 Cartoon toy whistle 0:01
+2882 Cartoon laugh voice 0:02
+2364 Hard pop click 0:01
+414 Laughing cartoon creature 0:03
+2894 Boing hit sound 0:01
+473 Cartoon failure piano 0:02
+744 Trombone disappoint 0:02
+92 Cartoon kitty begging meow 0:02
+2889 Funny cartoon fast splat 0:01
+391 Falling male scream 0:03
+2194 Cartoon friendly kiss 0:01
+746 Cartoon dazzle hit and birds 0:01
+343 Cartoon voice laugh 0:01
+395 Cartoon falling whistle 0:02
+2209 Cartoon character sneeze 0:01
+2876 Funny fail low tone 0:01
+2151 Soft quick punch 0:01
+110 Cartoon door melodic bell 0:02
+2885 Funny Giggling 0:02
+2886 Funny clown horn sounds 0:02
+2888 Funny video game slide 0:01
+2891 Cartoon fart sound 0:01
+2895 Metallic boing hit 0:01
+741 Happy puppy barks 0:06
+2193 Quick funny kiss 0:01
+2363 Game blood pop slide 0:02
+675 Cartoon string suspense 0:05
+2257 Cartoon girl saying no no no 0:01
+527 Cartoon sad party horn 0:01
+3050 Cartoon strong fart 0:01
+2359 Silly pop cluster 0:01
+2256 Kids cartoon close bells 0:02
+2873 Creepy little creature 0:01
+2880 Clown funny sound 0:01
+91 Cartoon little cat meow 0:01
+108 Cartoon monkey mocking and giggling 0:02
+== hit 36
+788 Big cinematic impact 0:07
+2182 Wood hard hit 0:01
+498 Deep heartbeat impact 0:03
+677 Cinematic glass hit suspense 0:04
+2198 Strong punches to the body 0:03
+2047 Martial arts fast punch 0:01
+2299 Short bass hit 0:01
+784 Reverse cinematic impact trailer 0:10
+746 Cartoon dazzle hit and birds 0:01
+2155 Impact of a strong punch 0:01
+565 Hard horror hit drum 0:04
+833 Metal hammer hit 0:01
+2151 Soft quick punch 0:01
+2150 Impact of a blow 0:01
+2637 Fast air transition sweep 0:01
+2161 Air in a hit 0:01
+2152 Quick knife slice cutting 0:01
+2160 Metallic sword strike 0:01
+2498 Body impact falling into the sand 0:01
+2141 Punch through air 0:02
+2300 Knocking sub bass 0:03
+2183 Glass hitting a metal 0:01
+2980 Factory metal hard hit 0:01
+2073 Game ball tap 0:01
+2153 Body punch quick hit 0:01
+2907 Epic blockbuster movie transition 0:04
+2180 Exciting fast hit 0:02
+2167 Short slap or clap 0:03
+2795 Heavy sword smashes metal 0:01
+2303 Futuristic bass hit 0:02
+2112 Hitting soccer ball 0:01
+2149 Cartoon punch 0:01
+2108 Soccer ball quick kick 0:01
+2199 Body cutting impact 0:04
+2765 Sword strikes armor 0:01
+2072 Small hit in a game 0:01
+== transition 36
+1492 Cinematic whoosh fast transition 0:01
+166 Fast small sweep transition 0:01
+1714 Fast rocket whoosh 0:04
+1490 Fast whoosh transition 0:01
+2908 Movie trailer epic impact 0:04
+1486 Cinematic tunnel reverb woosh 0:06
+2290 Epic orchestra transition 0:07
+2608 Air zoom vacuum 0:01
+2909 Cool impact movie trailer 0:06
+1474 Transition windy swoosh 0:03
+1287 Cinematic laser gun thunder 0:04
+1146 Intro transition 0:07
+1465 Vacuum swoosh transition 0:02
+3120 Technology transition slide 0:01
+2630 Terror sweep of darkness 0:07
+175 Short transition sweep 0:01
+3115 Fast transitions swoosh 0:01
+2638 Magic transition sweep presentation 0:03
+2719 Cinematic riser helicopter engine 0:13
+2289 Warfare horn 0:04
+1168 Woosh wind 0:03
+3114 Fast sci fi transition sweep 0:01
+2295 Pulsating bass transition 0:07
+2282 Cinematic transition brass hum 0:20
+2408 Storm coming whoosh 0:04
+3057 Apocalyptic stomp impact 0:02
+2297 Bass rumble hum 0:06
+2919 Movie trailer whoosh hit 0:04
+2639 Quick metal transition sweep 0:01
+3089 Television news report transition 0:07
+2907 Epic blockbuster movie transition 0:04
+2615 Mighty mysterious swoosh 0:04
+2291 Eerie trailer horn transition 0:07
+3121 Technology alert transition 0:05
+1695 Whoosh transition explosion echo 0:11
+3111 Warfare horn trailer hit 0:10
+== whistle 16
+616 Cartoon toy whistle 0:01
+610 Cheering crowd loud whistle 0:14
+738 Cartoon whistling 0:01
+615 Police short whistle 0:01
+3103 Fast whistle firework 0:03
+406 Short whistle fall 0:01
+614 Police whistle 0:01
+506 Classroom long applause and whistle 0:19
+606 Cartoon whistle game over 0:03
+605 Human whistle 0:01
+612 Male gentle whistle 0:01
+611 Swoosh whistle 0:01
+607 Air whoosh and whistle 0:01
+613 Human long whistle 0:02
+608 Toy flute whistle 0:01
+609 Sci Fi whistle 0:02
+== sport 24
+2047 Martial arts fast punch 0:01
+462 Huge crowd cheering victory 0:10
+1232 Running through the forest 0:14
+362 Stadium crowd light applause 0:11
+459 Male crowd cheering short 0:04
+2108 Soccer ball quick kick 0:01
+2084 Basketball ball hitting the net 0:01
+363 Stadium chaotic loud applause, drums and chants 0:17
+2097 Ambient sports crowd sound 1:16
+615 Police short whistle 0:01
+1647 Basketball buzzer 0:04
+2111 Crowd at the stadium 0:05
+2099 Soccer ball kick 0:01
+2089 Ball bouncing to a stop 0:04
+438 Crowd chanting at stadium 0:11
+2163 Martial arts kick 0:01
+504 Rhythmic applause and cheering 0:14
+2083 Hitting the ball on the ground 0:01
+2110 Crowd yelling at stadium 0:06
+470 Retro arcade game over 0:03
+2093 Basketball ball, hard hit 0:01
+2076 Basketball ball bouncing in the floor 0:03
+2113 Training with punching bag 0:23
+522 Rhythmic audience clapping loop 0:05
