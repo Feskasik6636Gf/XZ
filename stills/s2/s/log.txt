@@ -1,0 +1,40 @@
+
+at [4msrc/tl/act3.ts:34[24m
+[90m32[39m │ [90m}[39m
+[90m33[39m │ [90m/** части локации, которые шоты двигают: вернуть в исходное (кадры рендерятся в любом порядке) */[39m
+34 │ function useT(st: Stage, T: number) {
+[90m35[39m │ [90m	const L = useT(st, T); const p = L.parts as any;[39m
+[90m36[39m │ [90m	for (const c of p.caps as THREE.Mesh[]) { if (c.position.x > -12 && c.position.x < 80) (c.material as THREE.MeshBasicMaterial).color.set('#8fdcef'); c.scale.setScalar(1); }[39m
+[90m37[39m │ [90m	p.ribL.position.set(TL.startX + 0.4, 1.0, -(TL.half + 0.35) / 2); p.ribL.rotation.set(-PI / 2, 0, 0);[39m
+
+at [4msrc/tl/act3.ts:34[24m
+[90m32[39m │ [90m}[39m
+[90m33[39m │ [90m/** части локации, которые шоты двигают: вернуть в исходное (кадры рендерятся в любом порядке) */[39m
+34 │ function useT(st: Stage, T: number) {
+[90m35[39m │ [90m	const L = useT(st, T); const p = L.parts as any;[39m
+[90m36[39m │ [90m	for (const c of p.caps as THREE.Mesh[]) { if (c.position.x > -12 && c.position.x < 80) (c.material as THREE.MeshBasicMaterial).color.set('#8fdcef'); c.scale.setScalar(1); }[39m
+[90m37[39m │ [90m	p.ribL.position.set(TL.startX + 0.4, 1.0, -(TL.half + 0.35) / 2); p.ribL.rotation.set(-PI / 2, 0, 0);[39m
+
+at [4msrc/tl/act3.ts:34[24m
+[90m32[39m │ [90m}[39m
+[90m33[39m │ [90m/** части локации, которые шоты двигают: вернуть в исходное (кадры рендерятся в любом порядке) */[39m
+34 │ function useT(st: Stage, T: number) {
+[90m35[39m │ [90m	const L = useT(st, T); const p = L.parts as any;[39m
+[90m36[39m │ [90m	for (const c of p.caps as THREE.Mesh[]) { if (c.position.x > -12 && c.position.x < 80) (c.material as THREE.MeshBasicMaterial).color.set('#8fdcef'); c.scale.setScalar(1); }[39m
+[90m37[39m │ [90m	p.ribL.position.set(TL.startX + 0.4, 1.0, -(TL.half + 0.35) / 2); p.ribL.rotation.set(-PI / 2, 0, 0);[39m
+
+at [4msrc/tl/act3.ts:34[24m
+[90m32[39m │ [90m}[39m
+[90m33[39m │ [90m/** части локации, которые шоты двигают: вернуть в исходное (кадры рендерятся в любом порядке) */[39m
+34 │ function useT(st: Stage, T: number) {
+[90m35[39m │ [90m	const L = useT(st, T); const p = L.parts as any;[39m
+[90m36[39m │ [90m	for (const c of p.caps as THREE.Mesh[]) { if (c.position.x > -12 && c.position.x < 80) (c.material as THREE.MeshBasicMaterial).color.set('#8fdcef'); c.scale.setScalar(1); }[39m
+[90m37[39m │ [90m	p.ribL.position.set(TL.startX + 0.4, 1.0, -(TL.half + 0.35) / 2); p.ribL.rotation.set(-PI / 2, 0, 0);[39m
+
+at [4msrc/tl/act3.ts:34[24m
+[90m32[39m │ [90m}[39m
+[90m33[39m │ [90m/** части локации, которые шоты двигают: вернуть в исходное (кадры рендерятся в любом порядке) */[39m
+34 │ function useT(st: Stage, T: number) {
+[90m35[39m │ [90m	const L = useT(st, T); const p = L.parts as any;[39m
+[90m36[39m │ [90m	for (const c of p.caps as THREE.Mesh[]) { if (c.position.x > -12 && c.position.x < 80) (c.material as THREE.MeshBasicMaterial).color.set('#8fdcef'); c.scale.setScalar(1); }[39m
+[90m37[39m │ [90m	p.ribL.position.set(TL.startX + 0.4, 1.0, -(TL.half + 0.35) / 2); p.ribL.rotation.set(-PI / 2, 0, 0);[39m

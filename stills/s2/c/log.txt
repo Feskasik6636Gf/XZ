@@ -1,0 +1,20 @@
+Rendered 11/26
+Rendered 12/26
+Rendered 13/26
+Rendered 14/26
+Rendered 15/26
+Rendered 16/26
+Rendered 17/26
+Rendered 18/26
+Rendered 19/26
+Rendered 20/26
+[40m Tab 1, src/engine/char.ts:507 [49m [33m[cast] bind pose caught: ual1 (last play: Idle_Loop) at pose (http://localhost:3000/bundle.js:77971:6) < at CastSheet_frame (http://localhost:3000/bundle.js:77990:14) < at http://localhost:3000/bundle.js:78075:12[39m
+Rendered 21/26
+[40m Tab 0, src/engine/char.ts:507 [49m [33m[cast] bind pose caught: ekClerk (last play: Idle_FoldArms_Loop) at pose (http://localhost:3000/bundle.js:77971:6) < at CastSheet_frame (http://localhost:3000/bundle.js:77990:14) < at http://localhost:3000/bundle.js:78075:12[39m
+Rendered 22/26
+[40m Tab 1, src/engine/char.ts:507 [49m [33m[cast] bind pose caught: ekCoach (last play: Idle_Loop) at pose (http://localhost:3000/bundle.js:77971:6) < at CastSheet_frame (http://localhost:3000/bundle.js:77990:14) < at http://localhost:3000/bundle.js:78075:12[39m
+Rendered 23/26
+Rendered 24/26
+Rendered 25/26
+Rendered 26/26
+[34m○                    out/c[39m
