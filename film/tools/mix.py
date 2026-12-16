@@ -498,7 +498,7 @@ for x in LOG: print(f'{x[0]:6.2f}  {x[1]:<14} {x[2]:<4}  {x[3]:6.1f} дБ к г�
 rep = {'lufs': round(L_MIX, 2), 'true_peak': round(TP, 2), 'voice_lufs': round(lufs(voice), 2),
        'music_under_voice_db': None if MU is None else round(MU, 1), 'fx_events': len(EV), 'fx_events_max': EV_MAX, 'fx_event_times': EV,
        'fx_max_vs_voice_db': round(float(f50.max() - vmed), 1), 'fx_under_speech_min_db': round(float(dsp.min()), 1),
-       'amb_max_vs_voice_db': round(float(am50.max() - vmed), 1), 'amb_onsets': AMBX, 'sibilance': round(SIBR, 3), 'clicks': len(clicks),
+       'amb_max_vs_voice_db': round(float(am50.max() - vmed), 1), 'amb_onsets': AMBX, 'sibilance': round(SIBR, 3), 'clicks': len(clicks), 'click_times': [round(float(x), 2) for x in clicks[:20]], 'click_src': {nm: [round(float(x), 2) for x in click_times(s_)[:10]] for nm, s_ in (('voice', voice), ('music', music), ('fx', fx), ('amb', amb))},
        'problems': PROBLEMS}
 json.dump(rep, open(A('audio', 'mix_report.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=float)
 print(json.dumps(rep, ensure_ascii=False, indent=1, default=float))
