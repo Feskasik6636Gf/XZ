@@ -1,0 +1,32 @@
+name: ek-stills
+on:
+  push:
+    branches: [echo-kai]
+    paths: ['film/stills.json']
+permissions: { contents: write }
+concurrency: { group: ek-stills, cancel-in-progress: true }
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults: { run: { working-directory: film } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q libnss3 libdbus-1-3 libatk1.0-0 libgbm1 libasound2t64 libxrandr2 libxkbcommon0 libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2t64 ffmpeg
+      - run: npm ci && npx remotion browser ensure
+      - run: npx tsc --noEmit -p .
+      - name: render
+        run: |
+          mkdir -p out/s out/c
+          TAG=$(jq -r .tag stills.json)
+          jq -c '{frames: .frames}' stills.json > /tmp/sp.json
+          npx remotion render src/index.ts Sampler out/s --sequence --image-format=jpeg --jpeg-quality=88 --props=/tmp/sp.json --gl=swangle --concurrency=2 --timeout=600000 2>&1 | tail -40 | tee out/s/log.txt
+          if [ "$(jq '.cells|length' stills.json)" != "0" ]; then jq -c '{cells: .cells}' stills.json > /tmp/cp.json; npx remotion render src/index.ts CastSheet out/c --sequence --image-format=jpeg --jpeg-quality=88 --props=/tmp/cp.json --gl=swangle --concurrency=2 --timeout=600000 2>&1 | tail -20 | tee out/c/log.txt; fi
+          mkdir -p ../pub/$TAG; cp -r out/s ../pub/$TAG/; cp -r out/c ../pub/$TAG/ || true
+          echo "TAG=$TAG" >> $GITHUB_ENV
+      - if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        working-directory: .
+        run: mkdir -p pub/${{ env.TAG }}; bash .github/publish.sh stills pub/${{ env.TAG }}

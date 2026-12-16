@@ -1,0 +1,139 @@
+// Живые реквизиты фильма: собака, костюм хот-дога, капельница на колёсиках, рисованная толпа копий в тумане,
+// купюры с купоном. Создаются один раз на сцене и прячутся каждый кадр (обёртка st.reset); шот показывает нужное.
+import * as THREE from 'three';
+import type {Stage} from '../engine/stage';
+import type {Char} from '../engine/char';
+import {toon, V} from '../engine/core';
+import {canvas, tex, rng} from '../kit/location';
+
+const PI = Math.PI;
+type Rig = {dog: Dog; hot: THREE.Group[]; iv: THREE.Group; crowd: THREE.Mesh[]; cash: THREE.Group; seagull: THREE.Group; binoc: THREE.Group; all: THREE.Object3D[]};
+type Dog = {g: THREE.Group; legs: THREE.Group[]; tail: THREE.Group; head: THREE.Group; tongue: THREE.Mesh; ears: THREE.Mesh[]};
+
+function mk(geo: THREE.BufferGeometry, col: string, p: number[] = [0, 0, 0], s: number[] = [1, 1, 1]) {
+	const m = new THREE.Mesh(geo, toon(col)); m.position.set(p[0], p[1], p[2]); m.scale.set(s[0], s[1], s[2]); m.castShadow = true; m.receiveShadow = true; return m;
+}
+function buildDog(): Dog {
+	const g = new THREE.Group(); const C = '#e0883a', W = '#fff4e4', D = '#7a3a1a';
+	const body = mk(new THREE.CapsuleGeometry(0.16, 0.42, 6, 14), C, [0, 0.42, 0]); body.rotation.z = PI / 2; g.add(body);
+	g.add(mk(new THREE.SphereGeometry(0.13, 12, 10), W, [0.17, 0.39, 0], [1, 0.9, 1.05]));      // белая грудка
+	const head = new THREE.Group(); head.position.set(0.36, 0.6, 0); g.add(head);
+	head.add(mk(new THREE.SphereGeometry(0.14, 16, 12), C));
+	head.add(mk(new THREE.SphereGeometry(0.08, 12, 10), W, [0.12, -0.04, 0], [1.3, 0.8, 1]));    // морда
+	head.add(mk(new THREE.SphereGeometry(0.03, 8, 6), '#1a1420', [0.23, -0.01, 0]));             // нос
+	for (const s of [-1, 1]) head.add(mk(new THREE.SphereGeometry(0.022, 8, 6), '#1a1420', [0.1, 0.05, s * 0.07]));   // глаза
+	const ears: THREE.Mesh[] = []; for (const s of [-1, 1]) { const e = mk(new THREE.ConeGeometry(0.06, 0.16, 8), D, [-0.02, 0.13, s * 0.08]); e.rotation.x = s * 0.4; head.add(e); ears.push(e); }
+	const tongue = mk(new THREE.BoxGeometry(0.06, 0.012, 0.05), '#ff6a8a', [0.16, -0.1, 0]); head.add(tongue);
+	const legs: THREE.Group[] = [];
+	for (const [x, z] of [[0.22, 0.09], [0.22, -0.09], [-0.22, 0.09], [-0.22, -0.09]]) { const l = new THREE.Group(); l.position.set(x, 0.4, z); l.add(mk(new THREE.CylinderGeometry(0.04, 0.035, 0.36, 8), C, [0, -0.18, 0])); l.add(mk(new THREE.SphereGeometry(0.045, 8, 6), W, [0.02, -0.36, 0], [1.3, 0.7, 1])); g.add(l); legs.push(l); }
+	const tail = new THREE.Group(); tail.position.set(-0.36, 0.5, 0); const tm = mk(new THREE.CylinderGeometry(0.025, 0.04, 0.3, 8), C, [0, 0.15, 0]); tail.add(tm); tail.rotation.z = -0.8; g.add(tail);
+	g.visible = false; return {g, legs, tail, head, tongue, ears};
+}
+/** рисованный силуэт бегущей копии (шаровая голова + тело), n фигур в ряд на одном листе */
+function crowdTex(seed: number, col: string) {
+	const [c, x] = canvas(1024, 512); const r = rng(seed); x.clearRect(0, 0, 1024, 512);
+	for (let i = 0; i < 5; i++) {
+		const cx = 100 + i * 200 + (r() - 0.5) * 40, by = 480, sc = 0.8 + r() * 0.3; const ph = r() * 6.28;
+		x.fillStyle = col; x.strokeStyle = col; x.lineCap = 'round'; x.lineWidth = 34 * sc;
+		const hip = [cx, by - 190 * sc], neck = [cx + 18 * sc, by - 330 * sc];
+		x.beginPath(); x.moveTo(hip[0], hip[1]); x.lineTo(neck[0], neck[1]); x.stroke();
+		for (const s of [1, -1]) { const a = Math.sin(ph) * 0.7 * s; x.lineWidth = 26 * sc; x.beginPath(); x.moveTo(hip[0], hip[1]); x.lineTo(hip[0] + Math.sin(a) * 90 * sc, hip[1] + Math.cos(a) * 95 * sc); x.lineTo(hip[0] + Math.sin(a) * 90 * sc - 30 * sc * s, by); x.stroke();
+			x.lineWidth = 20 * sc; x.beginPath(); x.moveTo(neck[0], neck[1] + 15 * sc); x.lineTo(neck[0] - Math.sin(a) * 70 * sc, neck[1] + 80 * sc); x.lineTo(neck[0] - Math.sin(a) * 70 * sc + 40 * sc * s, neck[1] + 40 * sc); x.stroke(); }
+		x.beginPath(); x.arc(neck[0] + 6 * sc, neck[1] - 62 * sc, 66 * sc, 0, 7); x.fill();
+		// раскрытый в крике рот — светлым
+		x.fillStyle = 'rgba(255,240,240,0.55)'; x.beginPath(); x.ellipse(neck[0] + 20 * sc, neck[1] - 45 * sc, 14 * sc, 18 * sc, 0, 0, 7); x.fill();
+	}
+	return tex(c, {repeat: false});
+}
+function cashGroup() {
+	const g = new THREE.Group(); const [c, x] = canvas(256, 120); x.fillStyle = '#9ad8a0'; x.fillRect(0, 0, 256, 120); x.strokeStyle = '#2f6a3a'; x.lineWidth = 6; x.strokeRect(6, 6, 244, 108);
+	x.fillStyle = '#2f6a3a'; x.font = '900 58px Montserrat'; x.textAlign = 'center'; x.fillText('$1', 128, 82); const t = tex(c, {repeat: false});
+	for (let i = 0; i < 4; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.156, 0.066), toon('#ffffff', {map: i === 0 ? (() => { const [c2, x2] = canvas(256, 120); x2.drawImage(c, 0, 0); x2.fillStyle = '#9ad8a0'; x2.fillRect(70, 20, 120, 80); x2.fillStyle = '#2f6a3a'; x2.font = '900 58px Montserrat'; x2.textAlign = 'center'; x2.fillText('$10', 128, 82); return tex(c2, {repeat: false}); })() : t, side: THREE.DoubleSide})); m.rotation.x = -PI / 2; m.position.set(i * 0.03, 0.002 * i, i * 0.012); m.rotation.z = (i - 1.5) * 0.15; g.add(m); }
+	const [cc, cx] = canvas(256, 128); cx.fillStyle = '#fff6c8'; cx.fillRect(0, 0, 256, 128); cx.setLineDash([10, 8]); cx.strokeStyle = '#c0302a'; cx.lineWidth = 6; cx.strokeRect(6, 6, 244, 116);
+	cx.fillStyle = '#c0302a'; cx.font = '900 40px Montserrat'; cx.textAlign = 'center'; cx.fillText('10% OFF', 128, 60); cx.font = '600 22px Montserrat'; cx.fillText('ONE PAIR ONLY', 128, 95);
+	const cp = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.08), toon('#ffffff', {map: tex(cc, {repeat: false}), side: THREE.DoubleSide})); cp.rotation.x = -PI / 2; cp.position.set(0.2, 0.01, 0.02); cp.rotation.z = 0.2; g.add(cp);
+	g.visible = false; return g;
+}
+function seagull() {
+	const g = new THREE.Group(); const W = '#f6f4ee', G = '#9aa0b8';
+	const b = mk(new THREE.CapsuleGeometry(0.08, 0.22, 6, 10), W); b.rotation.z = PI / 2; g.add(b);
+	g.add(mk(new THREE.SphereGeometry(0.07, 10, 8), W, [0.17, 0.05, 0]));
+	const bk = mk(new THREE.ConeGeometry(0.025, 0.09, 6), '#ffb02a', [0.26, 0.04, 0]); bk.rotation.z = -PI / 2; g.add(bk);
+	for (const s of [-1, 1]) { const w = new THREE.Group(); w.position.set(0, 0.04, s * 0.06); const wm = mk(new THREE.BoxGeometry(0.2, 0.015, 0.45), G, [0, 0, s * 0.22]); w.add(wm); w.name = 'w' + s; g.add(w); }
+	g.add(mk(new THREE.SphereGeometry(0.015, 6, 6), '#1a1420', [0.21, 0.08, 0.05]));
+	g.visible = false; return g;
+}
+function binoculars() {
+	const g = new THREE.Group(); for (const s of [-1, 1]) { const t = mk(new THREE.CylinderGeometry(0.03, 0.035, 0.12, 10), '#2a2a33', [0, 0, s * 0.04]); t.rotation.z = PI / 2; g.add(t); }
+	g.add(mk(new THREE.BoxGeometry(0.05, 0.03, 0.04), '#3a3a44')); g.visible = false; return g;
+}
+export function rig(st: Stage): Rig {
+	const s = st as any; if (s.__ekRig) return s.__ekRig as Rig;
+	const dog = buildDog(); st.scene.add(dog.g);
+	const hot: THREE.Group[] = [];
+	{ // костюм хот-дога: две половинки булки спереди/сзади, сосиска-капюшон за головой, горчица зигзагом
+		const g = new THREE.Group();
+		for (const s2 of [-1, 1]) { const bun = mk(new THREE.CapsuleGeometry(0.24, 0.7, 6, 16), '#e8b86a', [0, 1.0, s2 * 0.2], [1.0, 1, 0.42]); g.add(bun); }
+		const sau = mk(new THREE.CapsuleGeometry(0.15, 1.15, 6, 14), '#d0503a', [0, 1.1, -0.08]); g.add(sau);
+		const pts: THREE.Vector3[] = []; for (let i = 0; i <= 14; i++) pts.push(new THREE.Vector3((i % 2 ? 0.1 : -0.1), 0.72 + i * 0.05, 0.31));
+		g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, 0.022, 6), toon('#ffd23a')));
+		g.visible = false; st.scene.add(g); hot.push(g);
+	}
+	const iv = new THREE.Group();
+	{ iv.add(mk(new THREE.CylinderGeometry(0.015, 0.015, 1.9, 8), '#c9cfdc', [0, 1.0, 0])); iv.add(mk(new THREE.BoxGeometry(0.3, 0.02, 0.02), '#c9cfdc', [0, 1.92, 0]));
+		const bag = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.22, 0.05), toon('#d8f0ff', {transparent: true, opacity: 0.8})); bag.position.set(0.12, 1.78, 0); iv.add(bag);
+		for (let i = 0; i < 5; i++) { const a = (i / 5) * PI * 2; iv.add(mk(new THREE.BoxGeometry(0.22, 0.02, 0.02), '#c9cfdc', [Math.cos(a) * 0.11, 0.07, Math.sin(a) * 0.11])); iv.children[iv.children.length - 1].rotation.y = -a; iv.add(mk(new THREE.SphereGeometry(0.03, 8, 6), '#2a2a33', [Math.cos(a) * 0.22, 0.03, Math.sin(a) * 0.22])); }
+		iv.visible = false; st.scene.add(iv); }
+	const crowd: THREE.Mesh[] = [];
+	const tx = [crowdTex(3, '#b88aa0'), crowdTex(7, '#a87a96'), crowdTex(11, '#c49aaa')];
+	for (let i = 0; i < 70; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 2.1), new THREE.MeshBasicMaterial({map: tx[i % 3], transparent: true, depthWrite: false, fog: true})); m.visible = false; m.renderOrder = -1; m.layers.set(1); st.scene.add(m); crowd.push(m); }
+	const cash = cashGroup(); st.scene.add(cash);
+	const gull = seagull(); st.scene.add(gull);
+	const binoc = binoculars(); st.scene.add(binoc);
+	const r: Rig = {dog, hot, iv, crowd, cash, seagull: gull, binoc, all: [dog.g, ...hot, iv, ...crowd, cash, gull, binoc]};
+	const reset0 = st.reset.bind(st); st.reset = () => { reset0(); for (const o of r.all) o.visible = false; };
+	s.__ekRig = r; return r;
+}
+/** собака бежит/стоит: p — лапы на земле, yaw — куда смотрит нос (0 = +x), t — время цикла, run 0..1 */
+export function dog(st: Stage, p: number[], yaw: number, t: number, run = 1, o: {s?: number; lift?: number} = {}) {
+	const d = rig(st).dog; const g = d.g; g.visible = true; const sc = o.s ?? 1;
+	const ph = t * 11 * run; const hop = run * Math.abs(Math.sin(ph)) * 0.08;
+	g.position.set(p[0], p[1] + hop + (o.lift ?? 0), p[2]); g.rotation.set(0, yaw, run * Math.sin(ph * 2) * 0.05); g.scale.setScalar(sc);
+	d.legs.forEach((l, i) => { l.rotation.z = (run ? Math.sin(ph + (i < 2 ? 0 : PI) + (i % 2) * 0.5) * 0.9 * run : 0); });
+	d.tail.rotation.z = -0.8 + Math.sin(t * 18) * 0.35; d.tail.rotation.x = Math.sin(t * 18) * 0.4;
+	d.head.rotation.z = run * Math.sin(ph) * 0.08; d.tongue.position.y = -0.1 - Math.abs(Math.sin(ph)) * 0.02;
+	d.ears.forEach((e, i) => { e.rotation.z = -run * 0.6 + Math.sin(ph + i) * 0.2; });
+	return g;
+}
+/** костюм хот-дога на персонаже (звать после put) */
+export function hotdog(st: Stage, c: Char) {
+	const g = rig(st).hot[0]; g.visible = true;
+	const pel = c.bones['pelvis']; const pp = pel ? pel.getWorldPosition(new THREE.Vector3()) : c.root.position.clone().add(V(0, 0.95, 0));
+	g.position.set(pp.x, pp.y - 0.95 * c.root.scale.y, pp.z); g.quaternion.copy(c.root.quaternion);
+	const sp = c.bones['spine_03']; if (sp) { const q = sp.getWorldQuaternion(new THREE.Quaternion()); const e = new THREE.Euler().setFromQuaternion(q, 'YXZ'); g.rotation.set(e.x * 0.6, c.root.rotation.y, e.z * 0.6, 'YXZ'); }
+	g.scale.setScalar(c.root.scale.y); return g;
+}
+/** капельница у правой руки персонажа (едет следом) */
+export function ivPole(st: Stage, c: Char, t: number) {
+	const g = rig(st).iv; g.visible = true; const h = c.handPos('R'); const yaw = c.root.rotation.y;
+	const side = V(-Math.cos(yaw), 0, Math.sin(yaw)).multiplyScalar(-0.12);
+	g.position.set(h.x + side.x, 0, h.z + side.z); g.rotation.set(Math.sin(t * 9) * 0.06, yaw, Math.cos(t * 7) * 0.08); return g;
+}
+/** рисованная толпа копий в тумане: n листов в полосе z0..z1 (мира) вдоль оси x0±w, бегут к +z со скоростью v, листы смотрят в камеру */
+export function fogCrowd(st: Stage, o: {x0: number; w: number; z0: number; z1: number; n?: number; v?: number; T: number; y?: number; seed?: number}) {
+	const cr = rig(st).crowd; const n = Math.min(cr.length, o.n ?? 50); const r = rng(o.seed ?? 5);
+	for (let i = 0; i < n; i++) {
+		const m = cr[i]; m.visible = true; const u = r(), z = o.z0 + (o.z1 - o.z0) * u + (o.v ?? 6) * o.T % 3; const x = o.x0 + (r() - 0.5) * 2 * o.w;
+		m.position.set(x, (o.y ?? 0) + 1.05 + Math.abs(Math.sin(o.T * 9 + i)) * 0.12, z); m.quaternion.copy(st.cam.quaternion); m.scale.setScalar(0.85 + r() * 0.3);
+	}
+}
+/** чайка: p — центр, flap — фаза взмахов */
+export function gull(st: Stage, p: number[], yaw: number, flap: number, s = 1) {
+	const g = rig(st).seagull; g.visible = true; g.position.set(p[0], p[1], p[2]); g.rotation.set(0, yaw, Math.sin(flap * 0.5) * 0.1); g.scale.setScalar(s);
+	for (const ch of g.children) if (ch.name === 'w1' || ch.name === 'w-1') ch.rotation.x = (ch.name === 'w1' ? 1 : -1) * Math.sin(flap) * 0.8;
+	return g;
+}
+export function cash(st: Stage, p: number[], yaw = 0, s = 1) { const g = rig(st).cash; g.visible = true; g.position.set(p[0], p[1], p[2]); g.rotation.set(0, yaw, 0); g.scale.setScalar(s); return g; }
+export function binocs(st: Stage, c: Char) {
+	const g = rig(st).binoc; g.visible = true; const a = c.handPos('L').add(c.handPos('R')).multiplyScalar(0.5); g.position.copy(a); g.rotation.set(0, c.root.rotation.y + PI / 2, 0); return g;
+}

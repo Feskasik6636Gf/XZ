@@ -1,0 +1,173 @@
+{
+"tag": "s1",
+"frames": [
+"view:2.5,1.7,-8:0,1.3,4:40:sunset:bridge",
+"view:14,7,-26:0,3,12:45:sunset:bridge",
+"view:-3,0.6,6:1,1.4,-4:34:sunset:bridge",
+"view:0,1.6,6:0,1.2,-1.5:42:day:shoes",
+"view:3.5,1.5,1.5:-2.5,1.3,-2.5:45:day:shoes",
+"view:-7,1.6,4:2,1,0:40:overcast:track",
+"view:6,3,8:0,1,-2:45:overcast:track",
+"view:-7,1.8,6:4,1.3,-2:40:day:trail",
+"view:12,1.5,1.3:-4,1.2,-4:40:day:trail",
+"view:-20,3,4:-5,1.6,-6:42:day:trail"
+],
+"cells": [
+{
+"id": "you",
+"lib": "ual1",
+"view": "full",
+"light": "sunset"
+},
+{
+"id": "kid",
+"lib": "ual1",
+"view": "full",
+"light": "sunset"
+},
+{
+"id": "eTooth",
+"lib": "ual1",
+"view": "full",
+"light": "sunset"
+},
+{
+"id": "eDog",
+"lib": "ual1",
+"view": "full",
+"light": "sunset"
+},
+{
+"id": "eGown",
+"lib": "ual1",
+"view": "full",
+"light": "sunset"
+},
+{
+"id": "eRain",
+"lib": "ual1",
+"view": "full",
+"light": "sunset"
+},
+{
+"id": "ePom",
+"lib": "ual1",
+"view": "full",
+"light": "sunset"
+},
+{
+"id": "ePjs",
+"lib": "ual1",
+"view": "full",
+"light": "sunset"
+},
+{
+"id": "eTux",
+"lib": "ual1",
+"view": "full",
+"light": "sunset"
+},
+{
+"id": "eCap",
+"lib": "ual1",
+"view": "full",
+"light": "sunset"
+},
+{
+"id": "clerk",
+"lib": "ual2",
+"view": "full",
+"light": "sunset"
+},
+{
+"id": "coach",
+"lib": "ual1",
+"view": "full",
+"light": "sunset"
+},
+{
+"id": "buddy",
+"lib": "ual1",
+"view": "full",
+"light": "sunset"
+},
+{
+"id": "mate1",
+"lib": "ual1",
+"view": "full",
+"light": "sunset"
+},
+{
+"id": "mate2",
+"lib": "ual1",
+"view": "full",
+"light": "sunset"
+},
+{
+"id": "silver",
+"lib": "ual1",
+"view": "full",
+"light": "sunset"
+},
+{
+"id": "rep1",
+"lib": "ual1",
+"view": "full",
+"light": "sunset"
+},
+{
+"id": "rep2",
+"lib": "ual1",
+"view": "full",
+"light": "sunset"
+},
+{
+"id": "rep3",
+"lib": "ual1",
+"view": "full",
+"light": "sunset"
+},
+{
+"id": "jogger",
+"lib": "ual1",
+"view": "full",
+"light": "sunset"
+},
+{
+"id": "joggerE",
+"lib": "ual1",
+"view": "full",
+"light": "sunset"
+},
+{
+"id": "kid",
+"view": "face",
+"light": "sunset",
+"lib": "ual1"
+},
+{
+"id": "clerk",
+"view": "face",
+"light": "sunset",
+"lib": "ual2"
+},
+{
+"id": "coach",
+"view": "face",
+"light": "sunset",
+"lib": "ual1"
+},
+{
+"id": "silver",
+"view": "face",
+"light": "sunset",
+"lib": "ual1"
+},
+{
+"id": "buddy",
+"view": "face",
+"light": "sunset",
+"lib": "ual1"
+}
+]
+}
