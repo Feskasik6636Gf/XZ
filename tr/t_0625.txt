@@ -1,0 +1,60 @@
+LANG en 1.0
+[ 621.62- 624.20]  For a few seconds, you can't even see the guy you're chasing.
+[ 624.60- 626.28]  Then you spot the orange shoes.
+[ 626.64- 627.64]  He's pulling away.
+[ 627.98- 629.22]  You know this section.
+[ 629.40- 630.92]  A cold morning in March.
+[ 631.06- 634.14]  A tailwind so strong the river was running backward.
+[ 634.40- 635.76]  Today, the wind's in your face.
+[ 636.00- 639.36]  At the far end of the bridge, the clock says you're five seconds down.
+[ 639.78- 641.02]  800 meters left.
+[ 641.26- 643.28]  You can hear June running along the bank.
+[ 643.62- 645.00]  Hey, I finished the movie!
+[ 645.24- 645.72]  What?
+[ 645.84- 646.66]  The astronaut!
+[ 646.90- 647.84]  I know how he died!
+[ 648.16- 650.68]  You try to tell her you've got bigger problems right now.
+[ 651.00- 652.78]  All that comes out is a squeak.
+[ 652.82- 653.84]  Good, she says.
+[ 654.04- 655.50]  Now you can shut up and run.
+[ 656.10- 656.96]  600 meters.
+[ 657.20- 658.30]  Your shoulders drop.
+[ 658.52- 659.40]  Your hands open.
+[ 659.94- 660.34]  400.
+[ 660.68- 661.98]  He's three seconds ahead.
+[ 662.44- 662.92]  200.
+[ 663.24- 663.68]  One.
+[ 664.04- 666.82]  At the last glass post, you're shoulder to shoulder.
+[ 667.02- 668.24]  He starts to sprint.
+[ 668.50- 669.78]  You know this one, too.
+[ 669.90- 671.64]  The morning June left for Chicago.
+[ 672.00- 674.52]  For 100 meters, you kept up with a bus.
+[ 674.76- 678.62]  You've spent the last two years wondering how the hell you're supposed to beat that.
+[ 679.16- 680.90]  Then you see him turn his head.
+[ 681.00- 682.40]  He's reading the sign.
+[ 682.68- 684.20]  You keep looking straight ahead.
+[ 684.62- 685.48]  15 minutes.
+[ 685.70- 686.60]  10.8.
+[ 686.84- 688.50]  For a second, nobody moves.
+[ 688.76- 691.88]  Then a woman in a silver jacket starts jumping up and down,
+[ 692.00- 694.06]  and you disappear under a pile of people,
+[ 694.18- 695.64]  most of whom seem to be Luis.
+[ 696.02- 696.84]  Did I win?
+[ 696.98- 698.56]  By six hundredths!
+[ 698.68- 699.40]  Where's June?
+[ 699.78- 701.96]  She's sitting on the curb, trying to get her breath back.
+[ 702.44- 704.58]  Man, how do you do that every day?
+[ 704.86- 705.84]  You sit beside her.
+[ 706.04- 707.04]  So how'd he die?
+[ 707.40- 708.20]  He didn't.
+[ 708.22- 709.38]  That's his son's grave.
+[ 709.54- 710.56]  They have the same name.
+[ 711.00- 712.24]  That's a terrible ending.
+[ 712.56- 713.16]  I know.
+[ 713.64- 717.30]  Six months later, you wake up in a house with a yard and two bathrooms.
+[ 717.80- 718.92]  There's a knock at your door.
+[ 719.40- 722.10]  June's standing there in a pair of bright orange running shoes.
+[ 722.50- 723.70]  How far do we have to go?
+[ 724.06- 725.14]  You look down the street.
+[ 725.52- 728.06]  There's a little girl watering the flowers at the end of the block.
+[ 728.54- 729.38]  Let's start with that.
