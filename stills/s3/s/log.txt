@@ -1,0 +1,40 @@
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+Rendered 1/24
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+Rendered 2/24
+Rendered 3/24
+[40m Tab 0, src/kit/guard.ts:14 [49m [33mQA_TEXT "SLOWEST" x=956 y=130 size=138[39m
+Rendered 4/24
+Rendered 5/24
+Rendered 6/24
+Rendered 7/24
+[40m Tab 1, src/kit/guard.ts:14 [49m [33mQA_TEXT "BOXES" x=768 y=73 size=126[39m
+Rendered 8/24
+Rendered 9/24
+Rendered 10/24
+Rendered 11/24
+Rendered 12/24
+Rendered 13/24
+[40m Tab 0, src/kit/guard.ts:14 [49m [33mQA_TEXT "$$$" x=-85 y=55 size=184[39m
+Rendered 14/24
+Rendered 15/24
+Rendered 16/24
+Rendered 17/24
+Rendered 18/24
+Rendered 19/24
+Rendered 20/24
+Rendered 21/24
+Rendered 22/24
+Rendered 23/24
+Rendered 24/24
+[34m○                    out/s[39m
