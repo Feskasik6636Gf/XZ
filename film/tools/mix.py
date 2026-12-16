@@ -255,7 +255,7 @@ def amb_take(name, lp, need):
         seg = r[k:k + int(need / 0.25)]; sc = np.percentile(seg, 98) / np.median(seg)
         if sc < best: best, s0 = sc, k
     y = y[:, s0 * (w // 2):]
-    if y.shape[1] < N: y = np.concatenate([y, y[:, ::-1]], 1)          # mirrored, so no seam
+    while y.shape[1] < N: y = np.concatenate([y, y[:, ::-1]], 1)       # mirrored, so no seam
     y = y[:, :N]
     e_ = uniform_filter1d(np.sqrt((y ** 2).mean(0)), int(0.4 * SR)) + 1e-9   # flatten passing cars etc. to +-1.5 dB
     gl = np.clip(np.median(e_) / e_, 10 ** (-12 / 20), 10 ** (6 / 20))        # bumps down and dips up: a flat bed

@@ -1,0 +1,45 @@
+name: ek-sound
+on:
+  push:
+    branches: [echo-kai]
+    paths: ['film/audio/sound.txt']
+permissions: { contents: write }
+concurrency: { group: ek-sound, cancel-in-progress: true }
+jobs:
+  sound:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults: { run: { working-directory: film } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: pip install -q numpy scipy soundfile librosa
+      - name: sounds
+        run: |
+          mkdir -p ../pub
+          python ../.github/fs.py audio/fs_list.json audio/sfx 2>&1 | tee ../pub/fs_log.txt || true
+          [ -f audio/mk_pick.txt ] && python tools/mk.py get $(cat audio/mk_pick.txt) || true
+          python tools/mk.py get 788=big_impact 2658=amb_wind
+          python tools/mk.py list $(cat audio/mk_cats.txt 2>/dev/null) > ../pub/mixkit_lists.txt 2>&1 || true
+          python tools/mk.py music Voltaic Funkorama
+          ls -la audio/sfx audio/music
+      - name: mix
+        run: |
+          python3 - <<'PY'
+          import json, os
+          e = json.load(open('audio/events.json')); ok = lambda n: os.path.exists(f'audio/sfx/{n}.mp3')
+          drop = [x['name'] for x in e['sfx'] if not ok(x['name'])]; e['sfx'] = [x for x in e['sfx'] if ok(x['name'])]
+          src = {k: v for k, v in e['amb_src'].items() if ok(v[0])}; e['amb_src'] = src; e['amb'] = [a for a in e['amb'] if a[1] in src]
+          print('dropped (no file):', drop); json.dump(e, open('audio/events.json', 'w'), indent=1)
+          PY
+          mkdir -p voice; ffmpeg -y -loglevel error -i ../voice/src.mp3 -t 63.3 -ar 48000 voice/narr.wav
+          python tools/mix.py 2>&1 | tee ../pub/mix.txt
+          cp audio/mix.wav audio/mix_report.json ../pub/ || true
+          cat audio/sfx/sources*.tsv audio/music/sources.tsv > ../pub/sources.tsv 2>/dev/null || true
+          cp audio/sfx/missing.txt ../pub/ 2>/dev/null || true
+      - if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        working-directory: .
+        run: bash .github/publish.sh audio/latest pub/*

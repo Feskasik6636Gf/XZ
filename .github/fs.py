@@ -14,19 +14,17 @@ def search(q, maxd):
     f = 'license:"Creative Commons 0" duration:[0.2 TO %s]' % maxd
     u = 'https://freesound.org/search/?' + urllib.parse.urlencode({'q': q, 'f': f, 's': 'Rating (highest first)'})
     h = get(u).decode('utf-8', 'ignore')
-    out = []
-    # каждая карточка результата: data-mp3 превью, ссылка на звук /people/<user>/sounds/<id>/
-    for m in re.finditer(r'data-mp3="(https://cdn\.freesound\.org/previews/[^"]+?-hq\.mp3)"', h):
-        mp3 = m.group(1)
-        sid = re.search(r'/previews/\d+/(\d+)_', mp3)
-        sid = sid.group(1) if sid else ''
-        um = re.search(r'/people/([^/"]+)/sounds/%s/' % sid, h) if sid else None
-        out.append((mp3, sid, html.unescape(urllib.parse.unquote(um.group(1))) if um else '?'))
-    # лицензия — проверка ещё и по карточке звука
-    seen = set(); res = []
-    for o in out:
-        if o[0] in seen: continue
-        seen.add(o[0]); res.append(o)
+    ids = []
+    for m in re.finditer(r'https://cdn\.freesound\.org/previews/(\d+)/(\d+)_(\d+)-(?:lq|hq)\.(?:mp3|ogg)', h):
+        key = (m.group(1), m.group(2), m.group(3))
+        if key not in ids: ids.append(key)
+    res = []
+    for folder, sid, uid in ids:
+        um = re.search(r'/people/([^/"\s]+)/sounds/%s/' % sid, h)
+        res.append((f'https://cdn.freesound.org/previews/{folder}/{sid}_{uid}-hq.mp3', sid, html.unescape(urllib.parse.unquote(um.group(1))) if um else ''))
+    print(f'search {q!r}: page {len(h)} chars, {len(res)} results')
+    if not res:
+        k = h.find('previews'); print('  page head:', re.sub(r'\s+', ' ', h[:600])); print('  near previews:', h[max(0, k - 300):k + 300] if k >= 0 else 'none')
     return res
 
 def main():
@@ -40,6 +38,7 @@ def main():
             print('search failed', name, e); res = []
         for mp3, sid, user in res[:4]:
             try:
+                if not user: print('no user for', sid); continue
                 page = get(f'https://freesound.org/people/{urllib.parse.quote(user)}/sounds/{sid}/').decode('utf-8', 'ignore')
                 if 'NonCommercial' in page or 'Creative Commons 0' not in page and 'publicdomain/zero' not in page:
                     print('skip (license)', name, sid); continue

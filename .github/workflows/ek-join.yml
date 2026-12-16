@@ -1,0 +1,41 @@
+name: ek-join
+on:
+  push:
+    branches: [echo-kai]
+    paths: ['film/join.txt']
+permissions: { contents: write, actions: read }
+concurrency: { group: ek-join, cancel-in-progress: true }
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults: { run: { working-directory: film } }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "rid=$(sed -n 1p join.txt | tr -d '[:space:]')" >> $GITHUB_OUTPUT
+      - uses: actions/download-artifact@v4
+        with: { path: film/out/parts, pattern: "part-*", merge-multiple: true, run-id: "${{ steps.p.outputs.rid }}", github-token: "${{ secrets.GITHUB_TOKEN }}" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: pip install -q numpy scipy soundfile librosa pillow
+      - name: join + mux + checks
+        run: |
+          git fetch -q --depth 1 origin echo-kai-out && git show origin/echo-kai-out:audio/latest/mix.wav > audio/mix.wav && ls -la audio/mix.wav
+          cd out/parts; for i in 0 1 2 3 4 5; do [ -f p$i.mp4 ] || { echo "MISSING p$i"; exit 1; }; echo "file 'p$i.mp4'" >> list.txt; done
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy ../film_video.mp4; cd ../..
+          cat out/parts/render_*.log > out/render_all.log
+          python tools/check.py qa out/render_all.log > out/qa.txt 2>&1; echo "qa exit $?" >> out/qa.txt; tail -30 out/qa.txt
+          python tools/render.py mux
+          python tools/check.py measure out/film.mp4 > out/measure.txt 2>&1; echo "measure exit $?" >> out/measure.txt; cat out/measure.txt
+          python tools/review.py pack out/film.mp4 || true
+          ffmpeg -y -loglevel error -i out/film.mp4 -c:v libx264 -preset slow -crf 19 -pix_fmt yuv420p -c:a copy -movflags +faststart out/film_1080.mp4
+          ls -la out review/* | head -40
+      - if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        working-directory: .
+        run: |
+          mkdir -p pub; cp film/out/film_1080.mp4 film/out/film_phone.mp4 film/out/qa.txt film/out/measure.txt pub/ 2>/dev/null || true
+          cp -r film/review pub/ 2>/dev/null || true
+          bash .github/publish.sh film/latest pub/*
