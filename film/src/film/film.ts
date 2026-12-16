@@ -1,9 +1,9 @@
-// Сборка фильма: каст, шоты по порядку, длительность. Новый фильм: src/tl/act1.ts ... actN.ts -> SHOTS = [...act1, ...act2, ...].
+// Сборка фильма Echo Kai — превью первой минуты (до слова «ribbon», ≈ 62.7 с).
 import './cast';
 import './sets/index';
 import type {Shot} from '../tl/common';
-import {demoShots} from './demo';
+import {act1} from '../tl/act1';
 
-export const SHOTS: Shot[] = [...demoShots];
-/** длительность фильма, с (= конец речи + хвост; см. kit/words.ts voEnd()) */
-export const DUR = 4.0;
+export const SHOTS: Shot[] = [...act1];
+/** длительность превью, с */
+export const DUR = 17.6;

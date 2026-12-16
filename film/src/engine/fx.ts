@@ -22,7 +22,7 @@ export type ImpactOpts = {
 export function impactSeq(st: StageLike, t: number, o: ImpactOpts): 'card' | 'wash' | 'none' {
 	if (t < 0) return 'none';
 	const p = st.pipe.post, ov = st.ov;
-	const f = Math.floor(t * 30 + 1e-3);
+	const f = Math.floor(t * 40 + 1e-3);
 	const cards = o.cards ?? 3, wash = o.wash ?? 4, seed = o.seed ?? 3;
 	if (f < cards) {
 		const inv = (o.swap ?? true) && cards >= 2 && f === Math.floor(cards / 2) && cards !== 2 ? true : (o.swap ?? true) && cards === 2 && f === 1;
@@ -33,7 +33,7 @@ export function impactSeq(st: StageLike, t: number, o: ImpactOpts): 'card' | 'wa
 	}
 	// after the cards: hard return to the full-contrast frame (no bleached dissolve) with layered drawn FX at the hit point:
 	// a broken flash ring, a burst of shards, sparks and short-lived smoke masses (about 0.6 s)
-	const s = t - cards / 30;
+	const s = t - cards / 40;
 	if ((o.burst ?? true) && s < 0.7) ov.burst(o.x, o.y, s, {seed: seed + 5, glass: o.glass});
 	if (f < cards + wash) {
 		const k = (f - cards) / wash;
