@@ -2,7 +2,7 @@
  "dur": 63.3,
  "voice": {
   "file": "voice/narr.wav",
-  "raw": true
+  "raw": "light"
  },
  "music": [
   {
@@ -67,12 +67,13 @@
   {
    "t": 4.25,
    "name": "big_impact",
-   "cls": "hit",
+   "cls": "mid",
    "align": "peak",
    "pre": 0.02,
-   "maxd": 1.2,
+   "maxd": 0.9,
    "tail": 0.6,
-   "why": "копии вылетают из тумана (кадр-удар)"
+   "why": "копии вылетают из тумана (кадр-удар)",
+   "d": 3
   },
   {
    "t": 6.55,
@@ -116,12 +117,13 @@
   {
    "t": 17.08,
    "name": "big_impact",
-   "cls": "hit",
+   "cls": "mid",
    "align": "peak",
    "pre": 0.02,
    "maxd": 0.5,
    "tail": 0.4,
-   "why": "удар на «dollars»"
+   "why": "удар на «dollars»",
+   "d": 3
   },
   {
    "t": 17.35,
@@ -161,9 +163,10 @@
   {
    "t": 33.28,
    "name": "stamp",
-   "cls": "hit",
+   "cls": "mid",
    "maxd": 0.4,
-   "why": "ПЛАН"
+   "why": "ПЛАН",
+   "d": 3
   },
   {
    "t": 34.3,
