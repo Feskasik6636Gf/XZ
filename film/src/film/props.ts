@@ -7,7 +7,7 @@ import {toon, V} from '../engine/core';
 import {canvas, tex, rng} from '../kit/location';
 
 const PI = Math.PI;
-type Rig = {dog: Dog; hot: THREE.Group[]; iv: THREE.Group; crowd: THREE.Mesh[]; cash: THREE.Group; seagull: THREE.Group; binoc: THREE.Group; all: THREE.Object3D[]};
+type Rig = {dog: Dog; hot: THREE.Group[]; iv: THREE.Group; crowd: THREE.Mesh[]; cash: THREE.Group; seagull: THREE.Group; binoc: THREE.Group; ybox: THREE.Group; all: THREE.Object3D[]};
 type Dog = {g: THREE.Group; legs: THREE.Group[]; tail: THREE.Group; head: THREE.Group; tongue: THREE.Mesh; ears: THREE.Mesh[]};
 
 function mk(geo: THREE.BufferGeometry, col: string, p: number[] = [0, 0, 0], s: number[] = [1, 1, 1]) {
@@ -90,7 +90,8 @@ export function rig(st: Stage): Rig {
 	const cash = cashGroup(); st.scene.add(cash);
 	const gull = seagull(); st.scene.add(gull);
 	const binoc = binoculars(); st.scene.add(binoc);
-	const r: Rig = {dog, hot, iv, crowd, cash, seagull: gull, binoc, all: [dog.g, ...hot, iv, ...crowd, cash, gull, binoc]};
+	const ybox = new THREE.Group(); { const m = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.26, 0.44), toon('#ffd23a')); m.castShadow = true; ybox.add(m); const lid = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.05, 0.46), toon('#ffe46a')); lid.position.y = 0.13; ybox.add(lid); const st2 = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.06, 0.3), toon('#e8a82a')); st2.position.set(-0.31, 0, 0); ybox.add(st2); ybox.visible = false; st.scene.add(ybox); }
+	const r: Rig = {dog, hot, iv, crowd, cash, seagull: gull, binoc, ybox, all: [dog.g, ...hot, iv, ...crowd, cash, gull, binoc, ybox]};
 	const reset0 = st.reset.bind(st); st.reset = () => { reset0(); for (const o of r.all) o.visible = false; };
 	s.__ekRig = r; return r;
 }
@@ -137,3 +138,6 @@ export function cash(st: Stage, p: number[], yaw = 0, s = 1) { const g = rig(st)
 export function binocs(st: Stage, c: Char) {
 	const g = rig(st).binoc; g.visible = true; const a = c.handPos('L').add(c.handPos('R')).multiplyScalar(0.5); g.position.copy(a); g.rotation.set(0, c.root.rotation.y + PI / 2, 0); return g;
 }
+
+/** жёлтая обувная коробка (падает с горки в магазине) */
+export function yBox(st: Stage, p: number[], rot: number[]) { const g = rig(st).ybox; g.visible = true; g.position.set(p[0], p[1], p[2]); g.rotation.set(rot[0], rot[1], rot[2]); return g; }

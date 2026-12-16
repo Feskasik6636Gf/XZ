@@ -1,0 +1,255 @@
+// Акт 3 (33.4 – 62.7 с): река и трасса Echo. Яркий солнечный день. Трасса вдоль +x, река — к +z, набережная — к −z.
+import * as THREE from 'three';
+import type {Shot} from './common';
+import {put, pr, stext, P2, ry, bracket} from './common';
+import {cam, driftWrap} from './drift';
+import {qaWrap} from './qa';
+import {V, clamp, lerp, eOut, eIO, eIn} from '../engine/core';
+import {FACES} from '../engine/face';
+import type {Stage} from '../engine/stage';
+import {impactSeq} from '../engine/fx';
+import {useTrail, TL} from '../film/sets/trail';
+import {cash, dog, gull} from '../film/props';
+import {keepHead} from '../kit/frame';
+import {at, cut} from '../kit/words';
+
+type L = ReturnType<typeof useTrail>;
+const PI = Math.PI;
+const SUN = {haze: 0.32, hazeColor: '#cfe8ff'};
+/** бегунья трусцой по трассе 3 м/с; её эхо отстаёт, потом догоняет и обгоняет */
+const J0 = -6, JS = cut('run');
+const jx = (T: number) => J0 + 3.0 * (T - JS);
+const ex = (T: number) => { const d = T - at('remembers'); return d < 0 ? -99 : jx(T) - 3.2 + Math.max(0, d) * 0.85; };
+/** светятся шапки столбиков позади бегущих (след «трасса запомнила») */
+function glow(st: Stage, L: L, xs: number[]) {
+	const caps = (L.parts as any).caps as THREE.Mesh[];
+	for (const c of caps) {
+		const x = c.position.x; if (x <= -12 || x >= 80) continue;
+		let k = 0; for (const r of xs) { const d = r - x; if (d > -0.4 && d < 9) k = Math.max(k, d < 0.6 ? 1 : Math.exp(-(d - 0.6) * 0.35)); }
+		(c.material as THREE.MeshBasicMaterial).color.set(k > 0.02 ? new THREE.Color('#8fdcef').lerp(new THREE.Color('#ffffff'), k) : '#8fdcef');
+		c.scale.setScalar(1 + 0.5 * k);
+	}
+}
+/** части локации, которые шоты двигают: вернуть в исходное (кадры рендерятся в любом порядке) */
+function useT(st: Stage, T: number) {
+	const L = useT(st, T); const p = L.parts as any;
+	for (const c of p.caps as THREE.Mesh[]) { if (c.position.x > -12 && c.position.x < 80) (c.material as THREE.MeshBasicMaterial).color.set('#8fdcef'); c.scale.setScalar(1); }
+	p.ribL.position.set(TL.startX + 0.4, 1.0, -(TL.half + 0.35) / 2); p.ribL.rotation.set(-PI / 2, 0, 0);
+	p.ribR.position.set(TL.startX + 0.4, 1.0, (TL.half + 0.35) / 2); p.ribR.rotation.set(-PI / 2, 0, 0);
+	p.check.rotation.set(0, 0, 0); p.check.position.set(-4.0, 1.75, -5.6);
+	return L;
+}
+function jogger(st: Stage, L: L, T: number, face: any = FACES.determined) {
+	const x = jx(T); return put(st, 'jogger', L.w(x, 0, -0.35), {clip: 'Jog_Fwd_Loop', ct: (x - J0) / 3, yaw: PI / 2, face});
+}
+function echo(st: Stage, L: L, T: number, face: any = FACES.smug) {
+	const x = ex(T); if (x < -50) return null;
+	return put(st, 'joggerE', L.w(x, 0, 0.5), {clip: 'Jog_Fwd_Loop', ct: (x - J0) / 3 + 0.3, yaw: PI / 2, face});
+}
+// старт: сцена с женщиной в серебряной куртке, репортёры, чек
+const REP: [string, number, number, number, string][] = [['rep1', -6.1, -1.3, PI - 0.15, 'Consume'], ['rep2', -4.6, -0.7, PI + 0.1, 'Idle_TalkingPhone_Loop'], ['rep3', -3.2, -1.5, PI + 0.35, 'Idle_Loop']];
+function reporters(st: Stage, L: L, T: number, look = 0) {
+	REP.forEach(([id, x, z, yaw, clip], i) => {
+		const f: any = look > 0 ? {...FACES.shocked, eye: 'wide', mouth: 'o', jaw: 0.4, look: [-0.6, 0]} :
+			i === 0 ? {eye: 'happy', mouth: 'flat', talk: 0.5 + 0.5 * Math.sin(T * 14)} : i === 1 ? {...FACES.laugh, talk: 0.5 + 0.5 * Math.sin(T * 17)} : {eye: 'sleepy', mouth: 'o', jaw: 0.5 + 0.3 * Math.sin(T * 2)};
+		put(st, id, L.w(x, 0, z), {clip: look > 0.5 ? 'Idle_Loop' : clip, ct: T + i, yaw: yaw - (PI / 2 + 0.25) * look + 0.15 * i * look, face: f, turn: [0, -0.5 * look, 0]});
+	});
+}
+function silver(st: Stage, L: L, T: number, mode: 'wave' | 'check', face?: any) {
+	const yaw = 0.25;
+	return put(st, 'silver', L.w(-5.9, 0.52, -6.4), {clip: 'Idle_Loop', ct: T, yaw,
+		face: face ?? {...FACES.happy, mouth: 'shout', jaw: 0.3, talk: 0.5 + 0.5 * Math.sin(T * 16), brow: 0.4},
+		pre: (c: any) => {
+			if (mode === 'wave') { const w = Math.sin(T * 9); c.arm('R', ry(-0.5, 0.85, 0.2, yaw), ry(-0.3 + 0.5 * w, 0.95, 0.1, yaw)); c.arm('L', ry(0.5, 0.85, 0.2, yaw), ry(0.3 - 0.5 * w, 0.95, 0.1, yaw)); c.hand('R', 'open'); c.hand('L', 'open'); }
+			else { c.arm('R', ry(0.15, 0.55, 0.8, yaw), ry(0.35, 0.75, 0.55, yaw)); c.arm('L', ry(0.4, 0.2, 0.9, yaw), ry(0.55, 0.45, 0.7, yaw)); c.hand('R', 'grip'); c.hand('L', 'grip'); c.bend(/^spine_0[123]$/, -0.08, 0, 0.1 * Math.sin(T * 5)); }
+		}});
+}
+function check(L: L, T: number, wob = 0) {
+	const g = (L.parts as any).check as THREE.Group; g.rotation.set(0, 0.25, wob * Math.sin(T * 5.5) * 0.12); g.position.y = 1.75 + wob * Math.sin(T * 7) * 0.04;
+}
+
+const shots: Shot[] = [
+	// 19. «You take the money down to the river»: подросток сбегает по лестнице набережной, чайки взлетают
+	{a: cut('you', 5), in: 'flash', f: ({st, t, u, T}) => {
+		st.lightShot('overcast_break', {...SUN, az: -40, focus: V(1576, 0, -8)});
+		const L = useT(st, T);
+		const z = -10.4 + t * 2.6; const y = Math.max(0, 3 - (z - (TL.wall + 0.15)) / 0.3 * 0.25);
+		const c = put(st, 'kid', L.w(TL.stairX, y, z), {clip: 'Jog_Fwd_Loop', ct: t * 1.1, yaw: 0, face: {...FACES.determined, sweat: 1, wobT: T}, pre: (ch: any) => { ch.hand('R', 'fist'); }});
+		for (let i = 0; i < 3; i++) { const k = clamp((t - 0.3 - i * 0.15) / 1.1); gull(st, L.w(TL.stairX + (i - 1) * 1.1 + k * (i - 1) * 2, 0.15 + k * (3 + i), -5.6 + k * 2), (i - 1) * 0.8, T * (k > 0 ? 24 : 0), 1.2); }
+		cam(st, L.w(TL.stairX + 2.4, 0.5, lerp(-3.4, -3.8, u)), L.w(TL.stairX, Math.max(1.0, y + 0.9), z), 46, 0, 0.003, T);
+		keepHead(st, c, 0.1);
+	}},
+	// 20a. «where a company called Echo has just built»: общий с высоты: трасса вдоль реки, щит ECHO, лодка, утки
+	{a: cut('where'), in: 'whipU', f: ({st, t, u, T}) => {
+		st.lightShot('overcast_break', {...SUN, az: -60, focus: V(1605, 0, -2)});
+		const L = useT(st, T);
+		put(st, 'kid', L.w(TL.stairX + 1.5 + t * 2.4, 0, -6.2 + t * 1.6), {clip: 'Jog_Fwd_Loop', ct: t * 0.8, yaw: 0.8, face: FACES.happy});
+		cam(st, L.w(lerp(20, 17, eIO(u)), lerp(11, 9.5, u), 17), L.w(3, 1.2, -3), 46, 0, 0, T);
+	}},
+	// 20b. «the most expensive running trail on Earth»: кран вниз вдоль трассы, мел «$$$»
+	{a: at('the', 13) - 0.05, in: 'whipR', f: ({st, t, u, T}) => {
+		st.lightShot('overcast_break', {...SUN, az: -100, focus: V(1610, 0, 0)});
+		const L = useT(st, T);
+		cam(st, L.w(lerp(-3, 2, eIO(u)), lerp(6.5, 2.4, eIO(u)), 6.5), L.w(14, 0.6, -1.0), 44, 0, 0, T);
+		const p = eOut(pr(T, at('expensive') - 0.1, 0.4));
+		const m = P2(st, L.w(7, 4.9, -6.95));
+		stext(st, '$$$', m[0], m[1] - 40, 160, {prog: p, color: '#9ef08a', rot: -0.06});
+		stext(st, 'ON EARTH', m[0] + 30, m[1] + 100, 80, {prog: eOut(pr(T, at('earth') - 0.1, 0.3)), rot: -0.04});
+	}},
+	// 21a. «Five kilometers of black rubber»: низкий проезд над чёрной резиной, скоба «5 KM»
+	{a: cut('five', 2), in: 'whipL', f: ({st, t, u, T}) => {
+		st.lightShot('overcast_break', {...SUN, az: 80, focus: V(1612, 0, 0)});
+		const L = useT(st, T);
+		const x = 4 + t * 4;
+		cam(st, L.w(x, 0.45, 0.5), L.w(x + 12, 0.25, -0.2), 52, 0, 0.002, T);
+		bracket(st, L.w(x + 3, 0.04, -1.2), L.w(x + 40, 0.04, -1.2), eOut(pr(t, 0.2, 0.5)), '5 KM', {dy: -100, dx: 0, size: 120});
+	}},
+	// 22... 21b. «lined on both sides with little glass posts»: ряд стеклянных столбиков проносится мимо, огоньки
+	{a: at('lined') - 0.05, in: 'whipR', f: ({st, t, u, T}) => {
+		st.lightShot('overcast_break', {...SUN, az: 120, focus: V(1615, 0, 1.9)});
+		const L = useT(st, T);
+		const x = 10 + t * 2.2;
+		glow(st, L, [x + 3 + 6 * Math.sin(T * 2) ** 2]);
+		cam(st, L.w(x, 0.75, 3.1), L.w(x + 6, 0.65, 1.7), 40, 0.03, 0, T);
+		const p = eOut(pr(T, at('glass') - 0.1, 0.3));
+		const g = P2(st, L.w(x + 2.5, 0.9, 1.95));
+		stext(st, 'GLASS', g[0] - 40, g[1] - 300, 104, {prog: p});
+		st.ov.chalk([[g[0] - 40, g[1] - 250], [g[0] - 10, g[1] - 50]], p, {w: 7, seed: 3});
+	}},
+	// 22a. «Run between them once»: бегунья пробегает, столбики вспыхивают у неё за спиной
+	{a: cut('run'), in: 'flash', f: ({st, t, u, T}) => {
+		st.lightShot('overcast_break', {...SUN, az: -70, focus: V(1600 + jx(T), 0, 0)});
+		const L = useT(st, T);
+		const c = jogger(st, L, T, {...FACES.determined, sweat: 1, wobT: T});
+		glow(st, L, [jx(T)]);
+		const x = jx(T);
+		cam(st, L.w(x + 2.8, 1.1, 4.4), L.w(x - 0.2, 0.95, -0.3), 40, 0, 0.003, T);
+		keepHead(st, c, 0.1);
+	}},
+	// 22b. «and the trail remembers you»: позади неё из огоньков собирается её голубая копия
+	{a: at('remembers') - 0.3, in: 'whipL', f: ({st, t, u, T}) => {
+		st.lightShot('overcast_break', {...SUN, az: 150, focus: V(1600 + jx(T) - 2, 0, 0)});
+		const L = useT(st, T);
+		jogger(st, L, T, {...FACES.determined, sweat: 2, wobT: T});
+		const e = echo(st, L, T, {...FACES.smug, eye: 'happy'});
+		glow(st, L, [jx(T), ex(T)]);
+		const x = jx(T);
+		cam(st, L.w(x - 7.5, 1.3, -1.8), L.w(x - 1.6, 1.0, 0.2), 38, 0, 0, T);
+		if (e) { const d = T - at('remembers'); st.ov.sparks(e.headPos(), d, {n: 16, speed: 1.2, color: '#7ff0ff', hot: '#ffffff', seed: 4, life: 0.6}); }
+	}},
+	// 23a. «Come back tomorrow and you can race yourself»: бегунья и её эхо бок о бок, эхо корчит рожу и обгоняет
+	{a: cut('come', 2), in: 'whipR', f: ({st, t, u, T}) => {
+		st.lightShot('overcast_break', {...SUN, az: -40, focus: V(1600 + jx(T), 0, 0)});
+		const L = useT(st, T);
+		const k = eOut(pr(t, 0.3, 0.8));
+		const c = jogger(st, L, T, {...FACES.strain, sweat: 3, wobT: T});
+		const e = put(st, 'joggerE', L.w(jx(T) - 1.6 + 2.2 * k, 0, 0.55), {clip: 'Jog_Fwd_Loop', ct: (jx(T) - J0) / 3 + 0.3 + k, yaw: PI / 2,
+			face: {...FACES.smug, mouth: 'tongue', eye: 'happy', look: [0.6, 0]}, turn: [0, -0.4, 0]});
+		glow(st, L, [jx(T), e.root.position.x - L.origin.x]);
+		const x = jx(T);
+		cam(st, L.w(x + 6.2, 1.25, 2.4), L.w(x + 0.2, 1.0, 0.1), 38, 0, 0.003, T);
+		keepHead(st, c, 0.1);
+	}},
+	// 23b. «race yourself»: два лица крупно: она злится, эхо хохочет
+	{a: at('race') - 0.1, in: 'zoom', f: ({st, t, u, T}) => {
+		st.lightShot('break_close', {...SUN, az: -50, focus: V(1600 + jx(T), 0, 0)});
+		st.gobo({on: false});
+		const L = useT(st, T);
+		const c = jogger(st, L, T, {...FACES.angry, sweat: 3, wobT: T, look: [0.6, 0]});
+		const e = put(st, 'joggerE', L.w(jx(T) + 0.25, 0, 0.6), {clip: 'Jog_Fwd_Loop', ct: (jx(T) - J0) / 3 + 0.8, yaw: PI / 2, face: {...FACES.laugh, look: [-0.6, 0]}, turn: [0, -0.3, 0]});
+		const hp = c.headPos(), he = e.headPos(); const mid = hp.clone().add(he).multiplyScalar(0.5);
+		cam(st, [mid.x + 1.9, mid.y + 0.05, mid.z + lerp(0.15, 0.25, u)], [mid.x, mid.y - 0.1, mid.z], 36, 0, 0.004, T);
+		stext(st, 'VS', 960, 250, 130, {prog: eOut(pr(t, 0.15, 0.2)), color: '#7ff0ff'});
+	}},
+	// 24. «First run's free»: табличка «FIRST RUN FREE», сбоку в кадр высовывается подросток
+	{a: cut('first'), in: 'whipL', f: ({st, t, u, T}) => {
+		st.lightShot('overcast_break', {...SUN, az: -30, focus: V(1597.6, 0, -2.4)});
+		const L = useT(st, T);
+		const k = eOut(pr(t, 0.35, 0.35));
+		put(st, 'kid', L.w(-3.3 + 0.35 * k, 0, -1.5), {clip: 'Idle_Loop', ct: T, yaw: PI * 0.85, face: {...FACES.happy, eye: 'star', mouth: 'smile_open', blush: 0.3}, turn: [0.1, 0.3 * k, -0.25 * k]});
+		cam(st, L.w(-2.4, 1.2, lerp(0.6, 0.35, u)), L.w(-2.4, 1.18, -2.35), 40, 0, 0, T);
+		const p = eOut(pr(T, at('free') - 0.1, 0.25));
+		if (p > 0) { const s = P2(st, L.w(-2.4, 1.2, -2.33)); st.ov.chalk(Array.from({length: 25}, (_, i) => { const a = i / 24 * PI * 2.1; return [s[0] + Math.cos(a) * 440, s[1] + Math.sin(a) * 200] as [number, number]; }), p, {w: 8, seed: 7}); }
+	}},
+	// 25. «You put your $11 back in your sock»: присел, прячет деньги в носок; мел «$11 → SOCK»
+	{a: cut('you', 8), in: 'whipR', f: ({st, t, u, T}) => {
+		st.lightShot('break_close', {...SUN, az: -45, focus: V(1597, 0, -1)});
+		st.gobo({on: false});
+		const L = useT(st, T);
+		const c = put(st, 'kid', L.w(-3, 0, -1.2), {clip: 'Crouch_Idle_Loop', ct: T, yaw: PI / 2 + 0.4, face: {...FACES.determined, look: [0, 0.8]}, turn: [0.35, 0, 0],
+			pre: (ch: any) => { const y = PI / 2 + 0.4; ch.arm('R', ry(-0.25, -0.6, 0.75, y), ry(-0.1, -0.9, 0.3, y)); ch.arm('L', ry(0.25, -0.6, 0.75, y), ry(0.1, -0.9, 0.3, y)); ch.hand('R', 'grip'); ch.hand('L', 'grip'); }});
+		const k = eIn(pr(T, at('sock') - 0.25, 0.35));
+		const hand = c.handPos('R');
+		cash(st, [hand.x, Math.max(0.08, hand.y - 0.05 - 0.12 * k), hand.z], PI / 2 + 0.4, 0.9 * (1 - 0.6 * k));
+		cam(st, [hand.x + 1.3, 0.75, hand.z + 1.25], [hand.x - 0.15, 0.55, hand.z], 40, 0, 0, T);
+		const m = P2(st, [hand.x, hand.y, hand.z]);
+		stext(st, '$11', m[0] + 260, m[1] - 260, 120, {prog: eOut(pr(t, 0.3, 0.3)), color: '#9ef08a'});
+		stext(st, '→ SOCK', m[0] + 300, m[1] - 120, 90, {prog: eOut(pr(T, at('sock') - 0.1, 0.3))});
+		keepHead(st, c, 0.1);
+	}},
+	// 26a. «At the starting line»: общий старт: сцена, арка START, репортёры болтают
+	{a: cut('at', 1), in: 'flash', f: ({st, t, u, T}) => {
+		st.lightShot('overcast_break', {...SUN, az: -60, focus: V(1596, 0, -3)});
+		const L = useT(st, T);
+		check(L, T); reporters(st, L, T); silver(st, L, T, 'wave');
+		put(st, 'kid', L.w(-1.4, 0, 0.6), {clip: 'Idle_Loop', ct: T, yaw: -PI / 2 - 0.6, face: {...FACES.happy}});
+		cam(st, L.w(lerp(5.5, 4.6, eIO(u)), 2.6, lerp(7.5, 6.8, u)), L.w(-3.6, 1.3, -3.2), 44, 0, 0, T);
+	}},
+	// 26b. «a woman in a silver jacket is trying to get»: она машет руками со сцены
+	{a: at('silver') - 0.35, in: 'whipR', f: ({st, t, u, T}) => {
+		st.lightShot('break_close', {...SUN, az: -40, focus: V(1594, 0, -6)});
+		st.gobo({on: false});
+		const L = useT(st, T);
+		check(L, T);
+		const c = silver(st, L, T, 'wave');
+		const hp = c.headPos();
+		cam(st, [hp.x + 0.7, hp.y - 0.15, hp.z + lerp(2.6, 2.2, eIO(u))], [hp.x, hp.y - 0.25, hp.z], 38, 0, 0, T);
+		keepHead(st, c, 0.12, 0.6);
+	}},
+	// 26c. «a bunch of reporters»: репортёры жуют, болтают по телефону, зевают
+	{a: at('bunch') - 0.1, in: 'whipL', f: ({st, t, u, T}) => {
+		st.lightShot('overcast_break', {...SUN, az: 40, focus: V(1595.4, 0, -1)});
+		const L = useT(st, T);
+		reporters(st, L, T);
+		cam(st, L.w(lerp(-4.3, -4.8, u), 1.55, 2.9), L.w(-4.6, 1.15, -1.1), 42, 0, 0, T);
+	}},
+	// 27. «to look at an enormous check»: огромный чек, она еле держит его; мел «ENORMOUS»
+	{a: at('look', 2) - 0.1, in: 'whipR', f: ({st, t, u, T}) => {
+		st.lightShot('overcast_break', {...SUN, az: -50, focus: V(1595, 0, -6)});
+		const L = useT(st, T);
+		check(L, T, 1);
+		silver(st, L, T, 'check', {...FACES.strain, sweat: 3, wobT: T});
+		cam(st, L.w(lerp(-3.2, -3.6, eIO(u)), 2.0, lerp(0.6, 0.0, eIO(u))), L.w(-4.6, 1.6, -5.8), 42, 0, 0, T);
+		const a = P2(st, L.w(-5.4, 2.5, -5.5)), b = P2(st, L.w(-2.6, 2.5, -5.0));
+		stext(st, 'ENORMOUS', (a[0] + b[0]) / 2, Math.min(a[1], b[1]) - 90, 110, {prog: eOut(pr(T, at('enormous') - 0.05, 0.4)), rot: -0.04});
+	}},
+	// 28a. «Everybody's looking at the dog»: все головы разом поворачиваются вправо
+	{a: cut('everybodys'), in: 'whipL', f: ({st, t, u, T}) => {
+		st.lightShot('overcast_break', {...SUN, az: 30, focus: V(1595, 0, -2)});
+		const L = useT(st, T);
+		const lk = eOut(pr(t, 0.2, 0.25));
+		reporters(st, L, T, lk);
+		check(L, T, 1);
+		silver(st, L, T, 'check', lk > 0.5 ? {...FACES.angry, mouth: 'gritted', sweat: 2} : {...FACES.strain, sweat: 3, wobT: T});
+		cam(st, L.w(lerp(0.4, 0.9, u), 1.7, 3.2), L.w(-5.0, 1.4, -2.8), 40, 0, 0, T);
+	}},
+	// 28b. «that just ran through the ribbon»: рыжая собака рвёт стартовую ленту и уносит обрывок как плащ
+	{a: at('dog', 2) - 0.15, in: 'whipR', f: ({st, t, u, T}) => {
+		st.lightShot('overcast_break', {...SUN, az: -70, focus: V(1600, 0, 0)});
+		const L = useT(st, T);
+		const tb = at('through') + 0.15;
+		const dx = TL.startX + 0.4 + (T - tb) * 7.5;
+		dog(st, L.w(dx, 0, 0.1), 0, T, 1, {s: 1.25});
+		const rL = (L.parts as any).ribL as THREE.Mesh, rR = (L.parts as any).ribR as THREE.Mesh;
+		const k = clamp((T - tb) / 0.4);
+		if (T > tb) {
+			rL.position.set(TL.startX + 0.4 + k * 0.6, 1.0 - 0.5 * k, -(TL.half + 0.35) * (1 - 0.6 * k) / 2); rL.rotation.set(-PI / 2 + k * 1.1, 0, -k * 0.9);
+			rR.position.set(dx - 0.3, 0.55, 0.1); rR.rotation.set(-PI / 2 + 0.4 * Math.sin(T * 20), 0, PI / 2);
+		} else { rL.position.set(TL.startX + 0.4, 1.0, -(TL.half + 0.35) / 2); rL.rotation.set(-PI / 2, 0, 0); rR.position.set(TL.startX + 0.4, 1.0, (TL.half + 0.35) / 2); rR.rotation.set(-PI / 2, 0, 0); }
+		reporters(st, L, T, 1);
+		cam(st, L.w(lerp(5.2, 5.8, u), 0.85, 4.2), L.w(lerp(-0.6, 1.4, eIO(u)), 0.75, 0), 44, 0, 0.004, T);
+		if (T > tb) st.ov.dust(L.v(TL.startX + 0.4, 0, 0), T - tb, {n: 12, radius: 1.1, size: 0.14, life: 0.9, seed: 9, color: '#f4e6c8'});
+		impactSeq(st, T - tb, {x: 900, y: 600, cards: 2, seed: 14, burst: false});
+	}},
+];
+export const act3: Shot[] = shots.map(driftWrap({}, {[cut('where')]: [['branch', {x: -0.9, y: 0.85, roll: -0.3, seed: 5}]]})).map(qaWrap);
