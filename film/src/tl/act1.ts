@@ -123,9 +123,9 @@ const shots: Shot[] = [
 		copies(st, L, T, {faces: {eDog: {...FACES.determined, mouth: 'gritted', sweat: 2 + t * 3, wobT: T}}});
 		hero(st, L, T);
 		const z = copyZ('eDog', T);
-		cam(st, L.w(6.4, 1.35, z + 0.6), L.w(2.2, 1.0, z - 0.2), 42, 0, 0.004, T);
+		cam(st, L.w(lerp(4.6, 4.2, u), 1.45, z + 3.4), L.w(2.0, 1.25, z - 0.1), 40, 0, 0.004, T);
 		const k = clamp(t / 1.4);
-		gull(st, L.w(lerp(5, 2.6, k), lerp(4.2, 2.15, eOut(k)), z + lerp(-3, -0.35, k)), PI * 0.1, T * 24, 1.4);
+		gull(st, L.w(lerp(4.4, 2.4, k), lerp(4.2, 2.2, eOut(k)), z + lerp(-2, 0.2, k)), PI * 0.1, T * 24, 1.0);
 	}},
 	// 7. «The one in the hospital gown is gaining on you»: из-за плеча героя; копия с капельницей догоняет, герой оглядывается в шоке
 	{a: cut('the', 2), in: 'whipR', f: ({st, t, u, T}) => {

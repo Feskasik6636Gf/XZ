@@ -85,7 +85,7 @@ const shots: Shot[] = [
 		kidAt(st, L, KIDP, PI - 0.25 * pt, T, {...FACES.happy, talk, eye: 'dot', look: [0.5 * pt, 0]}, {turn: [0, 0.5 * pt, 0],
 			pre: (c: any) => { if (pt > 0) { c.arm('R', ry(-0.95 * pt + 0.1, 0.2 * pt - 0.6 * (1 - pt), -0.2, 0), ry(-1, 0.3, -0.15, 0), pt); c.hand('R', 'point', pt); } }});
 		clerk(st, L, T);
-		cam(st, L.w(lerp(0.2, 0.45, eIO(u)), 1.45, -0.3), L.w(2.5, 1.15, -1.45), 44, 0, 0, T);
+		cam(st, L.w(lerp(-0.45, -0.15, eIO(u)), 1.55, 0.45), L.w(2.4, 1.35, -1.4), 44, 0, 0, T);
 	}},
 	// 14a. «Those are the boxes»: продавец, не поднимая глаз
 	{a: cut('those'), in: 'whipL', f: ({st, t, u, T}) => {
@@ -173,7 +173,7 @@ const shots: Shot[] = [
 		const kx = 60 - t * 0.9;
 		put(st, 'kid', L.w(kx, 0, -0.4), {clip: 'Walk_Loop', ct: t / 1.0, yaw: -PI / 2, face: {...FACES.strain, eye: 'half', sweat: 3, wobT: T}});
 		gull(st, L.w(kx + 1.5 - t * 2, 1.4 + Math.sin(T * 3) * 0.2, -1.2), -PI / 2, T * 20, 1.0);
-		cam(st, L.w(30, 1.5, 0.2), L.w(kx, 0.95, -0.4), 7.2 - u * 0.5, 0, 0.002, T);
+		cam(st, L.w(kx + 5, 1.7, 24), L.w(kx, 1.0, -0.4), 7.6 - u * 0.6, 0, 0.002, T);
 		const k = P2(st, L.w(kx, 2.0, -0.4));
 		stext(st, 'YOU', k[0], k[1] - 140, 110, {prog: eOut(pr(t, 0.12, 0.25))});
 		st.ov.chalk([[k[0], k[1] - 90], [k[0], k[1] - 10]], eOut(pr(t, 0.2, 0.2)), {w: 7, seed: 6});

@@ -32,7 +32,7 @@ function glow(st: Stage, L: L, xs: number[]) {
 }
 /** части локации, которые шоты двигают: вернуть в исходное (кадры рендерятся в любом порядке) */
 function useT(st: Stage, T: number) {
-	const L = useT(st, T); const p = L.parts as any;
+	const L = useTrail(st, T); const p = L.parts as any;
 	for (const c of p.caps as THREE.Mesh[]) { if (c.position.x > -12 && c.position.x < 80) (c.material as THREE.MeshBasicMaterial).color.set('#8fdcef'); c.scale.setScalar(1); }
 	p.ribL.position.set(TL.startX + 0.4, 1.0, -(TL.half + 0.35) / 2); p.ribL.rotation.set(-PI / 2, 0, 0);
 	p.ribR.position.set(TL.startX + 0.4, 1.0, (TL.half + 0.35) / 2); p.ribR.rotation.set(-PI / 2, 0, 0);
