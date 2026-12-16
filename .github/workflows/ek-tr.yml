@@ -1,0 +1,25 @@
+name: ek-tr
+on:
+  push:
+    branches: [echo-kai]
+    paths: ['.github/tr.txt']
+permissions: { contents: write }
+jobs:
+  tr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: false, matrix: { v: ["0 125", "125 250", "250 375", "375 500", "500 625", "625 760"] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - run: pip install -q faster-whisper
+      - run: |
+          mkdir -p out; set -- ${{ matrix.v }}; M=$(head -1 .github/tr.txt)
+          ffmpeg -y -loglevel error -i voice/src.mp3 -ac 1 -ar 16000 out/a.wav
+          N="$(printf %04d $1)"
+          python .github/tr.py out/a.wav out/w_$N.json $M $1 $2 | tee out/t_$N.txt
+          echo "N=$N" >> $GITHUB_ENV
+      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: bash .github/publish.sh tr out/w_${{ env.N }}.json out/t_${{ env.N }}.txt
