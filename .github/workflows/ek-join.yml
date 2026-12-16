@@ -13,9 +13,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: p
-        run: echo "rid=$(sed -n 1p join.txt | tr -d '[:space:]')" >> $GITHUB_OUTPUT
+        run: |
+          echo "r1=$(sed -n 1p join.txt | tr -d '[:space:]')" >> $GITHUB_OUTPUT
+          echo "r2=$(sed -n 2p join.txt | tr -d '[:space:]')" >> $GITHUB_OUTPUT
       - uses: actions/download-artifact@v4
-        with: { path: film/out/parts, pattern: "part-*", merge-multiple: true, run-id: "${{ steps.p.outputs.rid }}", github-token: "${{ secrets.GITHUB_TOKEN }}" }
+        with: { path: film/out/parts, pattern: "part-*", merge-multiple: true, run-id: "${{ steps.p.outputs.r1 }}", github-token: "${{ secrets.GITHUB_TOKEN }}" }
+      - uses: actions/download-artifact@v4
+        if: steps.p.outputs.r2 != ''
+        with: { path: film/out/parts, pattern: "part-*", merge-multiple: true, run-id: "${{ steps.p.outputs.r2 }}", github-token: "${{ secrets.GITHUB_TOKEN }}" }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg

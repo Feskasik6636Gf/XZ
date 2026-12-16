@@ -80,7 +80,7 @@ export class Stage {
 		this.buildLights(); this.buildSky(); this.buildYard(); this.buildRoom(); this.buildCast();
 		this.fg = new Foreground(this.scene, a);
 		// set dressing uses extra models (public/sets/*.glb) loaded here; the frame is held until they are in, then redrawn
-		const h = delayRender('set dressing', {timeoutInMilliseconds: 180000});
+		const h = delayRender('set dressing', {timeoutInMilliseconds: 900000, retries: 2});
 		loadSetAssets().then((x) => {
 			try { dressYard(this, x); dressFacade(this, x); dressRoof(this, x); dressRoom(this, x); } catch (e) { console.error('DRESS FAIL', e); }
 			this.dressed = true;
