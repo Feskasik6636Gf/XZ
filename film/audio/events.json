@@ -21,7 +21,8 @@
      0.0
     ]
    ],
-   "fade_out": 0.3
+   "fade_out": 0.3,
+   "lp": 5500
   },
   {
    "file": "audio/music/Funkorama.mp3",
@@ -44,7 +45,8 @@
      0.0
     ]
    ],
-   "fade_out": 0.6
+   "fade_out": 0.6,
+   "lp": 5500
   }
  ],
  "sfx": [
@@ -244,7 +246,7 @@
   ],
   [
    26.65,
-   "crowd"
+   "wind"
   ],
   [
    33.4,

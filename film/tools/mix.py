@@ -320,6 +320,7 @@ for m in EVJ.get('music', []):
     y = y[:, i0:]
     while y.shape[1] < need: y = np.concatenate([y, y], 1)      # короткий трек — повтор
     y = y[:, :need]; t1 = np.arange(y.shape[1]) / SR + a; g = np.ones(y.shape[1], np.float32)
+    if m.get('lp'): y = sosfilt(butter(4, float(m['lp']), 'lowpass', fs=SR, output='sos'), y, axis=1).astype(np.float32)   # мягче верх (хэты не «щёлкают»)
     for (x0, x1, depth) in m.get('dips', []): dip(g, t1, x0, x1, depth)
     for (x0, x1) in m.get('muffle', []):     # «зависание»: музыка глохнет фильтром, а не пропадает
         hang = np.clip((t1 - x0) / 0.15, 0, 1) * np.clip((x1 - t1) / 0.04, 0, 1)
