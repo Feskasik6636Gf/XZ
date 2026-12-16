@@ -30,7 +30,7 @@ export const RIM_Y = 3.05;
 export const BLD = {x: 0, z: 27.5, floors: 12, floorH: 3.016, h: 36.2, depth: 5.8, width: 10.3};
 export const ROOM = {x: 400, z: 0};
 
-export const FILM_GRADE = {expo: 0.8, sat: 1.18, lift: 0.08, setSat: 0.82};
+export const FILM_GRADE = {expo: 0.7, sat: 1.15, lift: 0.06, setSat: 0.82};
 export class Stage {
 	scene = new THREE.Scene();
 	cam = new THREE.PerspectiveCamera(35, W / H, 0.1, 1500);

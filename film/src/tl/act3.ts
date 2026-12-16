@@ -60,8 +60,8 @@ function silver(st: Stage, L: L, T: number, mode: 'wave' | 'check', face?: any) 
 	return put(st, 'silver', L.w(-5.9, 0.52, -6.4), {clip: 'Idle_Loop', ct: T, yaw,
 		face: face ?? {...FACES.happy, mouth: 'shout', jaw: 0.3, talk: 0.5 + 0.5 * Math.sin(T * 16), brow: 0.4},
 		pre: (c: any) => {
-			if (mode === 'wave') { const w = Math.sin(T * 9); c.arm('R', ry(-0.5, 0.85, 0.2, yaw), ry(-0.3 + 0.5 * w, 0.95, 0.1, yaw)); c.arm('L', ry(0.5, 0.85, 0.2, yaw), ry(0.3 - 0.5 * w, 0.95, 0.1, yaw)); c.hand('R', 'open'); c.hand('L', 'open'); }
-			else { c.arm('R', ry(0.15, 0.55, 0.8, yaw), ry(0.35, 0.75, 0.55, yaw)); c.arm('L', ry(0.4, 0.2, 0.9, yaw), ry(0.55, 0.45, 0.7, yaw)); c.hand('R', 'grip'); c.hand('L', 'grip'); c.bend(/^spine_0[123]$/, -0.08, 0, 0.1 * Math.sin(T * 5)); }
+			if (mode === 'wave') { const w = 0.5 + 0.5 * Math.sin(T * 9); c.arm('R', ry(-0.8, 0.55, 0.2, yaw), ry(-0.2 - 0.45 * w, 0.95, 0.15, yaw)); c.arm('L', ry(0.8, 0.55, 0.2, yaw), ry(0.2 + 0.45 * (1 - w), 0.95, 0.15, yaw)); c.hand('R', 'open'); c.hand('L', 'open'); }
+			else { c.arm('R', ry(-0.2, 0.42, 0.88, yaw), ry(0.05, 0.5, 0.86, yaw)); c.arm('L', ry(0.35, 0.3, 0.88, yaw), ry(0.25, 0.5, 0.83, yaw)); c.hand('R', 'grip'); c.hand('L', 'grip'); c.bend(/^spine_0[123]$/, -0.08, 0, 0.1 * Math.sin(T * 5)); }
 		}});
 }
 function check(L: L, T: number, wob = 0) {
@@ -83,13 +83,19 @@ const shots: Shot[] = [
 	{a: cut('where'), in: 'whipU', f: ({st, t, u, T}) => {
 		st.lightShot('overcast_break', {...SUN, az: -60, focus: V(1605, 0, -2)});
 		const L = useT(st, T);
-		put(st, 'kid', L.w(TL.stairX + 1.5 + t * 2.4, 0, -6.2 + t * 1.6), {clip: 'Jog_Fwd_Loop', ct: t * 0.8, yaw: 0.8, face: FACES.happy});
-		cam(st, L.w(lerp(20, 17, eIO(u)), lerp(11, 9.5, u), 17), L.w(3, 1.2, -3), 46, 0, 0, T);
+		const kx = -1.0 + t * 3.0;
+		put(st, 'kid', L.w(kx, 0, -0.4), {clip: 'Jog_Fwd_Loop', ct: (kx + 1) / 3, yaw: PI / 2, face: FACES.happy});
+		const jx2 = 16 - t * 3.0;
+		put(st, 'jogger', L.w(jx2, 0, 0.5), {clip: 'Jog_Fwd_Loop', ct: (16 - jx2) / 3, yaw: -PI / 2, face: FACES.determined});
+		cam(st, L.w(lerp(12, 10.5, eIO(u)), lerp(7.5, 6.2, u), 11), L.w(kx + 2.5, 1.0, -1.5), 42, 0, 0, T);
 	}},
 	// 20b. «the most expensive running trail on Earth»: кран вниз вдоль трассы, мел «$$$»
 	{a: at('the', 13) - 0.05, in: 'whipR', f: ({st, t, u, T}) => {
 		st.lightShot('overcast_break', {...SUN, az: -100, focus: V(1610, 0, 0)});
 		const L = useT(st, T);
+		const jx3 = 15 - t * 3.0;
+		put(st, 'jogger', L.w(jx3, 0, 0.45), {clip: 'Jog_Fwd_Loop', ct: (15 - jx3) / 3 + 0.4, yaw: -PI / 2, face: FACES.happy});
+		glow(st, L, [jx3]);
 		cam(st, L.w(lerp(-3, 2, eIO(u)), lerp(6.5, 2.4, eIO(u)), 6.5), L.w(14, 0.6, -1.0), 44, 0, 0, T);
 		const p = eOut(pr(T, at('expensive') - 0.1, 0.4));
 		const m = P2(st, L.w(7, 4.9, -6.95));
@@ -100,16 +106,18 @@ const shots: Shot[] = [
 	{a: cut('five', 2), in: 'whipL', f: ({st, t, u, T}) => {
 		st.lightShot('overcast_break', {...SUN, az: 80, focus: V(1612, 0, 0)});
 		const L = useT(st, T);
-		const x = 4 + t * 4;
-		cam(st, L.w(x, 0.45, 0.5), L.w(x + 12, 0.25, -0.2), 52, 0, 0.002, T);
+		const x = 4 + t * 4, kx = 8.5 + t * 3.0;
+		put(st, 'kid', L.w(kx, 0, -0.1), {clip: 'Jog_Fwd_Loop', ct: (kx - 8.5) / 3, yaw: PI / 2, face: {...FACES.happy, eye: 'wide'}});
+		cam(st, L.w(x, 0.55, 0.6), L.w(x + 12, 0.55, -0.2), 52, 0, 0.002, T);
 		bracket(st, L.w(x + 3, 0.04, -1.2), L.w(x + 40, 0.04, -1.2), eOut(pr(t, 0.2, 0.5)), '5 KM', {dy: -100, dx: 0, size: 120});
 	}},
 	// 22... 21b. «lined on both sides with little glass posts»: ряд стеклянных столбиков проносится мимо, огоньки
 	{a: at('lined') - 0.05, in: 'whipR', f: ({st, t, u, T}) => {
 		st.lightShot('overcast_break', {...SUN, az: 120, focus: V(1615, 0, 1.9)});
 		const L = useT(st, T);
-		const x = 10 + t * 2.2;
-		glow(st, L, [x + 3 + 6 * Math.sin(T * 2) ** 2]);
+		const x = 10 + t * 2.2, kx = x + 4.2;
+		put(st, 'kid', L.w(kx, 0, 0.6), {clip: 'Jog_Fwd_Loop', ct: (kx - 14.2) / 3, yaw: PI / 2, face: {...FACES.happy, eye: 'star', mouth: 'smile_open'}, turn: [0, 0.35, 0]});
+		glow(st, L, [kx]);
 		cam(st, L.w(x, 0.75, 3.1), L.w(x + 6, 0.65, 1.7), 40, 0.03, 0, T);
 		const p = eOut(pr(T, at('glass') - 0.1, 0.3));
 		const g = P2(st, L.w(x + 2.5, 0.9, 1.95));
@@ -167,7 +175,7 @@ const shots: Shot[] = [
 		const L = useT(st, T);
 		const k = eOut(pr(t, 0.35, 0.35));
 		put(st, 'kid', L.w(-3.3 + 0.35 * k, 0, -1.5), {clip: 'Idle_Loop', ct: T, yaw: PI * 0.85, face: {...FACES.happy, eye: 'star', mouth: 'smile_open', blush: 0.3}, turn: [0.1, 0.3 * k, -0.25 * k]});
-		cam(st, L.w(-2.4, 1.2, lerp(0.6, 0.35, u)), L.w(-2.4, 1.18, -2.35), 40, 0, 0, T);
+		cam(st, L.w(-2.0, 1.45, lerp(1.3, 1.05, u)), L.w(-2.6, 1.35, -2.35), 44, 0, 0, T);
 		const p = eOut(pr(T, at('free') - 0.1, 0.25));
 		if (p > 0) { const s = P2(st, L.w(-2.4, 1.2, -2.33)); st.ov.chalk(Array.from({length: 25}, (_, i) => { const a = i / 24 * PI * 2.1; return [s[0] + Math.cos(a) * 440, s[1] + Math.sin(a) * 200] as [number, number]; }), p, {w: 8, seed: 7}); }
 	}},
@@ -231,7 +239,7 @@ const shots: Shot[] = [
 		reporters(st, L, T, lk);
 		check(L, T, 1);
 		silver(st, L, T, 'check', lk > 0.5 ? {...FACES.angry, mouth: 'gritted', sweat: 2} : {...FACES.strain, sweat: 3, wobT: T});
-		cam(st, L.w(lerp(0.4, 0.9, u), 1.7, 3.2), L.w(-5.0, 1.4, -2.8), 40, 0, 0, T);
+		cam(st, L.w(lerp(3.0, 3.4, u), 1.8, 4.6), L.w(-5.0, 1.4, -2.8), 40, 0, 0, T);
 	}},
 	// 28b. «that just ran through the ribbon»: рыжая собака рвёт стартовую ленту и уносит обрывок как плащ
 	{a: at('dog', 2) - 0.15, in: 'whipR', f: ({st, t, u, T}) => {
@@ -247,7 +255,7 @@ const shots: Shot[] = [
 			rR.position.set(dx - 0.3, 0.55, 0.1); rR.rotation.set(-PI / 2 + 0.4 * Math.sin(T * 20), 0, PI / 2);
 		} else { rL.position.set(TL.startX + 0.4, 1.0, -(TL.half + 0.35) / 2); rL.rotation.set(-PI / 2, 0, 0); rR.position.set(TL.startX + 0.4, 1.0, (TL.half + 0.35) / 2); rR.rotation.set(-PI / 2, 0, 0); }
 		reporters(st, L, T, 1);
-		cam(st, L.w(lerp(5.2, 5.8, u), 0.85, 4.2), L.w(lerp(-0.6, 1.4, eIO(u)), 0.75, 0), 44, 0, 0.004, T);
+		cam(st, L.w(lerp(7.0, 7.6, u), 1.0, 2.6), L.w(lerp(-0.6, 1.4, eIO(u)), 0.75, 0), 40, 0, 0.004, T);
 		if (T > tb) st.ov.dust(L.v(TL.startX + 0.4, 0, 0), T - tb, {n: 12, radius: 1.1, size: 0.14, life: 0.9, seed: 9, color: '#f4e6c8'});
 		impactSeq(st, T - tb, {x: 900, y: 600, cards: 2, seed: 14, burst: false});
 	}},
