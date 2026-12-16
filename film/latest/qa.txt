@@ -1,0 +1,23 @@
+X T-поза (руки горизонтально в стороны): 54
+     QA_TPOSE rep1 T=54.050 f=2162
+     QA_TPOSE rep1 T=54.075 f=2163
+     QA_TPOSE rep1 T=54.150 f=2166
+     QA_TPOSE rep1 T=54.175 f=2167
+     QA_TPOSE rep1 T=54.250 f=2170
+     QA_TPOSE rep1 T=54.275 f=2171
+     QA_TPOSE rep1 T=54.350 f=2174
+     QA_TPOSE rep1 T=54.375 f=2175
+X рука сквозь голову/торс: 169
+     QA_HIT f=1067 mate2_r seg1 -> head mate2 d=0.152 r=0.195
+     QA_HIT f=1068 mate2_r seg1 -> head mate2 d=0.153 r=0.195
+     QA_HIT f=1069 mate2_r seg1 -> head mate2 d=0.141 r=0.195
+     QA_HIT f=1070 mate2_r seg1 -> head mate2 d=0.142 r=0.195
+     QA_HIT f=1071 mate2_r seg1 -> head mate2 d=0.142 r=0.195
+     QA_HIT f=1072 mate2_r seg1 -> head mate2 d=0.143 r=0.195
+     QA_HIT f=1073 mate2_r seg1 -> head mate2 d=0.144 r=0.195
+     QA_HIT f=1074 mate2_r seg1 -> head mate2 d=0.145 r=0.195
+X поймана поза привязки: 1
+     bind pose caught: rep1 (last play: Consume) at put (http://localhost:3000/bundle.js:76072:5) < at http://localhost:3000/bundle.js:77431:5 < at Array.forEach (<a
+X подпись выходит из безопасной зоны кадра: 1
+     QA_TEXT
+QA: 225 проблем — исправить до показа
