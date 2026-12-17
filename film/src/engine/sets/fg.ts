@@ -137,7 +137,7 @@ export class Foreground {
 			if (kind === 'lamp' && this.a.glb.lamp) { const l = prop(this.a, 'lamp', {h: 6}); g.add(l); }
 			else { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 4.2, 12), toon('#3c3a4a', {rim: 0.6})); p.position.y = 2.1; p.castShadow = true; g.add(p);
 				// a paper ad taped round the post
-				const [c, x] = canvas(256, 256); x.fillStyle = '#efe6d0'; x.fillRect(0, 0, 256, 256); x.fillStyle = INK; x.font = '900 46px Montserrat'; x.textAlign = 'center'; x.fillText('СДАМ', 128, 80); x.font = '700 26px Montserrat'; x.fillText('1-комн. кв.', 128, 130);
+				const [c, x] = canvas(256, 256); x.fillStyle = '#efe6d0'; x.fillRect(0, 0, 256, 256); x.fillStyle = INK; x.font = '900 46px Montserrat'; x.textAlign = 'center'; x.fillText('FOR RENT', 128, 80); x.font = '700 26px Montserrat'; x.fillText('1 bedroom', 128, 130);
 				for (let i = 0; i < 7; i++) { x.save(); x.translate(20 + i * 34, 200); x.rotate(Math.PI / 2); x.font = '600 18px Montserrat'; x.fillText('067-41', 0, 0); x.restore(); }
 				const ad = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.3, 16, 1, true, -1.2, 2.4), toon('#ffffff', {map: tex(c, {repeat: false})})); ad.position.y = 1.55; g.add(ad); }
 		} else if (kind === 'bench') {

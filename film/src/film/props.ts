@@ -7,7 +7,7 @@ import {toon, V} from '../engine/core';
 import {canvas, tex, rng} from '../kit/location';
 
 const PI = Math.PI;
-type Rig = {dog: Dog; hot: THREE.Group[]; iv: THREE.Group; crowd: THREE.Mesh[]; cash: THREE.Group; seagull: THREE.Group; binoc: THREE.Group; ybox: THREE.Group; all: THREE.Object3D[]};
+type Rig = {dog: Dog; hot: THREE.Group[]; iv: THREE.Group; crowd: THREE.Mesh[]; cash: THREE.Group; seagull: THREE.Group; binoc: THREE.Group; ybox: THREE.Group; press: THREE.Group[]; all: THREE.Object3D[]};
 type Dog = {g: THREE.Group; legs: THREE.Group[]; tail: THREE.Group; head: THREE.Group; tongue: THREE.Mesh; ears: THREE.Mesh[]};
 
 function mk(geo: THREE.BufferGeometry, col: string, p: number[] = [0, 0, 0], s: number[] = [1, 1, 1]) {
@@ -51,7 +51,7 @@ function cashGroup() {
 	for (let i = 0; i < 4; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.156, 0.066), toon('#ffffff', {map: i === 0 ? (() => { const [c2, x2] = canvas(256, 120); x2.drawImage(c, 0, 0); x2.fillStyle = '#9ad8a0'; x2.fillRect(70, 20, 120, 80); x2.fillStyle = '#2f6a3a'; x2.font = '900 58px Montserrat'; x2.textAlign = 'center'; x2.fillText('$10', 128, 82); return tex(c2, {repeat: false}); })() : t, side: THREE.DoubleSide})); m.rotation.x = -PI / 2; m.position.set(i * 0.03, 0.002 * i, i * 0.012); m.rotation.z = (i - 1.5) * 0.15; g.add(m); }
 	const [cc, cx] = canvas(256, 128); cx.fillStyle = '#fff6c8'; cx.fillRect(0, 0, 256, 128); cx.setLineDash([10, 8]); cx.strokeStyle = '#c0302a'; cx.lineWidth = 6; cx.strokeRect(6, 6, 244, 116);
 	cx.fillStyle = '#c0302a'; cx.font = '900 40px Montserrat'; cx.textAlign = 'center'; cx.fillText('10% OFF', 128, 60); cx.font = '600 22px Montserrat'; cx.fillText('ONE PAIR ONLY', 128, 95);
-	const cp = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.08), toon('#ffffff', {map: tex(cc, {repeat: false}), side: THREE.DoubleSide})); cp.rotation.x = -PI / 2; cp.position.set(0.2, 0.01, 0.02); cp.rotation.z = 0.2; g.add(cp);
+	const cp = new THREE.Mesh(new THREE.PlaneGeometry(0.21, 0.105), toon('#ffffff', {map: tex(cc, {repeat: false}), side: THREE.DoubleSide})); cp.rotation.x = -PI / 2; cp.position.set(0.2, 0.01, 0.02); cp.rotation.z = 0.2; g.add(cp);
 	g.visible = false; return g;
 }
 function seagull() {
@@ -59,7 +59,18 @@ function seagull() {
 	const b = mk(new THREE.CapsuleGeometry(0.08, 0.22, 6, 10), W); b.rotation.z = PI / 2; g.add(b);
 	g.add(mk(new THREE.SphereGeometry(0.07, 10, 8), W, [0.17, 0.05, 0]));
 	const bk = mk(new THREE.ConeGeometry(0.025, 0.09, 6), '#ffb02a', [0.26, 0.04, 0]); bk.rotation.z = -PI / 2; g.add(bk);
-	for (const s of [-1, 1]) { const w = new THREE.Group(); w.position.set(0, 0.04, s * 0.06); const wm = mk(new THREE.BoxGeometry(0.2, 0.015, 0.45), G, [0, 0, s * 0.22]); w.add(wm); w.name = 'w' + s; g.add(w); }
+	// r3: real swept wings (tapered, grey tip) instead of flat boxes; tail fan
+	const wingGeo = (pts: number[][]) => { const sh = new THREE.Shape(); sh.moveTo(pts[0][0], pts[0][1]); for (const q of pts.slice(1)) sh.lineTo(q[0], q[1]); const gg = new THREE.ExtrudeGeometry(sh, {depth: 0.012, bevelEnabled: false}); gg.rotateX(PI / 2); gg.translate(0, 0.006, 0); return gg; };
+	const WG = wingGeo([[0.09, 0], [-0.07, 0], [-0.13, 0.22], [-0.2, 0.46], [-0.1, 0.44], [0.0, 0.26], [0.06, 0.1]]);
+	const TG = wingGeo([[-0.12, 0.3], [-0.2, 0.46], [-0.1, 0.44], [-0.04, 0.34]]);
+	for (const s of [-1, 1]) {
+		const w = new THREE.Group(); w.position.set(0, 0.05, s * 0.05);
+		const wm = mk(WG, W); const tip = mk(TG, '#3a3a48'); tip.position.y = 0.002;
+		for (const m of [wm, tip]) (m.material as any).side = THREE.DoubleSide;
+		if (s < 0) { wm.scale.z = -1; tip.scale.z = -1; }
+		w.add(wm, tip); w.name = 'w' + s; g.add(w);
+	}
+	const tail = mk(wingGeo([[-0.12, -0.06], [-0.3, -0.1], [-0.3, 0.1], [-0.12, 0.06]]), G); tail.position.y = 0.02; g.add(tail);
 	g.add(mk(new THREE.SphereGeometry(0.015, 6, 6), '#1a1420', [0.21, 0.08, 0.05]));
 	g.visible = false; return g;
 }
@@ -91,7 +102,8 @@ export function rig(st: Stage): Rig {
 	const gull = seagull(); st.scene.add(gull);
 	const binoc = binoculars(); st.scene.add(binoc);
 	const ybox = new THREE.Group(); { const m = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.26, 0.44), toon('#ffd23a')); m.castShadow = true; ybox.add(m); const lid = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.05, 0.46), toon('#ffe46a')); lid.position.y = 0.13; ybox.add(lid); const st2 = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.06, 0.3), toon('#e8a82a')); st2.position.set(-0.31, 0, 0); ybox.add(st2); ybox.visible = false; st.scene.add(ybox); }
-	const r: Rig = {dog, hot, iv, crowd, cash, seagull: gull, binoc, ybox, all: [dog.g, ...hot, iv, ...crowd, cash, gull, binoc, ybox]};
+	const press = pressKit(); for (const g of press) st.scene.add(g);
+	const r: Rig = {dog, hot, iv, crowd, cash, seagull: gull, binoc, ybox, press, all: [dog.g, ...hot, iv, ...crowd, cash, gull, binoc, ybox, ...press]};
 	const reset0 = st.reset.bind(st); st.reset = () => { reset0(); for (const o of r.all) o.visible = false; };
 	s.__ekRig = r; return r;
 }
@@ -133,6 +145,32 @@ export function gull(st: Stage, p: number[], yaw: number, flap: number, s = 1) {
 	const g = rig(st).seagull; g.visible = true; g.position.set(p[0], p[1], p[2]); g.rotation.set(0, yaw, Math.sin(flap * 0.5) * 0.1); g.scale.setScalar(s);
 	for (const ch of g.children) if (ch.name === 'w1' || ch.name === 'w-1') ch.rotation.x = (ch.name === 'w1' ? 1 : -1) * Math.sin(flap) * 0.8;
 	return g;
+}
+/** r3: reporters' kit: [0] hand microphone with a station cube, [1] notepad with a pen, [2] shoulder TV camera with a red tally light */
+function pressKit(): THREE.Group[] {
+	const mic = new THREE.Group();
+	mic.add(mk(new THREE.CylinderGeometry(0.022, 0.016, 0.22, 10), '#2a2a33', [0, 0.11, 0]));
+	mic.add(mk(new THREE.SphereGeometry(0.045, 12, 10), '#9aa0b0', [0, 0.25, 0]));
+	mic.add(mk(new THREE.BoxGeometry(0.075, 0.06, 0.075), '#e8503a', [0, 0.17, 0]));
+	const pad = new THREE.Group();
+	pad.add(mk(new THREE.BoxGeometry(0.11, 0.16, 0.012), '#fff6d8', [0, 0, 0]));
+	pad.add(mk(new THREE.BoxGeometry(0.115, 0.02, 0.016), '#e8503a', [0, 0.085, 0]));
+	for (let i = 0; i < 4; i++) pad.add(mk(new THREE.BoxGeometry(0.08, 0.006, 0.014), '#7a8aa8', [0, 0.045 - i * 0.028, 0.002]));
+	const pen = mk(new THREE.CylinderGeometry(0.006, 0.006, 0.13, 6), '#3a5ad8', [0.07, -0.02, 0.02]); pen.rotation.z = 0.5; pad.add(pen);
+	const tv = new THREE.Group();
+	tv.add(mk(new THREE.BoxGeometry(0.42, 0.2, 0.16), '#2f3442', [0, 0, 0]));
+	const lens = mk(new THREE.CylinderGeometry(0.06, 0.07, 0.18, 14), '#1a1c24', [0.29, 0, 0]); lens.rotation.z = PI / 2; tv.add(lens);
+	tv.add(mk(new THREE.CylinderGeometry(0.05, 0.05, 0.01, 14), '#7ad0ff', [0.385, 0, 0]));
+	(tv.children[tv.children.length - 1] as THREE.Mesh).rotation.z = PI / 2;
+	tv.add(mk(new THREE.BoxGeometry(0.2, 0.05, 0.05), '#14121c', [-0.02, 0.13, 0]));
+	tv.add(mk(new THREE.SphereGeometry(0.018, 8, 6), '#ff3030', [0.15, 0.12, 0.06]));
+	tv.add(mk(new THREE.BoxGeometry(0.12, 0.08, 0.005), '#ffffff', [-0.05, 0.02, 0.083]));
+	for (const g of [mic, pad, tv]) g.visible = false;
+	return [mic, pad, tv];
+}
+/** place one press prop: i = 0 mic, 1 notepad, 2 TV camera; p = position, yaw = facing */
+export function press(st: Stage, i: number, p: THREE.Vector3 | number[], yaw: number, tilt = 0) {
+	const g = rig(st).press[i]; g.visible = true; const v = p as any; g.position.set(v.x ?? v[0], v.y ?? v[1], v.z ?? v[2]); g.rotation.set(0, yaw, tilt); return g;
 }
 export function cash(st: Stage, p: number[], yaw = 0, s = 1) { const g = rig(st).cash; g.visible = true; g.position.set(p[0], p[1], p[2]); g.rotation.set(0, yaw, 0); g.scale.setScalar(s); return g; }
 export function binocs(st: Stage, c: Char) {

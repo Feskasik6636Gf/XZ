@@ -14,11 +14,11 @@ export function cam(st: Stage, p: number[], l: number[], fov = 35, roll = 0, sh 
 	const u = Math.min(1, Math.max(0, S.t / S.d)), a = S.amp;
 	// side vector (horizontal, perpendicular to the view)
 	const hx = -dz, hz = dx; const hl = Math.hypot(hx, hz) || 1;
-	const side = a * S.dir * dist * 0.03 * (u - 0.5);
-	const up = a * dist * (0.006 * Math.sin(S.T * 1.3) + 0.008 * (u - 0.5));
+	const side = a * S.dir * dist * 0.05 * (u - 0.5);
+	const up = a * dist * (0.006 * Math.sin(S.T * 1.3) + 0.012 * (u - 0.5));
 	const q = [p[0] + hx / hl * side, p[1] + up, p[2] + hz / hl * side];
 	const lq = [l[0] + hx / hl * side * 0.35, l[1] + up * 0.35, l[2] + hz / hl * side * 0.35];
-	cam0(st, q, lq, fov * (1 - a * 0.045 * u), roll + a * 0.006 * Math.sin(S.T * 0.9), sh, T);
+	cam0(st, q, lq, fov * (1 - a * 0.07 * u), roll + a * 0.006 * Math.sin(S.T * 0.9), sh, T);
 }
 /** wrap a shot so cam() knows the shot clock; amp per shot (0 = off) */
 export const driftWrap = (amp: Record<number, number> = {}, fg: FgList = {}) => (s: Shot, i: number): Shot => ({...s, f: (a: any) => {

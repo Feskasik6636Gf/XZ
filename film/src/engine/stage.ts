@@ -30,7 +30,7 @@ export const RIM_Y = 3.05;
 export const BLD = {x: 0, z: 27.5, floors: 12, floorH: 3.016, h: 36.2, depth: 5.8, width: 10.3};
 export const ROOM = {x: 400, z: 0};
 
-export const FILM_GRADE = {expo: 0.7, sat: 1.15, lift: 0.06, setSat: 0.82};
+export const FILM_GRADE = {expo: 0.66, sat: 1.15, lift: 0.035, setSat: 0.82};
 export class Stage {
 	scene = new THREE.Scene();
 	cam = new THREE.PerspectiveCamera(35, W / H, 0.1, 1500);
@@ -326,7 +326,7 @@ export class Stage {
 		// poster
 		const pc = document.createElement('canvas'); pc.width = 256; pc.height = 360; const px = pc.getContext('2d')!;
 		px.fillStyle = '#f26b3a'; px.fillRect(0, 0, 256, 360); px.fillStyle = '#1b1730'; px.beginPath(); px.arc(128, 150, 78, 0, 7); px.fill(); px.strokeStyle = '#f26b3a'; px.lineWidth = 6; px.beginPath(); px.moveTo(50, 150); px.lineTo(206, 150); px.moveTo(128, 72); px.lineTo(128, 228); px.stroke();
-		px.fillStyle = '#fff'; px.font = '900 44px Montserrat'; px.textAlign = 'center'; px.fillText('ВЫШЕ', 128, 300);
+		px.fillStyle = '#fff'; px.font = '900 44px Montserrat'; px.textAlign = 'center'; px.fillText('HIGHER', 128, 300);
 		const pt = new THREE.CanvasTexture(pc); pt.colorSpace = THREE.SRGBColorSpace;
 		const poster = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.84), new THREE.MeshBasicMaterial({map: pt})); poster.position.set(-1.6, 1.6, -1.585); r.add(poster);
 		// chalk marks canvas on the back wall (centre x=0, from floor to 2.5m, 1px = 2.5mm)

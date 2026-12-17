@@ -73,7 +73,7 @@ if (DEBUG.startsWith('fxdemo')) {
 			lab('chalk() prog=' + p.toFixed(2), 440, 80);
 			ov.circle(300, 420, 150, 110, clamp(t / 0.9), {w: 7, seed: 3});
 			lab('circle()', 300, 260);
-			ov.text('+1 см', 300, 700, 120, {prog: clamp(t / 0.8), stroke: '#241a26', sw: 14});
+			ov.text('+1 cm', 300, 700, 120, {prog: clamp(t / 0.8), stroke: '#241a26', sw: 14});
 			lab('text() wipe', 300, 600);
 			ov.chalkText('3 650', 860, 520, 170, clamp((t - 0.2) / 0.8));
 			lab('chalkText()', 860, 400);

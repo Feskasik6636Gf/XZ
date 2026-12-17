@@ -29,6 +29,8 @@ jobs:
         run: |
           set +e
           git fetch -q --depth 1 origin echo-kai-out && git show origin/echo-kai-out:audio/latest/mix.wav > audio/mix.wav && ls -la audio/mix.wav
+          DUR=$(grep -oP 'export const DUR\s*=\s*\K[\d.]+' src/film/film.ts); FS=$(python3 -c "print(round($DUR-0.22,3))")
+          ffmpeg -y -loglevel error -i audio/mix.wav -t $DUR -af "afade=t=out:st=$FS:d=0.22" audio/mix_t.wav && mv audio/mix_t.wav audio/mix.wav; echo "audio trimmed to $DUR"
           cd out/parts; for i in 0 1 2 3 4 5; do [ -f p$i.mp4 ] || { echo "MISSING p$i"; exit 1; }; echo "file 'p$i.mp4'" >> list.txt; done
           ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy ../film_video.mp4; cd ../..
           cat out/parts/render_*.log > out/render_all.log; grep -ohE '(QA_[A-Z]+|\[cast\]|\[words\])[^"]{0,200}' out/render_all.log | sort | uniq > out/qa_full.txt; wc -l out/qa_full.txt

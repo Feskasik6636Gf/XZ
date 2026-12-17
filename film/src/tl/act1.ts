@@ -73,8 +73,8 @@ const shots: Shot[] = [
 		const L = useBridge(st, T);
 		const c = hero(st, L, T, {...FACES.determined, look: [t > 0.35 ? -0.7 : 0, 0], brow: t > 0.35 ? 0.4 : -0.7, sweat: 2 + t * 2, wobT: T}, [0, t > 0.35 ? -0.35 * eOut(pr(t, 0.35, 0.25)) : 0]);
 		const hp = c.headPos();
-		cam(st, [hp.x + 0.5, hp.y + 0.05, hp.z + lerp(1.45, 1.3, u)], [hp.x, hp.y - 0.05, hp.z], 34, 0, 0.004, T);
-		keepHead(st, c, 0.08);
+		cam(st, [hp.x + 0.75, hp.y + 0.12, hp.z + lerp(2.45, 2.15, u)], [hp.x, hp.y - 0.3, hp.z], 34, 0, 0.004, T);
+		keepHead(st, c, 0.12);
 	}},
 	// 3. «copies of you»: разворот назад, в тумане вырастает стена бегущих силуэтов; мел «×1000»
 	{a: cut('copies'), in: 'whipL', f: ({st, t, u, T}) => {
@@ -88,7 +88,7 @@ const shots: Shot[] = [
 		stext(st, '×1000', ap[0], ap[1], 150, {prog: eOut(pr(t, 0.3, 0.4)), rot: -0.08});
 	}},
 	// 4. «come screaming out of the fog»: низко у настила, лавина ног на камеру; кадр-удар
-	{a: cut('come'), in: 'flash', f: ({st, t, u, T}) => {
+	{a: cut('come'), in: 'whipL', f: ({st, t, u, T}) => {
 		st.lightShot('sunset_low_back', {...FOG, haze: 0.7, az: 160, focus: V(1000, 0, zY(T) - 6)});
 		const L = useBridge(st, T);
 		hero(st, L, T, FACES.scared);
@@ -105,16 +105,16 @@ const shots: Shot[] = [
 	{a: cut('One'), in: 'whipR', f: ({st, t, u, T}) => {
 		st.lightShot('sunset_front_warm', {...FOG, haze: 0.55, focus: V(1000, 0, copyZ('eTooth', T))});
 		const L = useBridge(st, T);
-		copies(st, L, T, {faces: {eTooth: {...FACES.grin, mouth: 'teeth', brow: -0.8, eye: 'angry', look: [0.2, 0]}}});
+		copies(st, L, T, {faces: {eTooth: {...FACES.grin, mouth: 'grin', chip: 1, brow: -0.8, eye: 'angry', look: [0.2, 0]}}});
 		hero(st, L, T);
 		const c = st.chars.eTooth; const hp = c.headPos();
-		cam(st, [hp.x + 0.9, hp.y + 0.05, hp.z + lerp(2.9, 2.3, eIO(u))], [hp.x - 0.05, hp.y - 0.25, hp.z], 36, 0, 0.004, T);
-		keepHead(st, c, 0.08);
-		const m = P2(st, [hp.x, hp.y - 0.07, hp.z + 0.27]);
+		cam(st, [hp.x + 0.75, hp.y + 0.05, hp.z + lerp(2.7, 2.35, eIO(u))], [hp.x - 0.05, hp.y - 0.22, hp.z], 36, 0, 0.004, T);
+		keepHead(st, c, 0.1);
+		const m = P2(st, [hp.x + 0.02, hp.y - 0.15, hp.z + 0.27]);
 		const p = eOut(pr(t, at('tooth') - at('One') - 0.15, 0.35));
-		st.ov.chalk([[m[0] + 330, m[1] - 210], [m[0] + 140, m[1] - 70], [m[0] + 50, m[1] - 10]], p, {w: 8, seed: 4});
-		if (p > 0.9) st.ov.chalk([[m[0] + 50, m[1] - 10], [m[0] + 95, m[1] - 15]], 1, {w: 8, seed: 5}), st.ov.chalk([[m[0] + 50, m[1] - 10], [m[0] + 70, m[1] - 52]], 1, {w: 8, seed: 6});
-		stext(st, 'CHIPPED', m[0] + 420, m[1] - 250, 92, {prog: clamp((p - 0.4) * 2)});
+		st.ov.chalk([[m[0] + 470, m[1] + 140], [m[0] + 230, m[1] + 70], [m[0] + 40, m[1] + 18]], p, {w: 8, seed: 4});
+		if (p > 0.9) st.ov.chalk([[m[0] + 40, m[1] + 18], [m[0] + 88, m[1] + 12]], 1, {w: 8, seed: 5}), st.ov.chalk([[m[0] + 40, m[1] + 18], [m[0] + 78, m[1] + 52]], 1, {w: 8, seed: 6});
+		stext(st, 'BROKEN TOOTH', Math.min(m[0] + 560, 1500), m[1] + 210, 88, {prog: clamp((p - 0.4) * 2)});
 	}},
 	// 6. «One's dressed as a hot dog»: сбоку, проезд вместе с хот-догом; за горчицей пикирует чайка
 	{a: cut("One's"), in: 'whipL', f: ({st, t, u, T}) => {
@@ -132,11 +132,18 @@ const shots: Shot[] = [
 		st.lightShot('sunset_low_back', {...FOG, haze: 0.6, az: 150, focus: V(1000, 0, zY(T) - 2)});
 		const L = useBridge(st, T);
 		const look = eOut(pr(T, at('gaining') - 0.1, 0.3));
-		const h = hero(st, L, T, look > 0.1 ? {...FACES.shocked, look: [0.6, 0]} : FACES.determined, [0, -1.1 * look, 0.1 * look]);
+		const h = hero(st, L, T, look > 0.1 ? {...FACES.shocked, look: [-0.7, 0], sweat: 3, wobT: T} : {...FACES.determined, sweat: 2, wobT: T}, [0, -0.45 * look, 0.08 * look]);
 		copies(st, L, T, {faces: {eGown: {...FACES.grin, eye: 'happy', mouth: 'smile_open', blush: 0.3}}});
 		const z = zY(T); const hp = h.headPos();
-		cam(st, [hp.x + 0.75, hp.y + 0.35, z + 1.6], L.w(0.3, 1.25, z - 2.8), 44, -0.02, 0.004, T);
-		if (look > 0.5) stext(st, '!', P2(st, [hp.x, hp.y + 0.45, hp.z])[0], P2(st, [hp.x, hp.y + 0.45, hp.z])[1], 130, {prog: 1});
+		// r3: reverse angle from ahead of the runners — hero's face (not the back of his head) and the gown copy closing in over his shoulder
+		cam(st, [hp.x + 1.1, hp.y + 0.15, z + lerp(4.4, 3.9, u)], L.w(0.45, 1.2, z - 1.0), 42, 0.02, 0.004, T);
+		keepHead(st, h, 0.1);
+		const gw = st.chars.eGown; const gp = gw.headPos();
+		const gq = P2(st, [gp.x, gp.y - 0.55, gp.z]);
+		const pg = eOut(pr(t, 0.25, 0.4));
+		st.ov.chalk([[gq[0] - 330, gq[1] + 150], [gq[0] - 170, gq[1] + 60], [gq[0] - 70, gq[1] + 10]], pg, {w: 7, seed: 12});
+		stext(st, 'HOSPITAL GOWN', Math.max(gq[0] - 380, 300), gq[1] + 230, 80, {prog: clamp((pg - 0.4) * 2), rot: -0.04});
+		if (look > 0.5) { const q = P2(st, [hp.x, hp.y + 0.5, hp.z]); stext(st, '!', q[0], q[1], 130, {prog: 1}); }
 	}},
 	// 8. «And the skinny kid in the yellow shirt»: наезд сквозь толпу: позади всех худой подросток в жёлтом, спотыкается о шнурок
 	{a: cut('And'), in: 'zoom', f: ({st, t, u, T}) => {
@@ -157,7 +164,7 @@ const shots: Shot[] = [
 		const z = zK(T);
 		cam(st, L.w(4.6, 1.05, z + 0.4), L.w(KX, 0.9, z), 40, 0, 0.003, T);
 		// чайка лениво летит над настилом рядом с ним и легко его обгоняет
-		gull(st, L.w(KX + 0.9, 0.12 + Math.abs(Math.sin(T * 14)) * 0.05, z - 1.2 + t * 1.6), 0, T * 8, 0.8);
+		gull(st, L.w(KX + 1.1, 0.75 + Math.sin(T * 5) * 0.08, z - 1.6 + t * 4.2), 0, T * 14, 0.9);
 		const p = eOut(pr(t, at('slowest') - (T - t) + 0.05, 0.35));
 		const k = P2(st, L.w(KX, 2.1, z));
 		stext(st, 'SLOWEST', k[0], k[1] - 40, 120, {prog: p, rot: -0.05});
@@ -171,13 +178,19 @@ const shots: Shot[] = [
 		const d = pr(T, at('million') - 0.1, 0.3);
 		const c = kid(st, L, T, d > 0 ? {...FACES.determined, brow: -1, eye: 'angry', mouth: 'gritted', sweat: 2, vein: 0.5 * d} : {...FACES.strain, eye: 'half', sweat: 3, wobT: T});
 		const hp = c.headPos();
-		const k = lerp(1.25, 1.0, eIO(u));
-		cam(st, [hp.x - 0.35 * k, hp.y + 0.02, hp.z + 1.25 * k], [hp.x, hp.y - 0.04, hp.z], 34, 0, 0.004, T);
-		keepHead(st, c, 0.08);
+		const k = lerp(2.0, 1.75, eIO(u));
+		cam(st, [hp.x - 0.35 * k, hp.y + 0.08, hp.z + 1.25 * k], [hp.x, hp.y - 0.3, hp.z], 34, 0, 0.004, T);
+		keepHead(st, c, 0.12);
 		const pm = eOut(pr(T, at('million') - 0.05, 0.35));
 		stext(st, '$1,000,000', 1380, 300, 140, {prog: pm, rot: -0.06, color: '#ffe25a'});
 		const hit = end('dollars') + 0.04 - (T - t);
 		impactSeq(st, t - hit, {x: 1380, y: 300, cards: 2, seed: 8});
+		if (t > hit) { // r3: secondary layers after the hit: sparks, shock marks, rising dust at his feet, a ring
+			const s2 = t - hit; st.ov.sparks([1380, 300], s2, {n: 14, speed: 900, seed: 21, life: 0.5});
+			if (s2 < 0.6) st.ov.shockMarks(hp ? P2(st, [hp.x, hp.y, hp.z])[0] : 900, 380, 260, {n: 6, seed: 22});
+			const G = L.v(KX, 0, zK(T)); st.ov.dust(G, s2, {n: 16, radius: 1.4, size: 0.18, life: 1.1, seed: 23, rise: 0.5, color: '#f2d6d6'});
+			st.ov.ring(V(hp.x, hp.y, hp.z), 0.5 + s2 * 1.6, clamp(1 - s2 * 2), {w: 8, seed: 24});
+		}
 		void wline; void wtext; void THREE;
 	}},
 ];

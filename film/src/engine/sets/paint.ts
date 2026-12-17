@@ -159,8 +159,8 @@ export function facade(st: FacadeStyle, seed: number, bays = 4, floors = 4, px =
 
 // ---------- shop fronts (ground floor): `bays` bays of 3 m, 4.4 m tall ----------
 const SHOPS = [
-	['ПРОДУКТЫ', '#2f7d5b'], ['АПТЕКА', '#2c8a6e'], ['КАФЕ', '#b5482f'], ['ШАУРМА', '#d4892a'], ['ЦВЕТЫ', '#c44f7a'], ['ПЕКАРНЯ', '#a8682e'],
-	['РЕМОНТ ОБУВИ', '#45628f'], ['СПОРТ', '#c23b3b'], ['ОВОЩИ', '#4f8d3a'], ['ПИЦЦА', '#cc3d2b'], ['КНИГИ', '#5a4f8f'], ['ШИНОМОНТАЖ', '#33424f'],
+	['GROCERY', '#2f7d5b'], ['PHARMACY', '#2c8a6e'], ['CAFE', '#b5482f'], ['KEBAB', '#d4892a'], ['FLOWERS', '#c44f7a'], ['BAKERY', '#a8682e'],
+	['SHOE REPAIR', '#45628f'], ['SPORTS', '#c23b3b'], ['PRODUCE', '#4f8d3a'], ['PIZZA', '#cc3d2b'], ['BOOKS', '#5a4f8f'], ['TIRES', '#33424f'],
 ];
 export function shopfront(seed: number, wallCol: string, bays = 4, px = 192) {
 	const W = bays * px, H = Math.round(px * 1.47);

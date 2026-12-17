@@ -90,8 +90,15 @@ export const useTrail = defineLocation('trail', [1600, 0, 0], (k) => {
 	}
 	for (let x = -26; x <= 120; x += 18) { Cy('#2a2f4a', x + 4.5, 0, -5.2, 0.07, 0.09, 4.5, 8); B('#2a2f4a', x + 4.5, 4.4, -4.9, 0.08, 0.08, 0.7); B('#fff2c8', x + 4.5, 4.15, -4.6, 0.3, 0.25, 0.3); }
 	// старт: арка с надписью, стойки ленты
-	B('#14121c', TL.startX - 0.3, 0, -half - 1.1, 0.5, 4.2, 0.5); B('#14121c', TL.startX - 0.3, 0, half + 1.1, 0.5, 4.2, 0.5);
-	B('#14121c', TL.startX - 0.3, 4.2, 0, 0.5, 0.7, half * 2 + 2.7);
+	B('#2b3d7e', TL.startX - 0.3, 0, -half - 1.1, 0.5, 4.2, 0.5); B('#2b3d7e', TL.startX - 0.3, 0, half + 1.1, 0.5, 4.2, 0.5);
+	B('#2b3d7e', TL.startX - 0.3, 4.2, 0, 0.5, 0.7, half * 2 + 2.7);
+	// r3: the arch posts get stripes and ECHO banners on every face, so they read as a branded arch and not as black voids
+	for (const s of [-1, 1]) { const z = s * (half + 1.1);
+		B('#7ff0ff', TL.startX - 0.3, 0.25, z, 0.53, 0.08, 0.53); B('#7ff0ff', TL.startX - 0.3, 3.85, z, 0.53, 0.08, 0.53); B('#ffd23a', TL.startX - 0.3, 2.05, z, 0.53, 0.05, 0.53);
+		for (const [dx, ry] of [[0.27, PI / 2], [-0.27, -PI / 2]] as [number, number][]) { const b = decalPlane(poster(60 + s, 'ECHO', 'RUN · RACE · REMEMBER', '#14121c', '#7ff0ff'), 0.42, 1.4); b.position.set(TL.startX - 0.3 + dx, 1.25, z); b.rotation.y = ry; k.add(b);
+			const b2 = decalPlane(poster(62 + s, '5 KM', 'GRAND OPENING', '#ffd23a', '#14121c'), 0.42, 1.0); b2.position.set(TL.startX - 0.3 + dx, 3.0, z); b2.rotation.y = ry; k.add(b2); }
+		for (const [dz, ry] of [[0.27, 0], [-0.27, PI]] as [number, number][]) { const b = decalPlane(poster(64 + s, 'ECHO', 'THE TRAIL REMEMBERS', '#14121c', '#7ff0ff'), 0.42, 1.4); b.position.set(TL.startX - 0.3, 1.25, z + dz); b.rotation.y = ry; k.add(b); }
+	}
 	for (const s of [-1, 1]) B('#c9cfdc', TL.startX + 0.4, 0, s * (half + 0.35), 0.09, 1.1, 0.09);
 	B('#ffffff', TL.startX + 0.4, 0.005, 0, 0.2, 0.01, half * 2);            // белая линия старта
 	// сцена с подиумом
@@ -134,7 +141,7 @@ export const useTrail = defineLocation('trail', [1600, 0, 0], (k) => {
 	ck.position.set(-4.0, 1.75, -5.6); k.add(ck); k.loc.parts.check = ck;
 	// лента старта (шот рвёт её): две половинки-полосы
 	const ribM = toon('#ff3a5a', {side: THREE.DoubleSide});
-	const ribL = new THREE.Mesh(new THREE.PlaneGeometry(0.08, half + 0.35), ribM), ribR = ribL.clone();
+	const ribL = new THREE.Mesh(new THREE.PlaneGeometry(0.08, half + 0.35, 1, 18), ribM), ribR = new THREE.Mesh(new THREE.PlaneGeometry(0.08, half + 0.35, 1, 18), ribM);
 	ribL.position.set(TL.startX + 0.4, 1.0, -(half + 0.35) / 2); ribR.position.set(TL.startX + 0.4, 1.0, (half + 0.35) / 2);
 	ribL.rotation.set(-PI / 2, 0, 0); ribR.rotation.set(-PI / 2, 0, 0); ribL.castShadow = ribR.castShadow = true;
 	k.add(ribL); k.add(ribR); k.loc.parts.ribL = ribL; k.loc.parts.ribR = ribR;

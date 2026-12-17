@@ -150,7 +150,7 @@ export function courtDecal(wM = 18.6, hM = 32, ppm = 104, rimZ = 12.45) {
 		const [hu, hv] = P(-5.2, 3.8); const hs = 0.35 * ppm;
 		chalkStroke(x, Array.from({length: 30}, (_, k) => { const t = (k / 29) * Math.PI * 2; return [hu + 16 * Math.pow(Math.sin(t), 3) * hs / 16, hv - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * hs / 16] as [number, number]; }), 6, r, 'rgba(255,190,200,0.7)');
 		const [tu, tv] = P(-3.2, -6.5);
-		x.save(); x.translate(tu, tv); x.rotate(0.15); x.fillStyle = 'rgba(250,246,236,0.65)'; x.font = `${Math.round(0.9 * ppm)}px Neucha`; x.fillText('ВЫШЕ!', 0, 0); x.restore();
+		x.save(); x.translate(tu, tv); x.rotate(0.15); x.fillStyle = 'rgba(250,246,236,0.65)'; x.font = `${Math.round(0.9 * ppm)}px Neucha`; x.fillText('HIGHER!', 0, 0); x.restore();
 		const [su, sv] = P(3.6, 4.6); const k = 0.012 * ppm;
 		chalkStroke(x, [[su, sv], [su, sv - 40 * k]], 5, r); chalkStroke(x, [[su - 18 * k, sv + 26 * k], [su, sv], [su + 16 * k, sv + 24 * k]], 5, r);
 		chalkStroke(x, [[su - 20 * k, sv - 52 * k], [su, sv - 34 * k], [su + 22 * k, sv - 58 * k]], 5, r);
@@ -202,9 +202,9 @@ export function backboardDecal(W = 1024, H = 600) {
 		x.strokeStyle = INK; x.lineWidth = 3; x.strokeRect(-w / 2, -h / 2, w, h);
 		chips(x, [-w / 2, h / 2], [w / 2, h / 2], 8, 10, r); x.restore();
 	};
-	sticker(W * 0.14, H * 0.2, 150, 70, '#ffcf3f', '#1b1730', 'ДВОР 3×3', -0.12);
-	sticker(W * 0.86, H * 0.78, 120, 56, '#3d6fb6', '#fff3d6', 'ЛЕТИ', 0.08);
-	x.save(); x.translate(W * 0.8, H * 0.18); x.rotate(-0.1); x.font = `${Math.round(H * 0.11)}px CaveatBrush, Neucha`; x.lineWidth = 6; x.strokeStyle = INK; x.strokeText('Я ТУТ', 0, 0); x.fillStyle = '#d8483a'; x.fillText('Я ТУТ', 0, 0); x.restore();
+	sticker(W * 0.14, H * 0.2, 150, 70, '#ffcf3f', '#1b1730', 'STREET 3×3', -0.12);
+	sticker(W * 0.86, H * 0.78, 120, 56, '#3d6fb6', '#fff3d6', 'FLY', 0.08);
+	x.save(); x.translate(W * 0.8, H * 0.18); x.rotate(-0.1); x.font = `${Math.round(H * 0.11)}px CaveatBrush, Neucha`; x.lineWidth = 6; x.strokeStyle = INK; x.strokeText('I WAS HERE', 0, 0); x.fillStyle = '#d8483a'; x.fillText('I WAS HERE', 0, 0); x.restore();
 	// bolts with rust drips
 	for (const [u, v] of [[W * 0.06, H * 0.08], [W * 0.94, H * 0.08], [W * 0.06, H * 0.92], [W * 0.94, H * 0.92], [W * 0.42, H * 0.95], [W * 0.58, H * 0.95]] as [number, number][]) {
 		x.fillStyle = '#4a3f44'; x.beginPath(); x.arc(u, v, 9, 0, 7); x.fill(); x.strokeStyle = INK; x.lineWidth = 2.5; x.stroke();
@@ -219,7 +219,7 @@ export function backboardDecal(W = 1024, H = 600) {
 // STREET LEVEL: a painted plinth / ground-floor strip for kit buildings (brick courses inked by hand, plaster patches, stains,
 // a drainpipe, posters, shop sign in Russian, graffiti tag) – transparent where the building's own wall shows through
 // =====================================================================================
-const SIGNS = [['ПРОДУКТЫ 24', '#2f7d5b'], ['АПТЕКА', '#2c8a6e'], ['РЕМОНТ ОБУВИ', '#45628f'], ['ШАУРМА', '#c9792a'], ['ЦВЕТЫ', '#b8487a'], ['ХЛЕБ', '#a8682e'], ['КЛЮЧИ · ЗАМКИ', '#5a4f8f'], ['СПОРТТОВАРЫ', '#b83b3b']];
+const SIGNS = [['GROCERY 24', '#2f7d5b'], ['PHARMACY', '#2c8a6e'], ['SHOE REPAIR', '#45628f'], ['KEBAB', '#c9792a'], ['FLOWERS', '#b8487a'], ['BREAD', '#a8682e'], ['KEYS · LOCKS', '#5a4f8f'], ['SPORTS', '#b83b3b']];
 export function streetStrip(seed: number, wM: number, hM = 4.2, ppm = 120) {
 	const W = Math.min(4096, Math.round(wM * ppm)), H = Math.round(hM * ppm); const k = W / wM;
 	const [c, x] = canvas(W, H);
@@ -265,8 +265,8 @@ export function streetStrip(seed: number, wM: number, hM = 4.2, ppm = 120) {
 		x.save(); x.translate(pu, pv); x.rotate((r() - 0.5) * 0.12);
 		x.fillStyle = ['#efe6d0', '#ffcf3f', '#e46a5a', '#7fc8f8'][i % 4]; x.fillRect(-pw / 2, -ph / 2, pw, ph);
 		x.fillStyle = '#1b1730'; x.font = `900 ${Math.round(pw * 0.2)}px Montserrat`; x.textAlign = 'center';
-		x.fillText(['КОНЦЕРТ', 'СДАМ', 'КРУЖОК', 'ТУРНИР'][i % 4], 0, -ph * 0.22);
-		x.font = `600 ${Math.round(pw * 0.09)}px Montserrat`; x.fillText(['сб 19:00', 'тел. 067', 'робототехника', 'во дворе 3×3'][i % 4], 0, ph * 0.05);
+		x.fillText(['CONCERT', 'FOR RENT', 'CLUB', 'TOURNEY'][i % 4], 0, -ph * 0.22);
+		x.font = `600 ${Math.round(pw * 0.09)}px Montserrat`; x.fillText(['sat 7 pm', 'call 067', 'robotics', 'street 3×3'][i % 4], 0, ph * 0.05);
 		for (let q = 0; q < 6; q++) x.fillRect(-pw * 0.35, ph * (0.15 + q * 0.04), pw * 0.7 * (0.5 + r() * 0.5), 2);
 		chips(x, [-pw / 2, ph / 2], [pw / 2, ph / 2 - ph * 0.3 * r()], pw * 0.12, 8, r);
 		inkLine(x, [[-pw / 2, -ph / 2], [pw / 2, -ph / 2], [pw / 2, ph / 2], [-pw / 2, ph / 2], [-pw / 2, -ph / 2]], 2.5, r, {alpha: 0.85});
@@ -276,7 +276,7 @@ export function streetStrip(seed: number, wM: number, hM = 4.2, ppm = 120) {
 	{
 		x.save(); x.translate(W * (0.3 + r() * 0.3), H * 0.68); x.rotate((r() - 0.5) * 0.1);
 		x.font = `${Math.round(0.5 * k)}px CaveatBrush, Neucha`; x.lineJoin = 'round';
-		const word = ['ВЫШЕ', 'ДВОР', 'K1NG', 'ЛЕТИ', 'ПРЫГ'][seed % 5];
+		const word = ['HIGHER', 'STREET', 'K1NG', 'FLY', 'JUMP'][seed % 5];
 		x.lineWidth = 0.08 * k; x.strokeStyle = INK; x.strokeText(word, 0, 0); x.fillStyle = ['#7cc6e0', '#e86a8a', '#f2c14b', '#9ad07a'][seed % 4]; x.fillText(word, 0, 0);
 		x.restore();
 	}

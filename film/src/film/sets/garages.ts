@@ -22,8 +22,8 @@ export const useGarages = defineLocation('garages', [1000, 0, 0], (k) => {
 		const num = decalPlane(signTex(String(11 + i), 0.5, 0.32, {bg: '#efe6d0', fg: '#2a2230', seed: i}), 0.5, 0.32); num.position.set(x + 1.25, 2.45, -5.97); k.add(num);
 	}
 	// граффити и объявления на стенах (рисуются кодом, текст по-русски)
-	const gr = decalPlane(graffiti(4, 'ВЫШЕ'), 3.2, 1.25); gr.position.set(-6.3, 1.4, -5.96); k.add(gr);
-	const ps = decalPlane(poster(7, 'КУПЛЮ ГАРАЖ', '8-900-...', '#e8d8a8', '#2a2230'), 0.5, 0.7); ps.position.set(4.6, 1.5, -5.96); k.add(ps);
+	const gr = decalPlane(graffiti(4, 'HIGHER'), 3.2, 1.25); gr.position.set(-6.3, 1.4, -5.96); k.add(gr);
+	const ps = decalPlane(poster(7, 'GARAGE WANTED', '8-900-...', '#e8d8a8', '#2a2230'), 0.5, 0.7); ps.position.set(4.6, 1.5, -5.96); k.add(ps);
 	// готовые модели набора (kit/models.ts): мусорный бак, конусы, барьер, столбы с проводами, фонарь, деревья, лавка, машина
 	k.prop('dumpster', 1.5, 9.6, -4.4, -0.3);
 	k.prop('cone', 0.7, 2.2, -3.6, 0.4); k.prop('cone', 0.7, 2.9, -3.2, 1.2);

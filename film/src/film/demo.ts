@@ -51,7 +51,7 @@ const shots: Shot[] = [
 			const G = L.v(HERO[0], 0, HERO[1]);
 			st.ov.dust(G, s, {radius: 1.6, size: 0.18, life: 1.0, seed: 4, rise: 0.2});
 			st.ov.crack(G, s / 0.15, {radius: 0.9, n: 6, seed: 2});
-			bracket(st, L.w(-0.7, 0.02, 0.9), L.w(-0.7, 0.92, 0.9), eOut(pr(s, 0.25, 0.35)), '+1 см', {dx: -150, size: 110});
+			bracket(st, L.w(-0.7, 0.02, 0.9), L.w(-0.7, 0.92, 0.9), eOut(pr(s, 0.25, 0.35)), '+1 cm', {dx: -150, size: 110});
 		}
 		void t;
 	}},

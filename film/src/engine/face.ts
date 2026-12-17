@@ -21,6 +21,8 @@ export type Face = {
 	/** eye drawing: 'ink' = bold simple black almond eyes (medium / action shots), 'anime' = detailed iris + highlights (extreme close-ups),
 	 *  'auto' (default) = chosen from the head's on-screen size */
 	eyeStyle?: 'auto' | 'ink' | 'anime';
+	/** r3: a chipped front tooth (teeth / grin mouths): dark notch in the upper row */
+	chip?: number;
 	jaw?: number;      // jaw drop 0..1 (opens 'o' / 'open' / 'shout' / 'laugh' much taller)
 	browAsym?: number; // -1..1: raise one brow (smug / sceptical)
 	lineK?: number;    // extra line-weight multiplier (default 1)
@@ -428,6 +430,11 @@ function mouth(c: CanvasRenderingContext2D, f: Face, st: FaceStyle, x: number, y
 			c.beginPath();
 			for (let i = -4; i <= 4; i++) { const tx = x + (i / 4.6) * w; const bow = curve * (1 - (i / 4.6) ** 2) * 0.9; c.moveTo(tx, y - h * 0.6 + bow * 0.5); c.lineTo(tx + i * 0.6 * k, y + h * 0.6 + bow); }
 			c.stroke();
+			if (f.chip) { // r3: chipped front tooth — a dark diagonal notch out of the tooth right of centre, with an ink edge
+				const tx0 = x + 0.02 * w, tx1 = x + w / 4.6 + 0.6 * k, top = y - h * 0.5 + curve * 0.3, bot = y + h * 0.65 + curve;
+				c.fillStyle = inside; c.beginPath(); c.moveTo(tx0, bot); c.lineTo(tx0 + (tx1 - tx0) * 0.15, top + (bot - top) * 0.35); c.lineTo(tx1, top + (bot - top) * 0.15); c.lineTo(tx1 + 2 * k, bot); c.closePath(); c.fill();
+				c.strokeStyle = ink; c.lineWidth = 4 * k * MW; c.beginPath(); c.moveTo(tx0, bot); c.lineTo(tx0 + (tx1 - tx0) * 0.15, top + (bot - top) * 0.35); c.lineTo(tx1, top + (bot - top) * 0.15); c.stroke();
+			}
 			c.restore();
 			c.strokeStyle = ink; c.lineWidth = 7 * k * MW;
 			c.beginPath();
