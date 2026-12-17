@@ -1,2 +1,2 @@
-# v4 r4c: part 2 again (clerk close-up)
-2
+# v5 full render 2026-12-17T12:58:54Z
+0,1,2,3,4,5

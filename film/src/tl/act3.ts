@@ -144,7 +144,7 @@ const shots: Shot[] = [
 		const kx = 10.0 + t * 3.4;
 		const hop = Math.max(0, Math.sin(clamp((t - 0.3) / 0.6) * PI)) * 0.7;
 		const c = put(st, 'kid', L.w(kx, hop, -0.1), {clip: 'Jog_Fwd_Loop', ct: (kx - 8.5) / 3, yaw: PI / 2, face: {...FACES.happy, eye: 'star', mouth: 'smile_open'},
-			pre: (ch: any) => { if (hop > 0.05) { ch.arm('R', ry(0, 0.6, 0.3, PI / 2), ry(0, 1, 0.1, PI / 2)); ch.arm('L', ry(0, 0.6, -0.3, PI / 2), ry(0, 1, -0.1, PI / 2)); ch.hand('R', 'open'); ch.hand('L', 'open'); } }});
+			pre: (ch: any) => { if (hop > 0.05) { ch.arm('R', ry(-0.7, 0.5, 0.2, PI / 2), ry(-0.6, 0.75, 0.15, PI / 2)); ch.arm('L', ry(0.7, 0.5, 0.2, PI / 2), ry(0.6, 0.75, 0.15, PI / 2)); ch.hand('R', 'open'); ch.hand('L', 'open'); } }});
 		cam(st, L.w(14.4, 0.2, 0.9), L.w(lerp(11.4, 12.8, u), 1.7, -0.3), 50, 0, 0, T);
 		void c;
 		stext(st, 'ON EARTH', 1300, 300, 130, {prog: eOut(pr(T, at('earth') - 0.1, 0.25)), rot: -0.04});
@@ -300,7 +300,7 @@ const shots: Shot[] = [
 		cash(st, [hand.x, Math.max(0.08, hand.y - 0.05 - 0.14 * k), hand.z], y, 0.9 * (1 - 0.6 * k));
 		const f = ry(0, 0, 1, y), sd = ry(1, 0, 0, y);
 		cam(st, [hand.x + f.x * 0.75 + sd.x * 0.25, lerp(0.95, 0.85, u), hand.z + f.z * 0.75 + sd.z * 0.25], [hand.x, Math.max(0.12, hand.y - 0.15), hand.z], 38, 0, 0, T);
-		stext(st, '→ SOCK', 1420, 260, 120, {prog: eOut(pr(T, at('sock') - 0.15, 0.25))});
+		stext(st, '→ SOCK', 430, 860, 120, {prog: eOut(pr(T, at('sock') - 0.15, 0.25))});
 	}},
 	// 26a. «At the starting line»: whip in; the stage, the START arch, the silver-jacket woman waving and the reporters, all in view at once
 	{a: cut('at', 1), in: 'whipR', f: ({st, t, u, T}) => {

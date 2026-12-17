@@ -488,6 +488,9 @@ export class Char {
 		};
 		act(name, t, 1 - w2);
 		if (name2 && w2 > 0) act(name2, t2, w2);
+		// r4: three's PropertyMixer writes a bone only when its value differs from the previous frame; play() has just reset the bones to
+		// the bind pose, so a held pose (same clip time two frames running) would stay in the T-pose. Make both accumulators differ.
+		for (const pm of (this.mixer as any)._bindings as any[]) { const n = pm.valueSize, b = pm.buffer; for (let i = n; i < 3 * n; i++) b[i] += 1; }
 		this.mixer.update(0);
 		this.pelvis.position.multiplyScalar(this.hipRatio);
 		this.snapped = false;

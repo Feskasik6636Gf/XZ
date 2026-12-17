@@ -31,7 +31,7 @@ export const BLD = {x: 0, z: 27.5, floors: 12, floorH: 3.016, h: 36.2, depth: 5.
 export const ROOM = {x: 400, z: 0};
 
 // r4: darker shadows (gamma toward 1 in core MOODS) and a lower exposure: the reviewer measured V 0.573 / p10 0.514 (bar 0.48-0.52 / ~0.40)
-export const FILM_GRADE = {expo: 0.62, sat: 1.06, lift: 0.02, setSat: 0.8};
+export const FILM_GRADE = {expo: 0.62, sat: 1.03, lift: 0.02, setSat: 0.8};
 export class Stage {
 	scene = new THREE.Scene();
 	cam = new THREE.PerspectiveCamera(35, W / H, 0.1, 1500);
