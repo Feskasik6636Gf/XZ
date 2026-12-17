@@ -1,0 +1,40 @@
+[90mComposition          Sampler[39m
+[90mCodec                h264[39m
+[90mOutput               out/s[39m
+[90mConcurrency          2x[39m
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+Rendered 1/14
+Rendered 2/14
+Rendered 3/14
+Rendered 4/14
+[40m Tab 0, src/tl/qa.ts:53 [49m [33mQA_HIT f=1572 kid_r seg1 -> head kid d=0.227 r=0.300[39m
+Rendered 5/14
+Rendered 6/14
+Rendered 7/14
+Rendered 8/14
+Rendered 9/14
+Rendered 10/14
+Rendered 11/14
+Rendered 12/14
+Rendered 13/14
+Rendered 14/14
+[34m○                    out/s[39m
