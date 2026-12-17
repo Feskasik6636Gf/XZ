@@ -141,11 +141,11 @@ const shots: Shot[] = [
 	{a: 38.55, f: ({st, t, u, T}) => {
 		st.lightShot('overcast_break', {...SUN, az: -20, focus: V(1612, 0, 0)});
 		const L = useT(st, T);
-		const kx = 10.4 + t * 3.4;
+		const kx = 10.0 + t * 3.4;
 		const hop = Math.max(0, Math.sin(clamp((t - 0.3) / 0.6) * PI)) * 0.7;
 		const c = put(st, 'kid', L.w(kx, hop, -0.1), {clip: 'Jog_Fwd_Loop', ct: (kx - 8.5) / 3, yaw: PI / 2, face: {...FACES.happy, eye: 'star', mouth: 'smile_open'},
 			pre: (ch: any) => { if (hop > 0.05) { ch.arm('R', ry(0, 0.6, 0.3, PI / 2), ry(0, 1, 0.1, PI / 2)); ch.arm('L', ry(0, 0.6, -0.3, PI / 2), ry(0, 1, -0.1, PI / 2)); ch.hand('R', 'open'); ch.hand('L', 'open'); } }});
-		cam(st, L.w(13.6, 0.18, 0.9), L.w(lerp(11.6, 13.0, u), 2.6, -0.3), 52, 0, 0, T);
+		cam(st, L.w(14.4, 0.2, 0.9), L.w(lerp(11.4, 12.8, u), 1.7, -0.3), 50, 0, 0, T);
 		void c;
 		stext(st, 'ON EARTH', 1300, 300, 130, {prog: eOut(pr(T, at('earth') - 0.1, 0.25)), rot: -0.04});
 	}},
@@ -165,7 +165,7 @@ const shots: Shot[] = [
 		const L = useT(st, T);
 		const kx = 12.0 + t * 3.0;
 		put(st, 'kid', L.w(kx, 0, -0.1), {clip: 'Jog_Fwd_Loop', ct: (kx - 8.5) / 3, yaw: PI / 2, face: FACES.happy});
-		cam(st, L.w(kx + 1.6, 0.16, 0.75), L.w(kx, 0.28, -0.1), 40, 0, 0.002, T);
+		cam(st, L.w(kx + 2.6, 0.12, 0.55), L.w(kx, 0.3, -0.1), 32, 0, 0.002, T);
 		st.ov.dust(L.v(kx, 0, -0.1), (t * 2.5) % 0.6, {n: 6, radius: 0.35, size: 0.06, life: 0.6, seed: 40 + Math.floor(t * 2.5), color: '#d8d4e4'});
 		stext(st, 'BLACK RUBBER', 1260, 250, 110, {prog: eOut(pr(T, at('black') - 0.05, 0.25)), rot: -0.04});
 	}},
@@ -186,9 +186,9 @@ const shots: Shot[] = [
 		const L = useT(st, T);
 		const px = 20;
 		const kx = px - 3.0 + t * 3.0;
-		put(st, 'kid', L.w(kx, 0, 0.3), {clip: 'Jog_Fwd_Loop', ct: (kx - 14.2) / 3, yaw: PI / 2, face: {...FACES.happy, eye: 'star'}});
+		put(st, 'kid', L.w(kx, 0, 0.9), {clip: 'Jog_Fwd_Loop', ct: (kx - 14.2) / 3, yaw: PI / 2, face: {...FACES.happy, eye: 'star'}});
 		glow(st, L, [kx]);
-		cam(st, L.w(px + 1.1, 0.95, 2.9), L.w(px - 0.1, 0.85, 1.6), 38, 0, 0, T);
+		cam(st, L.w(px + 1.3, 0.85, -0.6), L.w(px - 0.1, 0.9, 1.95), 40, 0, 0, T); // r4: toward the river: blue water behind the glass post
 		const g = P2(st, L.w(px, 1.0, 1.95));
 		const p = eOut(pr(T, at('glass') - 0.1, 0.25));
 		stext(st, 'GLASS', g[0] - 60, Math.max(170, g[1] - 330), 120, {prog: p, color: '#7ff0ff'});
@@ -201,8 +201,8 @@ const shots: Shot[] = [
 		const c = jogger(st, L, T, {...FACES.determined, sweat: 1, wobT: T});
 		glow(st, L, [jx(T)]);
 		const x = jx(T);
-		cam(st, L.w(x + 2.8, 1.1, 4.4), L.w(x - 0.2, 0.95, -0.3), 40, 0, 0.003, T);
-		keepHead(st, c, 0.1);
+		cam(st, L.w(x + lerp(3.2, 2.6, eIO(u)), 4.6, 1.4), L.w(x - 1.2, 0.2, -0.3), 46, 0, 0, T); // r4: from above: her on the black rubber, the lit posts behind
+		void c;
 	}},
 	// 22a2. «once»: r4 — low front: she runs straight at us, the lit posts trail off behind her
 	{a: at('once') - 0.1, f: ({st, t, u, T}) => {
@@ -334,7 +334,7 @@ const shots: Shot[] = [
 		const L = useT(st, T);
 		check(L, T, 1, 1.3);
 		silver(st, L, T, 'check', {...FACES.strain, sweat: 3, wobT: T});
-		cam(st, L.w(lerp(-3.3, -3.6, eIO(u)), 0.95, lerp(-2.6, -2.9, eIO(u))), L.w(-4.4, 2.0, -5.8), 54, 0, 0, T);
+		cam(st, L.w(lerp(-7.4, -7.7, eIO(u)), 1.15, lerp(-3.0, -3.3, eIO(u))), L.w(-5.0, 2.0, -6.0), 50, 0, 0, T);
 		stext(st, 'ENORMOUS', 960, 170, 130, {prog: eOut(pr(T, at('enormous') - 0.05, 0.3)), rot: -0.04});
 	}},
 	// 28a. «Everybody's looking at the dog»: close on the reporters: every head snaps round at once

@@ -47,13 +47,13 @@ const shots: Shot[] = [
 		st.pipe.post.vivid = 1.5;
 		const L = useShoes(st, T);
 		walk(st, 'kid', L, [3.0, 7.4], [0.3, 3.7], t + 0.2, 1.3, {face: {...FACES.determined, brow: -0.4, look: [-0.3, 0]}, turn: [0, -0.3, 0]});
-		walk(st, 'rep2', L, [-6.5, 8.6], [6, 8.6], t + 1.2, 1.15, {face: {...FACES.happy, look: [0.4, 0.2]}, turn: [0, 0.4, 0]});
-		const dx = -6.5 + Math.min(12.5, (t + 1.2) * 1.15) - 1.0;
-		dog(st, L.w(dx, 0, 9.1), 0, T, 0.65, {s: 1.0});
-		const cp = L.w(lerp(-5.6, -5.0, eIO(u)), lerp(1.55, 1.7, u), lerp(10.2, 9.6, eIO(u)));
-		cam(st, cp, L.w(lerp(0.6, 0.9, u), 1.45, 4.4), 40, 0, 0, T);
+		walk(st, 'rep2', L, [8.0, 5.6], [4.2, 5.6], t + 1.2, 0.9, {face: {...FACES.happy, look: [0.4, 0.2]}, turn: [0, 0.4, 0]});
+		const dx = 8.0 - Math.min(3.8, (t + 1.2) * 0.9) + 1.0;
+		dog(st, L.w(dx, 0, 6.1), PI, T, 0.65, {s: 1.0});
+		const cp = L.w(lerp(-3.6, -3.1, eIO(u)), lerp(1.55, 1.7, u), lerp(10.6, 10.0, eIO(u)));
+		cam(st, cp, L.w(lerp(0.2, 0.5, u), 1.5, 4.2), 42, 0, 0, T);
 		keepHead(st, st.chars.kid, 0.12);
-		const sp = L.w(-2.7, 1.75, 3.68);
+		const sp = L.w(-2.35, 2.05, 3.68);
 		daySign(st, '5 YEARS AGO', sp, Math.min(0.5, yawToward(sp, cp)), 0.95, {prog: eOut(pr(t, 0.05, 0.4)), swing: Math.sin(T * 3) * 0.03, maxA: 0.08});
 	}},
 	// 12a. «into a shoe store»: внутри, из-за прилавка: подросток входит, продавец не поднимает глаз

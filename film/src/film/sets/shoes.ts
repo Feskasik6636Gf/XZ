@@ -61,9 +61,9 @@ export const useShoes = defineLocation('shoes', [1200, 0, 0], (k) => {
 	B('#c9e6f0', -w / 2 + 0.05, 0.3, 2.2, 0.04, 1.6, 0.6);           // зеркало
 	B('#8a8a9a', -0.2, 0, 1.6, 0.22, 0.03, 0.38); B('#b8b8c8', -0.2, 0.03, 1.5, 0.08, 0.04, 0.18);
 	// лампы-шары на шнурах
-	for (const [x, z] of [[-2.5, -1], [0, -1], [2.2, -0.2], [-1.5, 1.4], [1.5, 1.4]]) { B('#2a2230', x, 2.5, z, 0.02, 0.9, 0.02); }
+	for (const [x, z] of [[-2.5, -1], [0, -1], [-1.5, 1.4], [1.5, 1.4]]) { B('#2a2230', x, 2.5, z, 0.02, 0.9, 0.02); }
 	k.add(b.build({}, {cast: true}));
-	for (const [x, z] of [[-2.5, -1], [0, -1], [2.2, -0.2], [-1.5, 1.4], [1.5, 1.4]]) { const m = k.mesh(new THREE.SphereGeometry(0.17, 16, 12), new THREE.MeshBasicMaterial({color: '#fff2c8'}), [x, 2.45, z]); m.castShadow = false; }
+	for (const [x, z] of [[-2.5, -1], [0, -1], [-1.5, 1.4], [1.5, 1.4]]) { const m = k.mesh(new THREE.SphereGeometry(0.17, 16, 12), new THREE.MeshBasicMaterial({color: '#fff2c8'}), [x, 2.45, z]); m.castShadow = false; }
 	k.prop('furn_pottedPlant', 1.2, -w / 2 + 0.5, d / 2 - 0.6, 0.3);
 	k.prop('furn_trashcan', 0.4, cx + 1.4, cz + 0.55, 0);
 	k.prop('furn_coatRack', 1.8, -w / 2 + 0.5, -0.2, 0.5);
