@@ -657,11 +657,11 @@
 459 Male crowd cheering short 0:04
 2108 Soccer ball quick kick 0:01
 2084 Basketball ball hitting the net 0:01
+363 Stadium chaotic loud applause, drums and chants 0:17
 2097 Ambient sports crowd sound 1:16
 615 Police short whistle 0:01
-363 Stadium chaotic loud applause, drums and chants 0:17
-2111 Crowd at the stadium 0:05
 1647 Basketball buzzer 0:04
+2111 Crowd at the stadium 0:05
 2099 Soccer ball kick 0:01
 2089 Ball bouncing to a stop 0:04
 438 Crowd chanting at stadium 0:11
@@ -669,8 +669,8 @@
 504 Rhythmic applause and cheering 0:14
 2083 Hitting the ball on the ground 0:01
 2110 Crowd yelling at stadium 0:06
+470 Retro arcade game over 0:03
 2093 Basketball ball, hard hit 0:01
 2076 Basketball ball bouncing in the floor 0:03
-470 Retro arcade game over 0:03
 2113 Training with punching bag 0:23
 522 Rhythmic audience clapping loop 0:05
