@@ -412,7 +412,7 @@ function mouth(c: CanvasRenderingContext2D, f: Face, st: FaceStyle, x: number, y
 			c.fillStyle = tongue; c.beginPath(); c.ellipse(x + W * 0.25, y + 20 * k, 17 * k, 22 * k, 0.2, 0, Math.PI); c.fill(); c.strokeStyle = ink; c.lineWidth = 6 * k * MW; c.stroke();
 			break;
 		case 'teeth': case 'grin': {
-			const w = (m === 'grin' ? 1.45 : 1.0) * W, h = (m === 'grin' ? 30 : 22) * k;
+			const w = (m === 'grin' ? 1.45 : 1.0) * W * (f.chip ? 1.15 : 1), h = (m === 'grin' ? 30 : 22) * k * (f.chip ? 2.6 : 1); // r3b: a chipped tooth needs a wide-open grin to read
 			const curve = m === 'grin' ? 18 * k : 0;
 			c.save();
 			c.beginPath();

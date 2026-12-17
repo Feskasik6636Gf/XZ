@@ -87,7 +87,7 @@ const shots: Shot[] = [
 		kidAt(st, L, KIDP, PI - 0.25 * pt, T, {...FACES.happy, talk, eye: 'dot', look: [0.5 * pt, 0]}, {turn: [0, 0.5 * pt, 0],
 			pre: (c: any) => { if (pt > 0) { c.arm('R', V(0.85, 0.05 + 0.25 * pt, 0.3), V(0.9, 0.3, 0.25), pt); c.hand('R', 'point', pt); } }});
 		const ck = clerk(st, L, T);
-		cam(st, L.w(lerp(2.95, 3.15, eIO(u)), 1.62, lerp(-3.35, -3.2, u)), L.w(2.3, 1.3, -0.6), 40, 0, 0, T);
+		cam(st, L.w(lerp(3.55, 3.75, eIO(u)), 1.8, lerp(-3.3, -3.1, u)), L.w(2.3, 1.3, -0.6), 40, 0, 0, T);
 		keepHead(st, st.chars.kid, 0.1);
 		void ck;
 	}},

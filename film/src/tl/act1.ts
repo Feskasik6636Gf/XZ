@@ -108,7 +108,7 @@ const shots: Shot[] = [
 		copies(st, L, T, {faces: {eTooth: {...FACES.grin, mouth: 'grin', chip: 1, brow: -0.8, eye: 'angry', look: [0.2, 0]}}});
 		hero(st, L, T);
 		const c = st.chars.eTooth; const hp = c.headPos();
-		cam(st, [hp.x + 0.75, hp.y + 0.05, hp.z + lerp(2.7, 2.35, eIO(u))], [hp.x - 0.05, hp.y - 0.22, hp.z], 36, 0, 0.004, T);
+		cam(st, [hp.x + 0.55, hp.y + 0.02, hp.z + lerp(1.95, 1.7, eIO(u))], [hp.x - 0.05, hp.y - 0.2, hp.z], 36, 0, 0.004, T);
 		keepHead(st, c, 0.1);
 		const m = P2(st, [hp.x + 0.02, hp.y - 0.15, hp.z + 0.27]);
 		const p = eOut(pr(t, at('tooth') - at('One') - 0.15, 0.35));
@@ -164,7 +164,7 @@ const shots: Shot[] = [
 		const z = zK(T);
 		cam(st, L.w(4.6, 1.05, z + 0.4), L.w(KX, 0.9, z), 40, 0, 0.003, T);
 		// чайка лениво летит над настилом рядом с ним и легко его обгоняет
-		gull(st, L.w(KX + 1.1, 0.75 + Math.sin(T * 5) * 0.08, z - 1.6 + t * 4.2), 0, T * 14, 0.9);
+		gull(st, L.w(KX + 1.1, 1.25 + Math.sin(T * 5) * 0.08, z - 1.6 + t * 4.2), -PI / 2, T * 14, 0.9); // r3b: side-on, flying the way it faces, so the wings flap open toward the lens
 		const p = eOut(pr(t, at('slowest') - (T - t) + 0.05, 0.35));
 		const k = P2(st, L.w(KX, 2.1, z));
 		stext(st, 'SLOWEST', k[0], k[1] - 40, 120, {prog: p, rot: -0.05});

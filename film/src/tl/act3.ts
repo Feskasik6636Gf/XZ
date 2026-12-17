@@ -31,7 +31,7 @@ function ribbon(L: L, T: number) {
 	const k = clamp((T - TB) / 0.45);
 	if (T <= TB) { soft(rL, 0.02, T, 0, true); soft(rR, 0.02, T, 1, false); return; }
 	rL.position.set(TL.startX + 0.4 + 0.1 * k, 1.0 - 0.45 * k, -(TL.half + 0.35) / 2 - 0.35 * k); rL.rotation.set(-PI / 2 + k * 1.2, 0, 0); soft(rL, 0.06 + 0.12 * k, T, 0, true);
-	const dx = dogX(T); rR.position.set(dx - 0.85, 0.72, 0.1); rR.rotation.set(-PI / 2 + 0.25 * Math.sin(T * 9), 0, PI / 2); soft(rR, 0.16, T, 1, false);
+	const dx = dogX(T); rR.position.set(dx - 0.75, 0.82, 0.1); rR.rotation.set(-PI / 2 + 0.25 * Math.sin(T * 9), 0, PI / 2); rR.scale.set(2.6, 0.75, 1); soft(rR, 0.16, T, 1, false);
 }
 const jx = (T: number) => J0 + 3.0 * (T - JS);
 const ex = (T: number) => { const d = T - at('remembers'); return d < 0 ? -99 : jx(T) - 3.2 + Math.max(0, d) * 0.85; };
@@ -49,7 +49,7 @@ function glow(st: Stage, L: L, xs: number[]) {
 function useT(st: Stage, T: number) {
 	const L = useTrail(st, T); const p = L.parts as any;
 	for (const c of p.caps as THREE.Mesh[]) { if (c.position.x > -12 && c.position.x < 80) (c.material as THREE.MeshBasicMaterial).color.set('#8fdcef'); c.scale.setScalar(1); }
-	p.ribL.position.set(TL.startX + 0.4, 1.0, -(TL.half + 0.35) / 2); p.ribL.rotation.set(-PI / 2, 0, 0); p.ribL.visible = true; p.ribR.visible = true; soft(p.ribL, 0.02, T, 0, true); soft(p.ribR, 0.02, T, 1, false);
+	p.ribL.position.set(TL.startX + 0.4, 1.0, -(TL.half + 0.35) / 2); p.ribL.rotation.set(-PI / 2, 0, 0); p.ribL.visible = true; p.ribR.visible = true; p.ribR.scale.set(1, 1, 1); soft(p.ribL, 0.02, T, 0, true); soft(p.ribR, 0.02, T, 1, false);
 	p.ribR.position.set(TL.startX + 0.4, 1.0, (TL.half + 0.35) / 2); p.ribR.rotation.set(-PI / 2, 0, 0);
 	p.check.rotation.set(0, 0, 0); p.check.position.set(-4.0, 1.75, -5.6);
 	return L;
@@ -122,9 +122,9 @@ const shots: Shot[] = [
 		glow(st, L, [jx3]);
 		cam(st, L.w(lerp(-3, 2, eIO(u)), lerp(6.5, 2.4, eIO(u)), 6.5), L.w(14, 0.6, -1.0), 44, 0, 0, T);
 		const p = eOut(pr(T, at('expensive') - 0.1, 0.4));
-		const m = P2(st, L.w(7, 4.9, -6.95));
-		stext(st, '$$$', m[0], m[1] - 40, 160, {prog: p, color: '#9ef08a', rot: -0.06});
-		stext(st, 'ON EARTH', m[0] + 30, m[1] + 175, 80, {prog: eOut(pr(T, at('earth') - 0.1, 0.3)), rot: -0.04});
+		// r3b: fixed screen spots in the open sky, one above the other, clear of each other and the edges
+		stext(st, '$$$', 1330, 250, 170, {prog: p, color: '#9ef08a', rot: -0.06});
+		stext(st, 'ON EARTH', 1340, 420, 96, {prog: eOut(pr(T, at('earth') - 0.1, 0.3)), rot: -0.04});
 	}},
 	// 21a. «Five kilometers of black rubber»: низкий проезд над чёрной резиной, скоба «5 KM»
 	{a: cut('five', 2), in: 'whipL', f: ({st, t, u, T}) => {
@@ -142,9 +142,11 @@ const shots: Shot[] = [
 		const x = 10 + t * 2.2, kx = x + 4.2;
 		put(st, 'kid', L.w(kx, 0, 0.6), {clip: 'Jog_Fwd_Loop', ct: (kx - 14.2) / 3, yaw: PI / 2, face: {...FACES.happy, eye: 'star', mouth: 'smile_open'}, turn: [0, 0.35, 0]});
 		glow(st, L, [kx]);
-		cam(st, L.w(x, 0.75, 3.1), L.w(x + 6, 0.65, 1.7), 40, 0.03, 0, T);
+		// r3b: the camera runs ahead of him, looking back: his face, the glass posts streaming past on the right
+		cam(st, L.w(kx + 3.4, 1.05, 2.9), L.w(kx - 0.4, 0.95, 0.9), 42, 0.03, 0, T);
+		keepHead(st, st.chars.kid, 0.12);
 		const p = eOut(pr(T, at('glass') - 0.1, 0.3));
-		const g = P2(st, L.w(x + 2.5, 0.9, 1.95));
+		const px = Math.ceil((kx + 1.2) / 2.5) * 2.5; const g = P2(st, L.w(px, 0.9, 1.95));
 		stext(st, 'GLASS', g[0] - 40, g[1] - 300, 104, {prog: p});
 		st.ov.chalk([[g[0] - 40, g[1] - 250], [g[0] - 10, g[1] - 50]], p, {w: 7, seed: 3});
 	}},
@@ -220,7 +222,8 @@ const shots: Shot[] = [
 		const k = eIn(pr(T, at('sock') - 0.25, 0.35));
 		const hand = c.handPos('R');
 		cash(st, [hand.x, Math.max(0.08, hand.y - 0.05 - 0.12 * k), hand.z], PI / 2 + 0.4, 0.9 * (1 - 0.6 * k));
-		{ const a = lerp(-0.35, 0.35, eIO(u)), r = lerp(1.95, 1.45, eIO(u)); cam(st, [hand.x + Math.cos(0.8 + a) * r, lerp(0.95, 0.7, u), hand.z + Math.sin(0.8 + a) * r], [hand.x - 0.15, 0.55, hand.z], 40, 0, 0, T); }
+		{ const y = PI / 2 + 0.4, f = ry(0, 0, 1, y), sd = ry(1, 0, 0, y), sx = lerp(0.9, 0.45, eIO(u)), r = lerp(2.1, 1.75, eIO(u)); // r3b: from the front and a little to the side: face, hands, cash and sock
+			cam(st, [hand.x + f.x * r + sd.x * sx, lerp(1.05, 0.9, u), hand.z + f.z * r + sd.z * sx], [hand.x, 0.62, hand.z], 40, 0, 0, T); }
 		const m = P2(st, [hand.x, hand.y, hand.z]);
 		stext(st, '$11', m[0] + 260, m[1] - 260, 120, {prog: eOut(pr(t, 0.3, 0.3)), color: '#9ef08a'});
 		stext(st, '→ SOCK', m[0] + 300, m[1] - 120, 90, {prog: eOut(pr(T, at('sock') - 0.1, 0.3))});
@@ -250,7 +253,7 @@ const shots: Shot[] = [
 		st.lightShot('overcast_break', {...SUN, az: 40, focus: V(1595.4, 0, -1)});
 		const L = useT(st, T);
 		reporters(st, L, T);
-		cam(st, L.w(lerp(-3.5, -5.3, eIO(u)), lerp(1.75, 1.6, u), lerp(-3.9, -3.6, u)), L.w(-4.6, 1.3, -1.1), 42, 0, 0, T);
+		cam(st, L.w(lerp(-3.9, -5.0, eIO(u)), lerp(1.8, 1.65, u), lerp(-5.1, -4.8, u)), L.w(-4.6, 1.2, -1.1), 46, 0, 0, T);
 	}},
 	// 27. «to look at an enormous check»: огромный чек, она еле держит его; мел «ENORMOUS»
 	{a: at('look', 2) - 0.1, in: 'whipR', f: ({st, t, u, T}) => {
@@ -273,7 +276,7 @@ const shots: Shot[] = [
 		ribbon(L, T);
 		dog(st, L.w(dogX(T), 0, 0.1), 0, T, 1, {s: 1.5});
 		if (T > TB) { st.ov.dust(L.v(TL.startX + 0.4, 0, 0), T - TB, {n: 14, radius: 1.1, size: 0.16, life: 0.9, seed: 9, color: '#f4e6c8'}); st.ov.sparks(P2(st, L.w(TL.startX + 0.4, 1.0, 0)), T - TB, {n: 10, speed: 600, seed: 19, life: 0.4}); }
-		cam(st, L.w(lerp(-7.2, -6.6, eIO(u)), 1.65, lerp(-4.0, -3.7, u)), L.w(lerp(-1.6, -0.6, u), 1.05, -0.4), 46, 0, 0, T);
+		cam(st, L.w(lerp(2.9, 2.5, eIO(u)), lerp(1.25, 1.35, u), 1.0), L.w(lerp(-4.0, -3.4, u), 1.1, -1.1), 46, 0, 0, T); // r3b: from the river side: the ribbon breaks in the foreground, the reporters turn their faces toward us
 	}},
 	// 28b. «that just ran through the ribbon»: рыжая собака рвёт стартовую ленту и уносит обрывок как плащ
 	{a: at('dog', 2) - 0.15, in: 'whipR', f: ({st, t, u, T}) => {
