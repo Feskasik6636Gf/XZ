@@ -1,0 +1,40 @@
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 0, src/engine/sets/paint.ts:33 [49m 
+[40m Tab 1, src/engine/sets/paint.ts:33 [49m 
+Rendered 1/21
+Rendered 2/21
+Rendered 3/21
+Rendered 4/21
+Rendered 5/21
+Rendered 6/21
+Rendered 7/21
+Rendered 8/21
+Rendered 9/21
+[40m Tab 1, src/tl/qa.ts:20 [49m [33mQA_TPOSE kid T=32.500 f=1300[39m
+[40m Tab 1, src/engine/char.ts:507 [49m [33m[cast] bind pose caught: kid (last play: Idle_Loop) at put (http://localhost:3000/bundle.js:76119:5) < at Object.f (http://localhost:3000/bundle.js:77469:15) < at Object.f (http://localhost:3000/bundle.js:76279:15)[39m
+Rendered 10/21
+Rendered 11/21
+Rendered 12/21
+Rendered 13/21
+Rendered 14/21
+Rendered 15/21
+Rendered 16/21
+[40m Tab 0, src/tl/qa.ts:53 [49m [33mQA_HIT f=2200 rep2_r seg2 -> head rep2 d=0.118 r=0.151[39m
+Rendered 17/21
+[40m Tab 1, src/tl/qa.ts:53 [49m [33mQA_HIT f=2312 rep2_r seg2 -> head rep2 d=0.116 r=0.151[39m
+Rendered 18/21
+Rendered 19/21
+Rendered 20/21
+Rendered 21/21
+[34m○                    out/s[39m
