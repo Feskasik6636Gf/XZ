@@ -175,7 +175,7 @@ const shots: Shot[] = [
 		const L = useT(st, T);
 		const k = eOut(pr(t, 0.35, 0.35));
 		put(st, 'kid', L.w(-3.3 + 0.35 * k, 0, -1.5), {clip: 'Idle_Loop', ct: T, yaw: PI * 0.85, face: {...FACES.happy, eye: 'star', mouth: 'smile_open', blush: 0.3}, turn: [0.1, 0.3 * k, -0.25 * k]});
-		cam(st, L.w(-2.0, 1.45, lerp(1.3, 1.05, u)), L.w(-2.6, 1.35, -2.35), 44, 0, 0, T);
+		cam(st, L.w(lerp(-0.5, -0.75, u), 1.5, -0.9), L.w(-2.9, 1.35, -2.0), 44, 0, 0, T);
 		const p = eOut(pr(T, at('free') - 0.1, 0.25));
 		if (p > 0) { const s = P2(st, L.w(-2.4, 1.2, -2.33)); st.ov.chalk(Array.from({length: 25}, (_, i) => { const a = i / 24 * PI * 2.1; return [s[0] + Math.cos(a) * 440, s[1] + Math.sin(a) * 200] as [number, number]; }), p, {w: 8, seed: 7}); }
 	}},
@@ -239,7 +239,7 @@ const shots: Shot[] = [
 		reporters(st, L, T, lk);
 		check(L, T, 1);
 		silver(st, L, T, 'check', lk > 0.5 ? {...FACES.angry, mouth: 'gritted', sweat: 2} : {...FACES.strain, sweat: 3, wobT: T});
-		cam(st, L.w(lerp(3.0, 3.4, u), 1.8, 4.6), L.w(-5.0, 1.4, -2.8), 40, 0, 0, T);
+		cam(st, L.w(lerp(-1.3, -1.7, u), 1.8, 5.6), L.w(-5.0, 1.4, -2.8), 40, 0, 0, T);
 	}},
 	// 28b. «that just ran through the ribbon»: рыжая собака рвёт стартовую ленту и уносит обрывок как плащ
 	{a: at('dog', 2) - 0.15, in: 'whipR', f: ({st, t, u, T}) => {
@@ -255,7 +255,7 @@ const shots: Shot[] = [
 			rR.position.set(dx - 0.3, 0.55, 0.1); rR.rotation.set(-PI / 2 + 0.4 * Math.sin(T * 20), 0, PI / 2);
 		} else { rL.position.set(TL.startX + 0.4, 1.0, -(TL.half + 0.35) / 2); rL.rotation.set(-PI / 2, 0, 0); rR.position.set(TL.startX + 0.4, 1.0, (TL.half + 0.35) / 2); rR.rotation.set(-PI / 2, 0, 0); }
 		reporters(st, L, T, 1);
-		cam(st, L.w(lerp(7.0, 7.6, u), 1.0, 2.6), L.w(lerp(-0.6, 1.4, eIO(u)), 0.75, 0), 40, 0, 0.004, T);
+		cam(st, L.w(lerp(6.4, 6.9, u), 1.25, 6.6), L.w(lerp(0.4, 2.6, eIO(u)), 0.75, 0), 38, 0, 0.004, T);
 		if (T > tb) st.ov.dust(L.v(TL.startX + 0.4, 0, 0), T - tb, {n: 12, radius: 1.1, size: 0.14, life: 0.9, seed: 9, color: '#f4e6c8'});
 		impactSeq(st, T - tb, {x: 900, y: 600, cards: 2, seed: 14, burst: false});
 	}},
