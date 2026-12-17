@@ -72,7 +72,7 @@ const silverHead = defineHead({...HEAD_DESIGNS.adultFbun, key: 'ekSilver', nose:
 defineLook('silver', {
 	skin: '#f2d2b6', skinShade: '#c9a284', joint: '', top: '#c9cfdc', bottom: '#2a2a3a', shoes: '#ffffff', hair: '#e86a3a', bun: 'back', bunR: 0.045, base: 'female', design: silverHead, shape: WOMAN, soft: 0.7,
 	face: {...ADULTFACE, iris: '#3a6a9a', lashes: 3, cheekLines: 0.2, lip: '#d8505a'},
-	outfit: {top: 'hoodie', topA: '#c9cfdc', topB: '#eef2fa', topC: '#8a92a8', hood: false, stripes: 0, bottom: 'pants', botA: '#2a2a3a', shoes: 'sneaker', shoeA: '#ffffff', shoeB: '#c9cfdc'},
+	outfit: {top: 'hoodie', topA: '#d2d9e6', topB: '#ffffff', topC: '#5c6478', hood: false, stripes: 0, bottom: 'pants', botA: '#2a2a3a', shoes: 'sneaker', shoeA: '#ffffff', shoeB: '#c9cfdc'},
 } as any);
 
 // ---------- репортёры ----------

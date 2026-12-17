@@ -389,16 +389,16 @@ type MoodLook = {rim: string; rimK: number; haze: string; hazeK: number; shafts:
 /** one consistent look per time of day (grade, haze, rim, shafts, bloom) — r3: muted ref-style colour script per sequence */
 export const MOODS: Record<Mood, MoodLook> = {
 	// warm peach light vs violet-blue shadow
-	sunset: {rim: '#ffb27a', rimK: 0.75, haze: '#e8b6a8', hazeK: 0.5, shafts: 0.55, shaftC: '#ffd8a8', bloom: 0.24, lift: '#3e3460', liftK: 0.06, gamma: 0.86, satK: 0.92, white: '#f2eefb', wp: 0.8, shadowTint: '#e4dcff', dofK: 1,
+	sunset: {rim: '#ffb27a', rimK: 0.75, haze: '#e8b6a8', hazeK: 0.5, shafts: 0.55, shaftC: '#ffd8a8', bloom: 0.24, lift: '#3e3460', liftK: 0.06, gamma: 0.95, satK: 0.92, white: '#f2eefb', wp: 0.8, shadowTint: '#e4dcff', dofK: 1,
 		expo: 0.95, shC: '#7d78b0', hiC: '#ffc89a', splitS: 0.3, splitH: 0.2, setSat: 0.7, knee: 0.5, ao: 0.6, fogH: 0.32, fogHC: '#f0bfae', fogHh: 6, motes: 1, moteC: '#ffe0b0'},
 	// flashback: desaturated blue-grey-green, cool directional key; the hero's yellow and red stay the only accents
-	overcast: {rim: '#dfe8ff', rimK: 0.4, haze: '#aeb9c4', hazeK: 0.55, shafts: 0.0, shaftC: '#ffffff', bloom: 0.1, lift: '#2e3a48', liftK: 0.07, gamma: 0.88, satK: 0.9, white: '#eef0f6', wp: 0.7, shadowTint: '#e8f0ff', dofK: 1,
+	overcast: {rim: '#dfe8ff', rimK: 0.4, haze: '#aeb9c4', hazeK: 0.55, shafts: 0.0, shaftC: '#ffffff', bloom: 0.1, lift: '#2e3a48', liftK: 0.07, gamma: 0.97, satK: 0.9, white: '#eef0f6', wp: 0.7, shadowTint: '#e8f0ff', dofK: 1,
 		expo: 0.9, shC: '#4d6a78', hiC: '#e2e8e4', splitS: 0.4, splitH: 0.12, setSat: 0.55, knee: 0.48, ao: 0.6, fogH: 0.38, fogHC: '#bcc6cc', fogHh: 5, motes: 0.55, moteC: '#e8eef4'},
 	// late flashback (day 80+): a thin sun break in the same cool world
-	day: {rim: '#fff0d0', rimK: 0.55, haze: '#bccad6', hazeK: 0.46, shafts: 0.3, shaftC: '#fff0d4', bloom: 0.16, lift: '#33405a', liftK: 0.06, gamma: 0.87, satK: 0.92, white: '#f3f1fb', wp: 0.7, shadowTint: '#e8eeff', dofK: 1,
+	day: {rim: '#fff0d0', rimK: 0.55, haze: '#bccad6', hazeK: 0.46, shafts: 0.3, shaftC: '#fff0d4', bloom: 0.16, lift: '#33405a', liftK: 0.06, gamma: 0.96, satK: 0.92, white: '#f3f1fb', wp: 0.7, shadowTint: '#e8eeff', dofK: 1,
 		expo: 0.92, shC: '#566a8a', hiC: '#fff0d2', splitS: 0.38, splitH: 0.14, setSat: 0.66, knee: 0.5, ao: 0.6, fogH: 0.3, fogHC: '#cbd6de', fogHh: 5, motes: 0.7, moteC: '#fff4dc'},
 	// bedroom evening: amber lamp vs teal night
-	room: {rim: '#ffb870', rimK: 0.7, haze: '#6f6a80', hazeK: 0.0, shafts: 0.0, shaftC: '#ffd9a8', bloom: 0.24, lift: '#24303c', liftK: 0.07, gamma: 0.9, satK: 0.92, white: '#f2ecf8', wp: 0.7, shadowTint: '#dfe8ff', dofK: 1,
+	room: {rim: '#ffb870', rimK: 0.7, haze: '#6f6a80', hazeK: 0.0, shafts: 0.0, shaftC: '#ffd9a8', bloom: 0.24, lift: '#24303c', liftK: 0.07, gamma: 0.98, satK: 0.92, white: '#f2ecf8', wp: 0.7, shadowTint: '#dfe8ff', dofK: 1,
 		expo: 0.88, shC: '#2f6a78', hiC: '#ffbe78', splitS: 0.45, splitH: 0.22, setSat: 0.72, knee: 0.5, ao: 0.7, fogH: 0.0, fogHC: '#6f6a80', fogHh: 2, motes: 1, moteC: '#ffe2b4'},
 };
 const FOGMOOD: [string, Mood][] = [['#e9a6a0', 'sunset'], ['#e9b2a4', 'sunset'], ['#aab4d4', 'overcast'], ['#c4cadb', 'overcast'], ['#bfdcff', 'day'], ['#d2e5f5', 'day']];

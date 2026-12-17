@@ -14,19 +14,43 @@ function mk(geo: THREE.BufferGeometry, col: string, p: number[] = [0, 0, 0], s: 
 	const m = new THREE.Mesh(geo, toon(col)); m.position.set(p[0], p[1], p[2]); m.scale.set(s[0], s[1], s[2]); m.castShadow = true; m.receiveShadow = true; return m;
 }
 function buildDog(): Dog {
-	const g = new THREE.Group(); const C = '#e0883a', W = '#fff4e4', D = '#7a3a1a';
-	const body = mk(new THREE.CapsuleGeometry(0.16, 0.42, 6, 14), C, [0, 0.42, 0]); body.rotation.z = PI / 2; g.add(body);
-	g.add(mk(new THREE.SphereGeometry(0.13, 12, 10), W, [0.17, 0.39, 0], [1, 0.9, 1.05]));      // белая грудка
-	const head = new THREE.Group(); head.position.set(0.36, 0.6, 0); g.add(head);
-	head.add(mk(new THREE.SphereGeometry(0.14, 16, 12), C));
-	head.add(mk(new THREE.SphereGeometry(0.08, 12, 10), W, [0.12, -0.04, 0], [1.3, 0.8, 1]));    // морда
-	head.add(mk(new THREE.SphereGeometry(0.03, 8, 6), '#1a1420', [0.23, -0.01, 0]));             // нос
-	for (const s of [-1, 1]) head.add(mk(new THREE.SphereGeometry(0.022, 8, 6), '#1a1420', [0.1, 0.05, s * 0.07]));   // глаза
-	const ears: THREE.Mesh[] = []; for (const s of [-1, 1]) { const e = mk(new THREE.ConeGeometry(0.06, 0.16, 8), D, [-0.02, 0.13, s * 0.08]); e.rotation.x = s * 0.4; head.add(e); ears.push(e); }
-	const tongue = mk(new THREE.BoxGeometry(0.06, 0.012, 0.05), '#ff6a8a', [0.16, -0.1, 0]); head.add(tongue);
+	// r4: an organic ginger mutt (reviewer: the boxy dog read as a placeholder): overlapping soft volumes for chest, belly and hips,
+	// a neck, a round head with a white muzzle, big eyes with highlights, floppy ears, two-segment legs with paws, a curled bushy tail
+	const g = new THREE.Group(); const C = '#e0883a', W = '#fff4e4', D = '#9a4a22', K = '#1a1420';
+	const S = (r: number, col: string, p: number[], sc: number[] = [1, 1, 1], seg = 18) => mk(new THREE.SphereGeometry(r, seg, Math.round(seg * 0.75)), col, p, sc);
+	const body = new THREE.Group(); g.add(body);
+	body.add(S(0.2, C, [0.16, 0.47, 0], [1.15, 1.0, 0.95]));        // грудь
+	body.add(S(0.17, C, [-0.04, 0.45, 0], [1.4, 0.92, 0.9]));       // живот
+	body.add(S(0.18, C, [-0.24, 0.47, 0], [1.05, 1.0, 0.95]));      // круп
+	body.add(S(0.14, W, [0.27, 0.42, 0], [0.9, 1.15, 0.95]));       // белая грудка
+	body.add(S(0.12, D, [-0.06, 0.6, 0], [1.6, 0.35, 0.8]));        // тёмная «седловина» на спине
+	const neck = mk(new THREE.CapsuleGeometry(0.1, 0.12, 6, 14), C, [0.3, 0.6, 0]); neck.rotation.z = -0.7; g.add(neck);
+	const head = new THREE.Group(); head.position.set(0.4, 0.72, 0); g.add(head);
+	head.add(S(0.15, C, [0, 0, 0], [1.05, 0.98, 0.98], 22));
+	head.add(S(0.085, W, [0.12, -0.05, 0], [1.35, 0.85, 1.0]));     // морда
+	head.add(S(0.035, K, [0.235, -0.02, 0], [1, 0.85, 1.2]));        // нос
+	for (const s2 of [-1, 1]) {
+		head.add(S(0.038, '#ffffff', [0.105, 0.04, s2 * 0.075], [0.7, 1.1, 1]));   // белок
+		head.add(S(0.024, K, [0.128, 0.04, s2 * 0.078], [0.7, 1, 1]));            // зрачок
+		head.add(S(0.008, '#ffffff', [0.142, 0.052, s2 * 0.07]));                // блик
+		const br = mk(new THREE.CapsuleGeometry(0.008, 0.035, 4, 6), D, [0.11, 0.095, s2 * 0.075]); br.rotation.x = PI / 2; br.rotation.y = s2 * 0.3; head.add(br);  // бровь
+	}
+	const ears: THREE.Mesh[] = [];
+	for (const s2 of [-1, 1]) { const e = S(0.075, D, [-0.03, 0.06, s2 * 0.13], [0.65, 1.25, 0.28]); e.geometry.translate(0, -0.06, 0); e.rotation.x = s2 * 0.35; head.add(e); ears.push(e); }
+	const tongue = S(0.04, '#ff6a8a', [0.17, -0.1, 0], [0.8, 0.25, 0.9]); head.add(tongue);
 	const legs: THREE.Group[] = [];
-	for (const [x, z] of [[0.22, 0.09], [0.22, -0.09], [-0.22, 0.09], [-0.22, -0.09]]) { const l = new THREE.Group(); l.position.set(x, 0.4, z); l.add(mk(new THREE.CylinderGeometry(0.04, 0.035, 0.36, 8), C, [0, -0.18, 0])); l.add(mk(new THREE.SphereGeometry(0.045, 8, 6), W, [0.02, -0.36, 0], [1.3, 0.7, 1])); g.add(l); legs.push(l); }
-	const tail = new THREE.Group(); tail.position.set(-0.36, 0.5, 0); const tm = mk(new THREE.CylinderGeometry(0.025, 0.04, 0.3, 8), C, [0, 0.15, 0]); tail.add(tm); tail.rotation.z = -0.8; g.add(tail);
+	for (const [x, z] of [[0.2, 0.1], [0.2, -0.1], [-0.25, 0.1], [-0.25, -0.1]]) {
+		const l = new THREE.Group(); l.position.set(x, 0.44, z);
+		l.add(S(0.075, C, [0, -0.02, 0], [1.1, 1.3, 1]));
+		l.add(mk(new THREE.CapsuleGeometry(0.05, 0.16, 6, 10), C, [0, -0.15, 0]));
+		const low = new THREE.Group(); low.position.set(0, -0.25, 0); l.add(low); low.name = 'low';
+		low.add(mk(new THREE.CapsuleGeometry(0.038, 0.1, 6, 10), C, [0, -0.06, 0]));
+		low.add(S(0.05, W, [0.025, -0.15, 0], [1.4, 0.75, 1.1]));
+		g.add(l); legs.push(l);
+	}
+	const tail = new THREE.Group(); tail.position.set(-0.4, 0.55, 0); g.add(tail);
+	let prev = tail; for (let i = 0; i < 4; i++) { const seg = new THREE.Group(); seg.position.set(0, i ? 0.09 : 0, 0); seg.rotation.z = i ? 0.35 : 0; prev.add(seg); seg.add(S(0.05 - i * 0.004, i === 3 ? W : C, [0, 0.05, 0], [1, 1.4, 1])); prev = seg; }
+	tail.rotation.z = -0.8;
 	g.visible = false; return {g, legs, tail, head, tongue, ears};
 }
 /** рисованный силуэт бегущей копии (шаровая голова + тело), n фигур в ряд на одном листе */
@@ -82,12 +106,13 @@ export function rig(st: Stage): Rig {
 	const s = st as any; if (s.__ekRig) return s.__ekRig as Rig;
 	const dog = buildDog(); st.scene.add(dog.g);
 	const hot: THREE.Group[] = [];
-	{ // костюм хот-дога: две половинки булки спереди/сзади, сосиска-капюшон за головой, горчица зигзагом
+	{ // r4: hot-dog costume WORN on the body: the sausage is a padded suit from the hips to above the head, the face pokes out of
+		// an opening at the front; the bun halves hug it at the sides (behind the arms' swing), mustard zigzag down the front of the hood
 		const g = new THREE.Group();
-		for (const s2 of [-1, 1]) { const bun = mk(new THREE.CapsuleGeometry(0.24, 0.7, 6, 16), '#e8b86a', [0, 1.0, s2 * 0.2], [1.0, 1, 0.42]); g.add(bun); }
-		const sau = mk(new THREE.CapsuleGeometry(0.15, 1.15, 6, 14), '#d0503a', [0, 1.1, -0.08]); g.add(sau);
-		const pts: THREE.Vector3[] = []; for (let i = 0; i <= 14; i++) pts.push(new THREE.Vector3((i % 2 ? 0.1 : -0.1), 0.72 + i * 0.05, 0.31));
-		g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, 0.022, 6), toon('#ffd23a')));
+		const sau = mk(new THREE.CapsuleGeometry(0.25, 0.85, 8, 18), '#d0503a', [0, 1.58, -0.16], [1.05, 1, 0.82]); g.add(sau);
+		for (const s2 of [-1, 1]) { const bun = mk(new THREE.CapsuleGeometry(0.15, 0.8, 6, 16), '#e8b86a', [s2 * 0.3, 1.5, -0.2], [0.7, 1, 1.1]); bun.rotation.z = s2 * 0.06; g.add(bun); }
+		const pts: THREE.Vector3[] = []; for (let i = 0; i <= 10; i++) pts.push(new THREE.Vector3((i % 2 ? 0.08 : -0.08), 1.92 + i * 0.022, 0.02 - i * 0.012));
+		g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 50, 0.02, 6), toon('#ffd23a')));
 		g.visible = false; st.scene.add(g); hot.push(g);
 	}
 	const iv = new THREE.Group();
@@ -112,10 +137,10 @@ export function dog(st: Stage, p: number[], yaw: number, t: number, run = 1, o: 
 	const d = rig(st).dog; const g = d.g; g.visible = true; const sc = o.s ?? 1;
 	const ph = t * 11 * run; const hop = run * Math.abs(Math.sin(ph)) * 0.08;
 	g.position.set(p[0], p[1] + hop + (o.lift ?? 0), p[2]); g.rotation.set(0, yaw, run * Math.sin(ph * 2) * 0.05); g.scale.setScalar(sc);
-	d.legs.forEach((l, i) => { l.rotation.z = (run ? Math.sin(ph + (i < 2 ? 0 : PI) + (i % 2) * 0.5) * 0.9 * run : 0); });
+	d.legs.forEach((l, i) => { const a = ph + (i < 2 ? 0 : PI) + (i % 2) * 0.5; l.rotation.z = run ? Math.sin(a) * 0.8 * run : 0; const lo = l.getObjectByName('low'); if (lo) lo.rotation.z = run ? (i < 2 ? -1 : 1) * Math.max(0, Math.cos(a)) * 0.9 * run : 0; });
 	d.tail.rotation.z = -0.8 + Math.sin(t * 18) * 0.35; d.tail.rotation.x = Math.sin(t * 18) * 0.4;
 	d.head.rotation.z = run * Math.sin(ph) * 0.08; d.tongue.position.y = -0.1 - Math.abs(Math.sin(ph)) * 0.02;
-	d.ears.forEach((e, i) => { e.rotation.z = -run * 0.6 + Math.sin(ph + i) * 0.2; });
+	d.ears.forEach((e, i) => { e.rotation.z = run * 0.7 + Math.sin(ph + i) * 0.25 * (0.3 + run); });
 	return g;
 }
 /** костюм хот-дога на персонаже (звать после put) */

@@ -27,3 +27,5 @@ export const driftWrap = (amp: Record<number, number> = {}, fg: FgList = {}) => 
 	for (const [k, o] of fg[s.a] ?? []) (a.st as any).foreground?.(k, o);
 	return r;
 }});
+/** r4: a played hold — run the camera call with the drift switched off (pass a constant T to cam for no handheld either) */
+export function freeze(fn: () => void) { const a = S.amp; S.amp = 0; try { fn(); } finally { S.amp = a; } }

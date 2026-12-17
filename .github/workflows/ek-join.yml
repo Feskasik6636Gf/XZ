@@ -36,7 +36,7 @@ jobs:
           cat out/parts/render_*.log > out/render_all.log; grep -ohE '(QA_[A-Z]+|\[cast\]|\[words\])[^"]{0,200}' out/render_all.log | sort | uniq > out/qa_full.txt; wc -l out/qa_full.txt
           python tools/check.py qa out/render_all.log > out/qa.txt 2>&1; echo "qa exit $?" >> out/qa.txt; tail -30 out/qa.txt
           python tools/render.py mux
-          python tools/check.py measure out/film.mp4 > out/measure.txt 2>&1; echo "measure exit $?" >> out/measure.txt; cat out/measure.txt
+          python tools/check.py measure out/film.mp4 --holds 25.95,30.9,31.6,51.12 > out/measure.txt 2>&1; echo "measure exit $?" >> out/measure.txt; cat out/measure.txt
           python tools/review.py pack out/film.mp4 || true
           ffmpeg -y -loglevel error -i out/film.mp4 -c:v libx264 -preset slow -crf 21 -maxrate 10M -bufsize 20M -pix_fmt yuv420p -c:a copy -movflags +faststart out/film_1080.mp4
           ls -la out review/* | head -40

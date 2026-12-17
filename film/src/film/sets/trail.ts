@@ -11,7 +11,7 @@ export const TL = {half: 1.5, post: 1.95, step: 2.5, river: 8, wall: -11, stairX
 
 function rubberTex(seed: number) {
 	const [c, x] = canvas(256, 1024); const r = rng(seed);
-	x.fillStyle = '#2a2836'; x.fillRect(0, 0, 256, 1024);
+	x.fillStyle = '#18171f'; x.fillRect(0, 0, 256, 1024);
 	for (let i = 0; i < 2600; i++) { x.fillStyle = r() > 0.5 ? 'rgba(120,120,150,0.18)' : 'rgba(0,0,0,0.25)'; x.fillRect(r() * 256, r() * 1024, 2, 2); }
 	x.fillStyle = 'rgba(120,230,255,0.55)'; x.fillRect(8, 0, 6, 1024); x.fillRect(242, 0, 6, 1024);
 	for (let k = 0; k < 4; k++) stain(x, r() * 256, r() * 1024, 30, '#14121c', 0.2, r);
