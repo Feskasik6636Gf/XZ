@@ -1,0 +1,91 @@
+QA_HIT f=1555 kid_r seg1 -> head kid d=0.211 r=0.300[39m
+QA_HIT f=1555 kid_r seg2 -> head kid d=0.224 r=0.300[39m
+QA_HIT f=1556 kid_r seg1 -> head kid d=0.211 r=0.300[39m
+QA_HIT f=1556 kid_r seg2 -> head kid d=0.224 r=0.300[39m
+QA_HIT f=1557 kid_r seg1 -> head kid d=0.211 r=0.300[39m
+QA_HIT f=1557 kid_r seg2 -> head kid d=0.224 r=0.300[39m
+QA_HIT f=1558 kid_r seg1 -> head kid d=0.212 r=0.300[39m
+QA_HIT f=1558 kid_r seg2 -> head kid d=0.225 r=0.300[39m
+QA_HIT f=1559 kid_r seg1 -> head kid d=0.212 r=0.300[39m
+QA_HIT f=1559 kid_r seg2 -> head kid d=0.227 r=0.300[39m
+QA_HIT f=1560 kid_r seg1 -> head kid d=0.213 r=0.300[39m
+QA_HIT f=1560 kid_r seg2 -> head kid d=0.231 r=0.300[39m
+QA_HIT f=1561 kid_r seg1 -> head kid d=0.214 r=0.300[39m
+QA_HIT f=1561 kid_r seg2 -> head kid d=0.237 r=0.300[39m
+QA_HIT f=1562 kid_r seg1 -> head kid d=0.215 r=0.300[39m
+QA_HIT f=1563 kid_r seg1 -> head kid d=0.215 r=0.300[39m
+QA_HIT f=1564 kid_r seg1 -> head kid d=0.215 r=0.300[39m
+QA_HIT f=1565 kid_r seg1 -> head kid d=0.215 r=0.300[39m
+QA_HIT f=1566 kid_r seg1 -> head kid d=0.214 r=0.300[39m
+QA_HIT f=1567 kid_r seg1 -> head kid d=0.214 r=0.300[39m
+QA_HIT f=1568 kid_r seg1 -> head kid d=0.214 r=0.300[39m
+QA_HIT f=1569 kid_r seg1 -> head kid d=0.215 r=0.300[39m
+QA_HIT f=1570 kid_r seg1 -> head kid d=0.215 r=0.300[39m
+QA_HIT f=1571 kid_r seg1 -> head kid d=0.214 r=0.300[39m
+QA_HIT f=1572 kid_r seg1 -> head kid d=0.214 r=0.300[39m
+QA_HIT f=1573 kid_r seg1 -> head kid d=0.213 r=0.300[39m
+QA_HIT f=1574 kid_r seg1 -> head kid d=0.210 r=0.300[39m
+QA_HIT f=1575 kid_r seg1 -> head kid d=0.209 r=0.300[39m
+QA_HIT f=1576 kid_r seg1 -> head kid d=0.208 r=0.300[39m
+QA_HIT f=1577 kid_r seg1 -> head kid d=0.206 r=0.300[39m
+QA_HIT f=1577 kid_r seg2 -> head kid d=0.237 r=0.300[39m
+QA_TEXTHEAD 
+QA_TPOSE kid T=26.000 f=1040[39m
+QA_TPOSE kid T=26.025 f=1041[39m
+QA_TPOSE kid T=26.100 f=1044[39m
+QA_TPOSE kid T=26.125 f=1045[39m
+QA_TPOSE kid T=26.200 f=1048[39m
+QA_TPOSE kid T=26.225 f=1049[39m
+QA_TPOSE kid T=26.300 f=1052[39m
+QA_TPOSE kid T=26.325 f=1053[39m
+QA_TPOSE kid T=26.400 f=1056[39m
+QA_TPOSE kid T=26.425 f=1057[39m
+QA_TPOSE kid T=26.500 f=1060[39m
+QA_TPOSE kid T=26.525 f=1061[39m
+QA_TPOSE kid T=26.600 f=1064[39m
+QA_TPOSE kid T=26.625 f=1065[39m
+QA_TPOSE kid T=30.950 f=1238[39m
+QA_TPOSE kid T=30.975 f=1239[39m
+QA_TPOSE kid T=31.000 f=1240[39m
+QA_TPOSE kid T=31.025 f=1241[39m
+QA_TPOSE kid T=31.050 f=1242[39m
+QA_TPOSE kid T=31.075 f=1243[39m
+QA_TPOSE kid T=31.100 f=1244[39m
+QA_TPOSE kid T=31.125 f=1245[39m
+QA_TPOSE kid T=31.150 f=1246[39m
+QA_TPOSE kid T=31.175 f=1247[39m
+QA_TPOSE kid T=31.200 f=1248[39m
+QA_TPOSE kid T=31.225 f=1249[39m
+QA_TPOSE kid T=31.250 f=1250[39m
+QA_TPOSE kid T=31.275 f=1251[39m
+QA_TPOSE kid T=31.300 f=1252[39m
+QA_TPOSE kid T=31.325 f=1253[39m
+QA_TPOSE kid T=31.350 f=1254[39m
+QA_TPOSE kid T=31.375 f=1255[39m
+QA_TPOSE kid T=31.400 f=1256[39m
+QA_TPOSE kid T=31.425 f=1257[39m
+QA_TPOSE kid T=31.450 f=1258[39m
+QA_TPOSE kid T=31.475 f=1259[39m
+QA_TPOSE kid T=31.500 f=1260[39m
+QA_TPOSE kid T=31.525 f=1261[39m
+QA_TPOSE kid T=31.550 f=1262[39m
+QA_TPOSE kid T=31.575 f=1263[39m
+QA_TPOSE kid T=31.650 f=1266[39m
+QA_TPOSE kid T=31.675 f=1267[39m
+QA_TPOSE kid T=31.750 f=1270[39m
+QA_TPOSE kid T=31.775 f=1271[39m
+QA_TPOSE kid T=31.850 f=1274[39m
+QA_TPOSE kid T=31.875 f=1275[39m
+QA_TPOSE kid T=31.950 f=1278[39m
+QA_TPOSE kid T=31.975 f=1279[39m
+QA_TPOSE kid T=32.050 f=1282[39m
+QA_TPOSE kid T=32.075 f=1283[39m
+QA_TPOSE kid T=32.150 f=1286[39m
+QA_TPOSE kid T=32.175 f=1287[39m
+QA_TPOSE kid T=32.250 f=1290[39m
+QA_TPOSE kid T=32.275 f=1291[39m
+QA_TPOSE kid T=32.350 f=1294[39m
+QA_TPOSE kid T=32.375 f=1295[39m
+[cast] bind pose caught: kid (last play: Idle_Loop) at put (http://localhost:3000/bundle.js:76119:5) < at Object.f (http://localhost:3000/bundle.js:77557:5) < at Object.f (http://localhost:3000/bundle.js:76
+[cast] bind pose caught: kid (last play: Idle_Loop) at put (http://localhost:3000/bundle.js:76119:5) < at Object.f (http://localhost:3000/bundle.js:77575:15) < at Object.f (http://localhost:3000/bundle.js:7
+[cast] bind pose caught: kid (last play: Idle_Loop) at put (http://localhost:3000/bundle.js:76119:5) < at kidAt (http://localhost:3000/bundle.js:77370:10) < at Object.f (http://localhost:3000/bundle.js:7748

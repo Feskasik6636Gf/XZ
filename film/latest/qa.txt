@@ -1,2 +1,26 @@
-QA: чисто
-qa exit 0
+X T-поза (руки горизонтально в стороны): 56
+     QA_TPOSE kid T=26.000 f=1040
+     QA_TPOSE kid T=26.025 f=1041
+     QA_TPOSE kid T=26.100 f=1044
+     QA_TPOSE kid T=26.125 f=1045
+     QA_TPOSE kid T=26.200 f=1048
+     QA_TPOSE kid T=26.225 f=1049
+     QA_TPOSE kid T=26.300 f=1052
+     QA_TPOSE kid T=26.325 f=1053
+X рука сквозь голову/торс: 31
+     QA_HIT f=1555 kid_r seg1 -> head kid d=0.211 r=0.300
+     QA_HIT f=1555 kid_r seg2 -> head kid d=0.224 r=0.300
+     QA_HIT f=1556 kid_r seg1 -> head kid d=0.211 r=0.300
+     QA_HIT f=1556 kid_r seg2 -> head kid d=0.224 r=0.300
+     QA_HIT f=1557 kid_r seg1 -> head kid d=0.211 r=0.300
+     QA_HIT f=1557 kid_r seg2 -> head kid d=0.224 r=0.300
+     QA_HIT f=1558 kid_r seg1 -> head kid d=0.212 r=0.300
+     QA_HIT f=1558 kid_r seg2 -> head kid d=0.225 r=0.300
+X поймана поза привязки: 3
+     bind pose caught: kid (last play: Idle_Loop) at put (http://localhost:3000/bundle.js:76119:5) < at Object.f (http://localhost:3000/bundle.js:77557:5) < at Objec
+     bind pose caught: kid (last play: Idle_Loop) at put (http://localhost:3000/bundle.js:76119:5) < at Object.f (http://localhost:3000/bundle.js:77575:15) < at Obje
+     bind pose caught: kid (last play: Idle_Loop) at put (http://localhost:3000/bundle.js:76119:5) < at kidAt (http://localhost:3000/bundle.js:77370:10) < at Object.
+X подпись выходит из безопасной зоны кадра: 1
+     QA_TEXTHEAD
+QA: 91 проблем — исправить до показа
+qa exit 1
