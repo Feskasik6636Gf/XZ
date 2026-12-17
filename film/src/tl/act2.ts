@@ -104,7 +104,7 @@ const shots: Shot[] = [
 		const c = clerk(st, L, T, {}, [0.3, 0, 0], talk);
 		kidAt(st, L, KIDP, PI, T, FACES.happy);
 		const hp = c.headPos();
-		cam(st, [hp.x - 0.55, hp.y + 0.05, hp.z + lerp(1.55, 1.4, u)], [hp.x, hp.y - 0.08, hp.z], 34, 0, 0, T);
+		cam(st, [hp.x - 0.6, hp.y + 0.05, hp.z + lerp(1.25, 1.15, u)], [hp.x, hp.y - 0.08, hp.z], 38, 0, 0, T); // r4: in front of the hero's head (it was in the lens)
 		keepHead(st, c, 0.08);
 	}},
 	// 14b. раскрытие: жёлтые — это коробки; верхняя коробка съезжает и падает
