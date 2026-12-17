@@ -223,10 +223,11 @@ const shots: Shot[] = [
 		const hand = c.handPos('R');
 		cash(st, [hand.x, Math.max(0.08, hand.y - 0.05 - 0.12 * k), hand.z], PI / 2 + 0.4, 0.9 * (1 - 0.6 * k));
 		{ const y = PI / 2 + 0.4, f = ry(0, 0, 1, y), sd = ry(1, 0, 0, y), sx = lerp(0.9, 0.45, eIO(u)), r = lerp(2.1, 1.75, eIO(u)); // r3b: from the front and a little to the side: face, hands, cash and sock
-			cam(st, [hand.x + f.x * r + sd.x * sx, lerp(1.05, 0.9, u), hand.z + f.z * r + sd.z * sx], [hand.x, 0.62, hand.z], 40, 0, 0, T); }
+			cam(st, [hand.x + f.x * r + sd.x * sx, lerp(0.95, 0.8, u), hand.z + f.z * r + sd.z * sx], [hand.x, 0.48, hand.z], 40, 0, 0, T); }
 		const m = P2(st, [hand.x, hand.y, hand.z]);
-		stext(st, '$11', m[0] + 260, m[1] - 260, 120, {prog: eOut(pr(t, 0.3, 0.3)), color: '#9ef08a'});
-		stext(st, '→ SOCK', m[0] + 300, m[1] - 120, 90, {prog: eOut(pr(T, at('sock') - 0.1, 0.3))});
+		void m; // r3b: captions in the open sky at the left, away from his head, the arrow ends at the sock
+		stext(st, '$11', 380, 260, 130, {prog: eOut(pr(t, 0.3, 0.3)), color: '#9ef08a'});
+		stext(st, '→ SOCK', 420, 420, 96, {prog: eOut(pr(T, at('sock') - 0.1, 0.3))});
 		keepHead(st, c, 0.1);
 	}},
 	// 26a. «At the starting line»: общий старт: сцена, арка START, репортёры болтают
@@ -276,7 +277,7 @@ const shots: Shot[] = [
 		ribbon(L, T);
 		dog(st, L.w(dogX(T), 0, 0.1), 0, T, 1, {s: 1.5});
 		if (T > TB) { st.ov.dust(L.v(TL.startX + 0.4, 0, 0), T - TB, {n: 14, radius: 1.1, size: 0.16, life: 0.9, seed: 9, color: '#f4e6c8'}); st.ov.sparks(P2(st, L.w(TL.startX + 0.4, 1.0, 0)), T - TB, {n: 10, speed: 600, seed: 19, life: 0.4}); }
-		cam(st, L.w(lerp(2.9, 2.5, eIO(u)), lerp(1.25, 1.35, u), 1.0), L.w(lerp(-4.0, -3.4, u), 1.1, -1.1), 46, 0, 0, T); // r3b: from the river side: the ribbon breaks in the foreground, the reporters turn their faces toward us
+		cam(st, L.w(lerp(4.2, 3.8, eIO(u)), 1.95, lerp(-2.9, -2.7, u)), L.w(lerp(-3.6, -2.8, u), 0.95, -0.8), 46, 0, 0, T); // r3b: from the river side: the ribbon breaks in the foreground, the reporters turn their faces toward us
 	}},
 	// 28b. «that just ran through the ribbon»: рыжая собака рвёт стартовую ленту и уносит обрывок как плащ
 	{a: at('dog', 2) - 0.15, in: 'whipR', f: ({st, t, u, T}) => {
